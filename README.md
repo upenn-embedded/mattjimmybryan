@@ -1,14 +1,14 @@
 # Final Project
 
-**Team Number:**
+**Team Number: 31**
 
 **Team Name:**
 
 | Team Member Name | Email Address       |
 |------------------|---------------------|
-| [Name 1]         | [Email 1]           |
-| [Name 2]         | [Email 2]           |
-| [Name 3]         | [Email 3]           |
+| Bryan Chen         | byxchen@engineering.upenn.edu           |
+| Matt Hudson         | mrhudson@engineering.upenn.edu           |
+| Jimmy Qiu         | boyuanq2@engineering.upenn.edu           |
 
 **GitHub Repository URL:**
 
