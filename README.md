@@ -72,7 +72,9 @@ Here, you will define any special terms, acronyms, or abbreviations you plan to 
 
 
 ### 8. Final Demo Goals
+For our final demonstration, our team will showcase the portable ECG by connecting it to at least two team members using the three surface electrodes on each wrist and the left ankle. With the device operating on a battery pack, we will demonstrate its ability to continuously update the QRS waveform on the LCD while the user is moving. We will first display each team member's resting heart rate while they are sitting or standing in place, and then have them perform some reasonable, light activity to elevate their heart rate. While they are moving, the LCD should show the QRS waveform updating and the BPM indication increasing, then slowly decreasing post-activity. This demonstration will exemplify the device's real-time signal acquisition without confining the person to a specific location.
 
+The demonstration will be completed indoors and will not require any external or specialized equipment. The primary constraints will be ensuring consistent electrode placement across team members and ensuring that the batteries have enough power to keep the device on throughout the demonstration. A backup ECG signal will also be provided in case live measurements are unsuccessful at the time of the demonstration or cannot be performed safely.
 
 ### 9. Sprint Planning
 
