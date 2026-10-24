@@ -10,7 +10,7 @@
 | Matt Hudson         | mrhudson@engineering.upenn.edu           |
 | Jimmy Qiu         | boyuanq2@engineering.upenn.edu           |
 
-**GitHub Repository URL:**
+**GitHub Repository URL:** https://github.com/upenn-embedded/mattjimmybryan
 
 **GitHub Pages Website URL:** [for final submission]*
 
