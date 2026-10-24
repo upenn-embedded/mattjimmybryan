@@ -78,12 +78,14 @@ The demonstration will be completed indoors and will not require any external or
 
 ### 9. Sprint Planning
 
-| Milestone  | Functionality Achieved | Distribution of Work |
-| ---------- | ---------------------- | -------------------- |
-| Sprint #1  |                        |                      |
-| Sprint #2  |                        |                      |
-| MVP Demo   |                        |                      |
-| Final Demo |                        |                      |
+Our team will organize the project into multiple sprints, each with specific milestones and measurable deliverables. We will prioritize the core functionality of ECG signal acquisition, ADC sampling, and LCD visualization before moving on to more advanced features such as the BPM calculation, audible alerts, and the portability of our system . Each sprint will build upon the previous one, allowing us to identify and resolve technical challenges and reevalute future goals. We will evaluate completed tasks against our software and hardware requirements to ensure we remain on schedule.
+
+| Sprint | Schedule and milestone | Planned work | Deliverable |
+| --- | --- | --- | --- |
+| Sprint 1: Circuit Development and Initial Integration | October 26–November 13<br>November 6: Finalize bill of materials, component selection, and parts ordering; begin analog circuit prototyping and develop initial ADC and LCD test programs.<br>November 13 (Sprint Review #1): Demonstrate ECG signal amplification and filtering using a simulated input, verify ADC sampling through UART, and establish basic LCD communication. | Finalize components; prototype the analog circuit; develop and test ADC and LCD interfaces. | Functional analog acquisition circuit and independently tested MCU/LCD interfaces. |
+| Sprint 2: Signal Processing and Display | November 14–November 20<br>November 20 (Sprint Review #2): Demonstrate a moving ECG waveform and preliminary BPM calculation using simulated ECG signals. | Integrate the filtered analog ECG signal with the ATmega328PB; implement continuous ADC sampling and real-time LCD waveform visualization; develop R-peak detection and BPM calculation algorithms. | Integrated ECG acquisition, visualization, and heart-rate processing. |
+| Sprint 3: Minimum Viable Product | November 21–November 25<br>November 25 (MVP Demo): Demonstrate the complete ECG signal path from simulated input through amplification, filtering, ADC sampling, BPM calculation, and LCD visualization. | Finalize BPM calculation and validate it against simulated ECG signals at known heart rates; integrate display controls, status LEDs, and buzzer functionality; resolve remaining hardware/software communication issues. | Functional ECG monitor prototype demonstrating all core software and hardware requirements. |
+| Sprint 4: Portable Integration and Final Demonstration | November 26–December 4<br>December 4 (Final Demo): Demonstrate the portable monitor on two team members, showing an increase in BPM and decreased R–R intervals following physical activity.<br>December 7: Complete final documentation, GitHub updates, and project report. | Integrate all components with the battery supply and portable enclosure; validate signal quality, BPM accuracy, battery operation, and user interface functionality; following instructor-approved electrical safety verification, test ECG acquisition on team members at rest and after light physical activity; complete final documentation and project report. | Fully integrated portable ECG prototype with documented validation results and updated GitHub project materials. |
 
 **This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.**
 
