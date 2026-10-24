@@ -18,7 +18,12 @@
 
 ### 1. Abstract
 
+In this project, we aim to develop a portable electrocardiogram(ECG) monitor using the ATmega328PB, peripheral circuitry and an LCD display for user interaction. The ECG signals will be acquired through surface electrodes, amplified using an instrumentation amplifier, and accompanied by signal filtering techniques to extract electrical cardiac activity. The LCD will continuously display the QRS complex while calculating the beats per minute (BPM). Additional features will include battery powered operation, audible alert when abnormal heart rates are detected, and LEDS to indicate device status(on or off). The final design will integrate hardware and software codesign and analog to digital signal conversion to provide real-time visualization of the user’s cardiac health and basic information.
+
 ### 2. Motivation
+Cardiovascular disease remains a major public health concern, affecting ~131 million Americans in 2026. However, despite its prevalence, cardiac care and treatments impose significant financial boundaries, with procedures for implantable devices such as pacemakers costing between $6,400 - $17,700. The steep cost paired with the large affected demographic make accessible technologies even more necessary in improving awareness and health of the greater population. Our project aims to address these needs by developing a low cost and portable medical device for real time display of a user’s current cardiovascular health. By combining inexpensive electrical components with embedded firmware we can provide access to those who may be concerned about their health with a significantly smaller financial risk. While our device will not be able to replace professional equipment, or clinical care, it represents an opportunity to explore how engineering techniques can create an affordable device to provide basic information and create a larger understanding to the general population. 
+
+Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/media/PHD-Files-2/Science-News/2/2026-Heart-and-Stroke-Stat-Update/At-A-Glance/2026-Stats-Update-Fact-Sheet-At-A-Glance-Statistics_final.pdf?sc_lang=en&utm_source=chatgpt.com)
 
 ### 3. System Block Diagram
 
@@ -32,12 +37,17 @@ Here, you will define any special terms, acronyms, or abbreviations you plan to 
 
 **5.2 Functionality**
 
-| ID     | Description                                                                                                                                                                                                              |
-| ------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| SRS-01 | The IMU 3-axis acceleration will be measured with 16-bit depth every 100 milliseconds +/-10 milliseconds                                                                                                                 |
-| SRS-02 | The distance sensor shall operate and report values at least every .5 seconds.                                                                                                                                           |
-| SRS-03 | Upon non-nominal distance detected (i.e., the trap mechanism has changed at least 10 cm from the nominal range), the system shall be able to detect the change and alert the user in a timely manner (within 5 seconds). |
-| SRS-04 | Upon a request from the user, the system shall get an image from the internal camera and upload the image to the user system within 10s.                                                                                 |
+| ID | Requirement | Validation technique |
+| --- | --- | --- |
+| SRS-01 | **ECG Sampling:** The ATmega328PB shall sample the analog signal using its internal ADC at a minimum frequency of 125 Hz and a target of 500 Hz. | Apply a simulated ECG waveform and verify the sampling rate using UART, timer interrupts, or an oscilloscope. |
+| SRS-02 | **Real-Time Visualization:** The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The display refresh rate shall be at least X Hz to appear seamless. | Apply a simulated ECG waveform and verify that the displayed QRS complex matches the input. Ensure that the LCD runs for a minimum of 3 minutes without freezing or glitching. |
+| SRS-03 | **Heart Rate Calculation:** The system shall detect the R, Q, and S peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate. | Provide pulsed signals at 3 different rates and ensure the BPM indicator on the LCD or through UART is within +/- 5 BPM of the actual rate. |
+| SRS-04 | **Buzzer Alert for Abnormal Heart Rate:** The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The output tones will have frequencies separated by a factor of 2. | Hardcode BPM values outside the intended range in the firmware and verify that the frequencies are approximately 200 Hz and 400 Hz, respectively. Then test within the 60–100 BPM range and confirm that no buzzer output is triggered. |
+| SRS-05 | **UI Control:** Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should [requirement incomplete]. | [Validation technique not specified.] |
+| SRS-06 | [Requirement placeholder.] | [Validation technique placeholder.] |
+| SRS-07 | [Requirement placeholder.] | [Validation technique placeholder.] |
+| SRS-08 | [Requirement placeholder.] | [Validation technique placeholder.] |
+
 
 ### 6. Hardware Requirements Specification (HRS)
 
@@ -47,12 +57,16 @@ Here, you will define any special terms, acronyms, or abbreviations you plan to 
 
 **6.2 Functionality**
 
-| ID     | Description                                                                                                                        |
-| ------ | ---------------------------------------------------------------------------------------------------------------------------------- |
-| HRS-01 | A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm. |
-| HRS-02 | A noisemaker shall be inside the trap with a strength of at least 55 dB.                                                           |
-| HRS-03 | An electronic motor shall be used to reset the trap remotely and have a torque of 40 Nm in order to reset the trap mechanism.      |
-| HRS-04 | A camera sensor shall be used to capture images of the trap interior. The resolution shall be at least 480p.                       |
+| ID     | Description                                                                                                                        | Validation technique |
+| ------ | ---------------------------------------------------------------------------------------------------------------------------------- | --- |
+| HRS-01 | A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm. | Place an obstacle 10 cm away and verify that the sensor detects it. |
+| HRS-02 | A noisemaker shall be inside the trap with a strength of at least 55 dB.                                                           | Measure the noisemaker output with a sound level meter and verify it reaches at least 55 dB. |
+| HRS-03 | An electronic motor shall be used to reset the trap remotely and have a torque of 40 Nm in order to reset the trap mechanism.      | Measure the motor's torque under the conditions required to reset the mechanism and verify it reaches 40 Nm. |
+| HRS-04 | A camera sensor shall be used to capture images of the trap interior. The resolution shall be at least 480p.                       | Capture an image and verify its resolution is at least 480p. |
+| HRS-05 | [Requirement placeholder.]                                                                                                         | [Validation technique placeholder.] |
+| HRS-06 | [Requirement placeholder.]                                                                                                         | [Validation technique placeholder.] |
+| HRS-07 | [Requirement placeholder.]                                                                                                         | [Validation technique placeholder.] |
+| HRS-08 | [Requirement placeholder.]                                                                                                         | [Validation technique placeholder.] |
 
 ### 7. Bill of Materials (BOM)
 
@@ -117,4 +131,3 @@ If you’ve never made a GitHub pages website before, you can follow this webpag
 
 
 ## References
-
