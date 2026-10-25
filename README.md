@@ -2,7 +2,7 @@
 
 **Team Number: 31**
 
-**Team Name:**
+**Team Name: HeartWare**
 
 | Team Member Name | Email Address                  |
 | ---------------- | ------------------------------ |
@@ -45,14 +45,12 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 | ---- | ---------- |
 | SRS | Software Requirements Specification; defines required firmware behavior and how it will be validated. |
 | Firmware | Software running on the ATmega328PB that controls ECG sampling, signal processing, the display, and user interaction. |
-| MCU | Microcontroller unit; the ATmega328PB used to execute the firmware. |
-| ADC | Analog-to-digital converter; the MCU peripheral that converts the conditioned ECG voltage into digital samples. |
+| ADC | Analog-to-digital converter; the ATmega328PB peripheral that converts the conditioned ECG voltage into digital samples. |
 | ECG | Electrocardiogram; a recording of the heart's electrical activity. |
 | HR | Heart rate; the number of heartbeats per minute. |
 | BPM | Beats per minute; the unit used to report heart rate. |
 | QRS Complex | The portion of an ECG waveform associated with ventricular depolarization. |
 | R Peak | A prominent peak within the QRS complex used to identify a heartbeat. |
-| R–R Interval | The time between successive detected R peaks; heart rate in BPM equals 60 divided by this interval in seconds. |
 | Hz | Hertz; one cycle or event per second, used to express sampling rates, display refresh rates, and buzzer frequencies. |
 | Sampling Rate | The number of analog signal measurements acquired per second, expressed in hertz (Hz). |
 | Refresh Rate | The number of display updates per second, expressed in hertz (Hz). |
@@ -61,7 +59,6 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 | UI | User interface; the buttons, display, and indicators used to interact with the device. |
 | UART | Universal Asynchronous Receiver/Transmitter; a serial interface used for debugging and measurement logs. |
 | Interrupt | An event that temporarily redirects firmware execution to handle a time-sensitive task, such as sampling. |
-| Debouncing | Filtering repeated transitions from a mechanical button so one press registers as one action. |
 | Signal Loss | A disconnected ECG input or absence of a valid ECG signal; after 10 seconds, the firmware displays a no-signal message and suppresses the BPM reading and buzzer alert until a valid signal returns. |
 | Simulated ECG | A test waveform representing an ECG signal, used to validate sampling, waveform display, and heart-rate calculation at known rates. |
 
@@ -70,10 +67,10 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 | ID     | Requirement                                                                                                                                                                                                                                                | Validation technique                                                                                                                                                                                                                     |
 | ------ | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | SRS-01 | **ECG Sampling:** The ATmega328PB shall sample the analog signal using its internal ADC at a minimum frequency of 125 Hz and a target of 500 Hz.                                                                                                     | Apply a simulated ECG waveform and verify the sampling rate using UART, timer interrupts, or an oscilloscope.                                                                                                                            |
-| SRS-02 | **Real-Time Visualization:** The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The display refresh rate shall be at least X Hz to appear seamless.                                                      | Apply a simulated ECG waveform and verify that the displayed QRS complex matches the input. Ensure that the LCD runs for a minimum of 3 minutes without freezing or glitching.                                                           |
-| SRS-03 | **Heart Rate Calculation:** The system shall detect the R, Q, and S peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate.                                          | Provide pulsed signals at 3 different rates and ensure the BPM indicator on the LCD or through UART is within +/- 5 BPM of the actual rate.                                                                                              |
-| SRS-04 | **Buzzer Alert for Abnormal Heart Rate:** The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The output tones will have frequencies separated by a factor of 2.                                               | Hardcode BPM values outside the intended range in the firmware and verify that the frequencies are approximately 200 Hz and 400 Hz, respectively. Then test within the 60–100 BPM range and confirm that no buzzer output is triggered. |
-| SRS-05 | **UI Control:** Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should [requirement incomplete].                                       | Press the button repeatedly and verify that ECG acquisition starts and stops, the LCD changes modes, and the LED responds correctly.                                                                                                     |
+| SRS-02 | **Real-Time Visualization:** The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The display refresh rate shall be at least 50 Hz to appear seamless.                                                      | Apply a simulated ECG waveform and verify that the displayed QRS complex matches the input. Ensure that the LCD runs for a minimum of 3 minutes without freezing or glitching.                                                           |
+| SRS-03 | **Heart Rate Calculation:** The system shall detect the R peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate.                                          | Provide pulsed signals at 3 different rates and ensure the BPM indicator on the LCD or through UART is within +/- 5 BPM of the actual rate.                                                                                              |
+| SRS-04 | **Buzzer Alert for Abnormal Heart Rate:** The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The buzzer will generate 200Hz for under 60 BPM and 400Hz for over 100 BPM.                                               | Hardcode BPM values outside the intended range in the firmware and verify that the frequencies are approximately 200 Hz and 400 Hz, respectively. Then test within the 60–100 BPM range and confirm that no buzzer output is triggered. |
+| SRS-05 | **UI Control:** Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle to display option between the ECG waveform and heart rate information.                                      | Press the button repeatedly and verify that ECG acquisition starts and stops, the LCD changes modes, and the LED responds correctly.                                                                                                     |
 | SRS-06 | **Signal Loss Handling:** If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a “No Signal” or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns. | Disconnect the electrodes or simulated input; verify the message appears within the required time and that the BPM (and potential buzzer resume) only after the signal returns.                                                          |
 | SRS-07 | **BPM Display:** After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.                                                                                                                                           | Apply simulated ECG signals at several known heart rates and measure the time from a rate change to the corresponding display update using a stopwatch or phone.                                                                         |
 | SRS-08 | **Continuous Operation:** The system shall acquire and display ECG data continuously for at least 5 minutes without freezing or requiring a reset of the system.                                                                                     | Run the device with a simulated ECG input for 5 minutes and check for interruptions, display freezes, or unexpected resets. If this passes, run the device for an extended period and record time of any appeared faults.                |
@@ -85,27 +82,17 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 | Term | Definition |
 | ---- | ---------- |
 | HRS | Hardware Requirements Specification; defines required electrical and physical characteristics and how they will be validated. |
-| MCU | Microcontroller unit; the ATmega328PB that controls acquisition, processing, and device outputs. |
 | ADC | Analog-to-digital converter; converts the conditioned ECG voltage into digital samples. |
-| AFE | Analog front end; circuitry that amplifies and filters the electrode signals before ADC sampling. |
-| AD8232 | The ECG analog front-end IC used by the selected sensor module. |
 | Single-Lead ECG | One ECG measurement channel obtained from the voltage difference between two measurement electrodes, with a third electrode used for body bias. |
 | Lead-Off Detection | Detection of a disconnected measurement electrode. |
-| GPIO | General-purpose input/output; MCU pins used for buttons, indicators, and status signals. |
 | PWM | Pulse-width modulation; a digital output waveform used to drive the passive piezoelectric transducer. |
 | I²C | Inter-Integrated Circuit; a synchronous serial interface using clock and data lines. |
 | SPI | Serial Peripheral Interface; a synchronous serial interface used to communicate with peripheral devices such as the display. |
-| LCD | Liquid crystal display; a display technology used to present waveforms, numerical values, and device messages. |
-| OLED | Organic light-emitting diode; the display technology used by the SSD1306 display candidate. |
-| TFT | Thin-film transistor; the technology used to control pixels in the ST7735R LCD display candidate. |
-| LED | Light-emitting diode; a status indicator controlled by an MCU digital output. |
+| LED | Light-emitting diode; a status indicator controlled by an ATmega328PB digital output. |
 | Passive Piezoelectric Transducer | An audible output component driven by an external electrical waveform, allowing firmware to select the alert frequency. |
-| Momentary Pushbutton | A switch that returns to its resting state when released and provides user input to the MCU. |
+| Momentary Pushbutton | A switch that returns to its resting state when released and provides user input to the ATmega328PB. |
 | Regulated Supply | A power supply designed to maintain the required output voltage as battery voltage and circuit load change; the project requires 3.3 V ±5%. |
 | Clipping | Distortion that occurs when a signal exceeds the voltage range a circuit or ADC can represent. |
-| LDO | Low-dropout linear voltage regulator; provides the regulated 3.3 V system supply. |
-| NiMH | Nickel-metal hydride; the rechargeable AA battery chemistry selected for the device. |
-| GND | Ground; the common electrical reference for the circuit. |
 
 **6.2 Functionality**
 
