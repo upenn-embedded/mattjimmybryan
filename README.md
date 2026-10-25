@@ -39,9 +39,31 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 
 ### 5. Software Requirements Specification (SRS)
 
-**5.1 Definitions, Abbreviations**
+**5.1 Definitions and Abbreviations**
 
-Here, you will define any special terms, acronyms, or abbreviations you plan to use for hardware
+| Term | Definition |
+| ---- | ---------- |
+| SRS | Software Requirements Specification; defines required firmware behavior and how it will be validated. |
+| Firmware | Software running on the ATmega328PB that controls ECG sampling, signal processing, the display, and user interaction. |
+| MCU | Microcontroller unit; the ATmega328PB used to execute the firmware. |
+| ADC | Analog-to-digital converter; the MCU peripheral that converts the conditioned ECG voltage into digital samples. |
+| ECG | Electrocardiogram; a recording of the heart's electrical activity. |
+| HR | Heart rate; the number of heartbeats per minute. |
+| BPM | Beats per minute; the unit used to report heart rate. |
+| QRS Complex | The portion of an ECG waveform associated with ventricular depolarization. |
+| R Peak | A prominent peak within the QRS complex used to identify a heartbeat. |
+| R–R Interval | The time between successive detected R peaks; heart rate in BPM equals 60 divided by this interval in seconds. |
+| Hz | Hertz; one cycle or event per second, used to express sampling rates, display refresh rates, and buzzer frequencies. |
+| Sampling Rate | The number of analog signal measurements acquired per second, expressed in hertz (Hz). |
+| Refresh Rate | The number of display updates per second, expressed in hertz (Hz). |
+| LCD | Liquid crystal display; the screen used to show the ECG waveform, BPM, and device messages. |
+| LED | Light-emitting diode; the indicator used to show device status. |
+| UI | User interface; the buttons, display, and indicators used to interact with the device. |
+| UART | Universal Asynchronous Receiver/Transmitter; a serial interface used for debugging and measurement logs. |
+| Interrupt | An event that temporarily redirects firmware execution to handle a time-sensitive task, such as sampling. |
+| Debouncing | Filtering repeated transitions from a mechanical button so one press registers as one action. |
+| Signal Loss | A disconnected ECG input or absence of a valid ECG signal; after 10 seconds, the firmware displays a no-signal message and suppresses the BPM reading and buzzer alert until a valid signal returns. |
+| Simulated ECG | A test waveform representing an ECG signal, used to validate sampling, waveform display, and heart-rate calculation at known rates. |
 
 **5.2 Functionality**
 
