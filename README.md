@@ -30,6 +30,14 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 
 ![1792942552693](image/README/1792942552693.png)
 
+**Technical Topics Covered**
+
+Our project will incorporate at least three advanced technical topics from ESE 5190:
+
+1. **Noise Filtering and Signal Conditioning:** Amplification and filtering of ECG signals.
+2. **Timers and Interrupts:** Timer-driven ADC sampling to acquire ECG signals, and manage buzzer, LED, and GPIOs.
+3. **Digital Signal Processing:** R-peak detection and R–R interval calculations to determine heart rate in BPM.
+
 ### 4. Design Sketches
 
 ![1792942565653](image/README/1792942565653.png)
