@@ -32,7 +32,10 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 
 ### 4. Design Sketches
 
+
 ![1792942565653](image/README/1792942565653.png)
+
+![ESE 5190 project sketch](ESE5190Sketch.png)
 
 ### 5. Software Requirements Specification (SRS)
 
