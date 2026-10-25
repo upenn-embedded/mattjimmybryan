@@ -80,9 +80,32 @@ Source: [2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/me
 
 ### 6. Hardware Requirements Specification (HRS)
 
-**6.1 Definitions, Abbreviations**
+**6.1 Definitions and Abbreviations**
 
-Here, you will define any special terms, acronyms, or abbreviations you plan to use for hardware
+| Term | Definition |
+| ---- | ---------- |
+| HRS | Hardware Requirements Specification; defines required electrical and physical characteristics and how they will be validated. |
+| MCU | Microcontroller unit; the ATmega328PB that controls acquisition, processing, and device outputs. |
+| ADC | Analog-to-digital converter; converts the conditioned ECG voltage into digital samples. |
+| AFE | Analog front end; circuitry that amplifies and filters the electrode signals before ADC sampling. |
+| AD8232 | The ECG analog front-end IC used by the selected sensor module. |
+| Single-Lead ECG | One ECG measurement channel obtained from the voltage difference between two measurement electrodes, with a third electrode used for body bias. |
+| Lead-Off Detection | Detection of a disconnected measurement electrode. |
+| GPIO | General-purpose input/output; MCU pins used for buttons, indicators, and status signals. |
+| PWM | Pulse-width modulation; a digital output waveform used to drive the passive piezoelectric transducer. |
+| I²C | Inter-Integrated Circuit; a synchronous serial interface using clock and data lines. |
+| SPI | Serial Peripheral Interface; a synchronous serial interface used to communicate with peripheral devices such as the display. |
+| LCD | Liquid crystal display; a display technology used to present waveforms, numerical values, and device messages. |
+| OLED | Organic light-emitting diode; the display technology used by the SSD1306 display candidate. |
+| TFT | Thin-film transistor; the technology used to control pixels in the ST7735R LCD display candidate. |
+| LED | Light-emitting diode; a status indicator controlled by an MCU digital output. |
+| Passive Piezoelectric Transducer | An audible output component driven by an external electrical waveform, allowing firmware to select the alert frequency. |
+| Momentary Pushbutton | A switch that returns to its resting state when released and provides user input to the MCU. |
+| Regulated Supply | A power supply designed to maintain the required output voltage as battery voltage and circuit load change; the project requires 3.3 V ±5%. |
+| Clipping | Distortion that occurs when a signal exceeds the voltage range a circuit or ADC can represent. |
+| LDO | Low-dropout linear voltage regulator; provides the regulated 3.3 V system supply. |
+| NiMH | Nickel-metal hydride; the rechargeable AA battery chemistry selected for the device. |
+| GND | Ground; the common electrical reference for the circuit. |
 
 **6.2 Functionality**
 
