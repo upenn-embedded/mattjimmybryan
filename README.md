@@ -113,7 +113,7 @@ Our project will incorporate at least three advanced technical topics from ESE 5
 
 ### 7. Bill of Materials (BOM)
 
-https://docs.google.com/spreadsheets/d/1KBFTJuBjLsbWtBLyIm2XzEv-prqk1y54U0NLaHctBtY/edit?gid=253149064#gid=253149064
+https://docs.google.com/spreadsheets/d/1KBFTJuBjLsbWtBLyIm2XzEv-prqk1y54U0NLaHctBtY/edit?usp=sharing
 
 ### 8. Final Demo Goals
 
