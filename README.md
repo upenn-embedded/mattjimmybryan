@@ -113,27 +113,7 @@ Our project will incorporate at least three advanced technical topics from ESE 5
 
 ### 7. Bill of Materials (BOM)
 
-| Component                        | Part / Candidate                                           |      Qty. | Purpose                                                                                     | Status / Notes                       |
-| -------------------------------- | ---------------------------------------------------------- | --------: | ------------------------------------------------------------------------------------------- | ------------------------------------ |
-| Microcontroller                  | ATmega328PB course development board                       |         1 | Main microcontroller for ADC sampling, signal processing, display control, and system logic | Lab/course hardware                  |
-| ECG Analog Front End             | SparkFun AD8232 Single Lead Heart Rate Monitor (SEN-12650) |         1 | Amplifies and filters the ECG signal, provides analog output and lead-off detection         | Selected                             |
-| ECG Lead Cable                   | SparkFun 3-lead ECG electrode cable (CAB-12970)            |         1 | Connects the three surface electrodes to the AD8232 board                                   | Selected                             |
-| ECG Electrodes                   | Disposable snap-style ECG electrodes                       |    1 pack | Provides electrical contact with the user for ECG acquisition                               | At least 10 to 20 electrodes preferred |
-| Graphical Display (Candidate A) | 128×64 monochrome SSD1306 OLED                            |         1 | Displays the ECG waveform, BPM, and electrode status                                        | OLED candidate with I²C or SPI           |
-| Graphical Display (Candidate B) | 1.8" 128×160 ST7735R TFT                                  |         1 | Displays the ECG waveform, BPM, and electrode status                                        | TFT candidate with SPI                   |
-| Audible Alert                    | PS1240 passive piezoelectric transducer or equivalent      |         1 | Produces firmware-controlled audible alerts for abnormal heart-rate conditions              | Selected                             |
-| User Control                     | Momentary pushbutton                                       |         1 | Switches between idle and active measurement states                                         | Reuse Lab 2 component                |
-| Status Indicator                 | Indicator LED                                              |         1 | Indicates active measurement/device status                                                  | Reuse Lab 2 component                |
-| LED Current-Limiting Resistor    | 330 Ω resistor                                            |         1 | Limits current through the status LED                                                       | Lab stock                            |
-| Battery Cells                    | Rechargeable AA NiMH cells                                 |         4 | Portable standalone power source                                                            | Selected                             |
-| Battery Holder                   | 4×AA battery holder                                       |         1 | Holds four NiMH cells in series                                                             | Selected                             |
-| Voltage Regulator                | MCP1702-3302E/TO 3.3 V LDO                                 |         1 | Regulates the battery-pack voltage to the system 3.3 V rail                                 | Selected                             |
-| LDO Input Capacitor              | 1 µF ceramic capacitor                                    |         1 | Stabilizes the input of the MCP1702                                                         | Required for regulator circuit       |
-| LDO Output Capacitor             | 1 µF ceramic capacitor                                    |         1 | Provides output stability for the MCP1702                                                   | Required for regulator circuit       |
-| Main Power Switch                | SPST slide or toggle switch                                |         1 | Physically disconnects the battery pack from the system                                     | Selected                             |
-| Headers / Jumper Wires           | 0.1" headers and jumper wires                              | As needed | Connects the MCU, AD8232, display, and supporting circuitry                                 | Lab stock preferred                  |
-| Prototype Board                  | Breadboard and/or protoboard                               | As needed | Supports circuit prototyping and final electrical integration                               | Lab stock preferred                  |
-| Enclosure                        | 3D-printed enclosure                                       |         1 | Houses the completed portable ECG prototype                                                 | Final mechanical integration         |
+https://docs.google.com/spreadsheets/d/1KBFTJuBjLsbWtBLyIm2XzEv-prqk1y54U0NLaHctBtY/edit?gid=253149064#gid=253149064
 
 ### 8. Final Demo Goals
 
