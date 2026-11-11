@@ -8,7 +8,7 @@
 
 #define BUTTON_PIN PB4
 
-volatile uint16_t color = BLUE;
+volatile uint16_t color = GREEN;
 volatile uint8_t buzzerTicks = 0;
 volatile uint8_t buzzerFreq = 0;
 
