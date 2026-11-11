@@ -90,7 +90,7 @@ Our project will incorporate at least three advanced technical topics from ESE 5
 | ---- | ---------- |
 | HRS | Hardware Requirements Specification: defines required electrical and physical characteristics and how they will be validated. |
 | Single-Lead ECG | One ECG measurement channel obtained from the voltage difference between two measurement electrodes, with a third electrode used for body bias. |
-| Lead-Off Detection | Detection of a disconnected measurement electrode. |
+| Lead-Off Detection | Detection of a disconnected measurement electrode. | 
 | PWM | Pulse-width modulation: a digital output waveform used to drive the passive piezoelectric transducer. |
 | I²C | Inter-Integrated Circuit: a synchronous serial interface using clock and data lines. |
 | SPI | Serial Peripheral Interface: a synchronous serial interface used to communicate with peripheral devices such as the display. |
