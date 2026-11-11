@@ -21,3 +21,4 @@
 #User Specific Files
 *.atsuo
 /finalproject.X/build/
+/dist/

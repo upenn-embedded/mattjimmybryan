@@ -1,55 +1,64 @@
 #define F_CPU 16000000UL
 
 #include <avr/io.h>
-#include <avr/interrupt.h>
 #include <util/delay.h>
 #include <stdint.h>
-#include <xc.h>
-
-#include "lib/ST7735.h"
-#include "lib/LCD_GFX.h"
+#include "ST7735.h"
+#include "LCD_GFX.h"
 
 #define BUTTON_PIN PB4
 
-volatile uint8_t button_event = 0;
-volatile uint8_t on = 0;
+volatile uint16_t color = BLUE;
+volatile uint8_t buzzerTicks = 0;
+volatile uint8_t buzzerFreq = 0;
 
-void Initialize(void)
+void Initialize()
 {
-    // Initialize TFT
+    
     lcd_init();
+    DDRB  &= ~(1 << BUTTON_PIN);  
+    PORTB |=  (1 << BUTTON_PIN); 
 
-    // Configure PB4 as input
-    DDRB &= ~(1 << BUTTON_PIN);
+    LCD_setScreen(BLUE);
+    
+    DDRD |= (1 << PD3); // Buzzer
+    PORTD &= ~(1 << PD3);
 
-    // Enable internal pull-up
-    PORTB |= (1 << BUTTON_PIN);
+    TIMSK2 = 0; // disables interrupts
+    TCCR2A = (1 << WGM21) | (1 << WGM20);
+    TCCR2B = 0;
+    TCNT2 = 0;
 
-    // Enable Pin Change Interrupt for PB4 (PCINT4)
-    PCMSK0 |= (1 << PCINT4);
+    OCR2A = 99;
+    OCR2B = 49;
+    
+    TIFR2 = (1 << TOV2);
+    TCCR2B = (1 << WGM22) | (1 << CS22);
+}
 
-    // Clear pending Pin Change Interrupt flag
-    PCIFR = (1 << PCIF0);
-
-    // Enable Pin Change Interrupt Group 0
-    PCICR |= (1 << PCIE0);
-
-    // Enable global interrupts
-    sei();
+void beep()
+{
+    TIMSK2 &= ~(1 << TOIE2);
+    buzzerTicks = 50; // 50 cycles of 2.5khz = 20ms
+    TCCR2A |= (1 << COM2B1);
+    TIFR2 = (1 << TOV2);
+    TIMSK2 |= (1 << TOIE2);
 }
 
 int main(void)
 {
     Initialize();
-    int button_pressed = PINB && (1 << BUTTON_PIN);
-    if (button_pressed) {
-        LCD_setScreen(WHITE);
-        button_pressed != (PINB && (1 << BUTTON_PIN));
+    while (1) {
+        if ((PINB & (1 << BUTTON_PIN)) == 0) {
+            _delay_ms(20);
+
+            if ((PINB & (1 << BUTTON_PIN)) == 0) {
+                color = (color == BLUE) ? WHITE : BLUE;
+                LCD_setScreen(color);
+
+                while ((PINB & (1 << BUTTON_PIN)) == 0) {}
+                _delay_ms(20);
+            }
+        }
     }
-    else {
-        LCD_setScreen(BLACK);
-        button_pressed != (PINB && (1 << BUTTON_PIN));
-    }
-    
-    return 0;
 }

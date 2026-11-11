@@ -1,8 +1,8 @@
 #define F_CPU 16000000UL
 
 #include <avr/io.h>
-#include "../lib/ST7735.h"
-#include "../lib/LCD_GFX.h"
+#include "ST7735.h"
+#include "LCD_GFX.h"
 #include <util/delay.h>
 #include <stdlib.h>
 
