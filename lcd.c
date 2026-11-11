@@ -16,10 +16,11 @@ void Initialize()
 {
     
     lcd_init();
+  
     DDRB  &= ~(1 << BUTTON_PIN);  
     PORTB |=  (1 << BUTTON_PIN); 
 
-    LCD_setScreen(BLUE);
+    LCD_setScreen(GREEN);
     
     DDRD |= (1 << PD3); // Buzzer
     PORTD &= ~(1 << PD3);
@@ -53,7 +54,7 @@ int main(void)
             _delay_ms(20);
 
             if ((PINB & (1 << BUTTON_PIN)) == 0) {
-                color = (color == BLUE) ? WHITE : BLUE;
+                color = (color == GREEN) ? WHITE : GREEN;
                 LCD_setScreen(color);
 
                 while ((PINB & (1 << BUTTON_PIN)) == 0) {}
