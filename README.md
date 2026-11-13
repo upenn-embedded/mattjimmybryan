@@ -140,9 +140,19 @@ Responsibilities will be divided among Bryan, Jimmy, and Matt, with individual o
 
 ### Last week's progress
 
+#### Buzzer Updates (SRS-04) (HRS-04)
+
 ![1794532425514](image/README/1794532425514.png)
 
 ![1794532433351](image/README/1794532433351.png)
+
+code: [Buzzer Code](https://github.com/upenn-embedded/mattjimmybryan/blob/main/buzzer.c)
+
+Scope of buzzer operating at 200 and 400hz respectively. Code uses TIMER2 and PD3 pin.
+
+These oscilliscope images demonstrate that our firmware allows us to run the specified frequencies for bradycardia and tachycardia on our system. 200Hz for bradycardia and 400Hz for tachycardia.
+
+#### LCD Updates (HRS-05)
 
 ![alt text](image/README/w-s1.jpg)
 
@@ -154,7 +164,12 @@ Responsibilities will be divided among Bryan, Jimmy, and Matt, with individual o
 
 ![alt text](image/README/w-s5.jpg)
 
-Scope of buzzer operating at 200 and 400hz respectively. Code uses TIMER2 and PD3 pin.
+code: [LCD File](https://github.com/upenn-embedded/mattjimmybryan/blob/main/lcd.c)
+
+
+#### ECG Filter Updates (SRS-01)
+
+code: [ECG Filter File](https://github.com/upenn-embedded/mattjimmybryan/blob/main/ecgfilter.c)
 
 ### Current state of project
 
