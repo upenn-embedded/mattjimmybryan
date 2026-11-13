@@ -6,12 +6,15 @@
 #include <util/delay.h>
 #include <stdlib.h>
 
+
 //variables to track HR
 volatile uint16_t R_peak_prev = 0;
 volatile uint16_t R_peak_curr = 0;
 volatile uint16_t R_R_peak = 0;
 volatile uint16_t beats_per_min = 0;
 volatile uint16_t sample_recorded = 0;
+volatile uint32_t ecg_history[250] = {0}; //empty on startup, size 250
+volatile uint8_t history_index = 0; //start of history tracker
 
 void Initialize(void) {
     //setup for ADC (matt code from lab 3 - theramin)
@@ -58,7 +61,7 @@ void beatDetection(uint16_t adc_value)
 {
     sample_recorded++;
     
-    if (adc_value > 512)
+    if (adc_value > 512) //arbitrary threshold to see R peak
     {
         
         R_peak_prev = R_peak_curr;
@@ -67,7 +70,7 @@ void beatDetection(uint16_t adc_value)
         
         if (R_R_peak != 0)
         {
-            beats_per_min = 30000 / R_R_peak;
+            beats_per_min = 30000 / R_R_peak; 
         }
     }
 }
@@ -81,6 +84,12 @@ int main(void) {
             ADCSRA |= (1 << ADSC); // start conversion
             while (ADCSRA & (1 << ADSC));
             uint16_t adc_value = ADC; //adc value stored
+            ecg_history[history_index] = adc_value;
+            history_index++;
+            if (history_index >= 250) //history array full
+            {
+                history_index = 0; //start over
+            }
             beatDetection(adc_value);
         }
 
