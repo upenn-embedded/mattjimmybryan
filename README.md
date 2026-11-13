@@ -142,38 +142,66 @@ Responsibilities will be divided among Bryan, Jimmy, and Matt, with individual o
 
 #### Buzzer Updates (SRS-04) (HRS-04)
 
+The buzzer was implemented using Timer2 on the ATMega328PB with PD3 used as the PWM output pin. Two separate frequencies of ~200Hz and ~400Hz were generated to correspond with heart-rate conditions in the SRS-04 specification.
+
 ![1794532425514](image/README/1794532425514.png)
 
 ![1794532433351](image/README/1794532433351.png)
 
 code: [Buzzer Code](https://github.com/upenn-embedded/mattjimmybryan/blob/main/buzzer.c)
 
-Scope of buzzer operating at 200 and 400hz respectively. Code uses TIMER2 and PD3 pin.
+These oscilliscope images demonstrate that our firmware allows us to run the specified frequencies for bradycardia and tachycardia on our system. 200Hz for bradycardia and 400Hz for tachycardia. This testing demonstrated that the microcontroller can generate two distinguishable frequencies mimicking our HRS-04 specification.
 
-These oscilliscope images demonstrate that our firmware allows us to run the specified frequencies for bradycardia and tachycardia on our system. 200Hz for bradycardia and 400Hz for tachycardia.
+#### LCD Updates (HRS-03)
 
-#### LCD Updates (HRS-05)
+LCD communication and display functionality were successfully implemented and tested. The display is currently capable of updating different battery conditions, displaying the team name, our operating modes, and an empty section for the live QRS complex that will be generated once our hardware arrives. These tests establish basic communication using SPI to transfer data between the ATMega328PB and the LCD. The real team ECG waveform propogated onto the LCD is still required before full signoff on HRS-03, but as much progress was made with the current hardware constraints.
 
 ![alt text](image/README/w-s1.jpg)
+demonstration of 80% battery life mapped to the LCD
 
 ![alt text](image/README/w-s2.jpg)
+demonstration of 45% battery life mapped to the LCD
 
 ![alt text](image/README/w-s3.jpg)
+demonstration of 6% battery life mapped to the LCD
 
 ![alt text](image/README/w-s4.jpg)
+demonstration of connection/status indicator functionality (connected)
 
 ![alt text](image/README/w-s5.jpg)
 
 code: [LCD File](https://github.com/upenn-embedded/mattjimmybryan/blob/main/lcd.c)
+demonstration of connection/status indicator functionality (disconnected)
 
 
 #### ECG Filter Updates (SRS-01)
 
 code: [ECG Filter File](https://github.com/upenn-embedded/mattjimmybryan/blob/main/ecgfilter.c)
 
+The initial ECG acquisition and ADC processing firmware was developed in preparation for the arrival of our heart rate sensors still pending arrival. The current state of the implementation uses an array of size 250 to hold data points of the tracked heart rate. The samples are collected through the ADC and Timer1 on PC0 with a sampling rate of 500Hz. The stored data in the buffer will later be what gets used to plot our QRS on the LCD. 
+
+A preliminary R-R interval estimation was also started, however without the sensors it is not possible to accurately predict thresholds and logic to track until parts arrive. Full signoff of SRS-01 will be completed once the ECG hardware and electrodes are available and the actual rates and ADC thresholds can be tested.
+
+
 ### Current state of project
 
+As of November 13th, 2026 several major subsystems are functioning independently. The buzzer has been implemented, and verified at required frequencies (200Hz and 400Hz). The basic LCD display communication is consistenly functioning from an on/off state, updates on battery and status are functional and the overall display layout is in place for ease of further expansion to live data tracking. Additionally, the ECG firmware is in place for time controlled sampling and data storage. However, this portion of the system has not yet been validated.
+
+The primary remaining challenge wil be integrating the ADC data collection and plotting algorithm, along with adding an additional button to control the mode and LCD information displayed (QRS, health related statistics and information, etc.)
+
 ### Next week's plan
+
+As parts start to funnel in we plan on continuously integrating up to our minimally viable product (MVP) demo that we will be demonstrating on the Friday before Thanksgiving. As the remaining hardware and electrodes for our system arrive we will begin to start connecting the independent systems together to ensure functionality works as expected. 
+
+We have created the following tasks that we intend to work on moving forward.
+
+Tasks:
+1. Integration of ECG analog filtration system with ADC
+2. Verify 500 Hz sampling rate
+3. Test R-R peak detection
+4. Verify BPM calculation
+5. Integrate BPM with buzer
+6. Add LCD mode control button
 
 ## Sprint Review #2
 
