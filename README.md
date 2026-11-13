@@ -144,6 +144,16 @@ Responsibilities will be divided among Bryan, Jimmy, and Matt, with individual o
 
 ![1794532433351](image/README/1794532433351.png)
 
+![alt text](image/README/w-s1.jpg)
+
+![alt text](image/README/w-s2.jpg)
+
+![alt text](image/README/w-s3.jpg)
+
+![alt text](image/README/w-s4.jpg)
+
+![alt text](image/README/w-s5.jpg)
+
 Scope of buzzer operating at 200 and 400hz respectively. Code uses TIMER2 and PD3 pin.
 
 ### Current state of project
