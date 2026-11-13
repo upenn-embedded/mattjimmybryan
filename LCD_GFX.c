@@ -103,6 +103,32 @@ void LCD_drawCircle(uint8_t x0, uint8_t y0, uint8_t radius,uint16_t color)
     }
 }
 
+void LCD_drawSolidCircle(uint8_t x0, uint8_t y0, uint8_t radius, uint16_t color) {
+    for (uint16_t x_pos = 0; x_pos <= 2 * radius; ++x_pos) {
+        for (uint16_t y_pos = 0; y_pos <= 2 * radius; ++y_pos){
+            uint16_t x_length;
+            if (x_pos >= radius) {
+                x_length = x_pos - radius;
+            } else {
+                x_length = radius - x_pos;
+            }
+
+            uint16_t y_length;
+            if (y_pos >= radius) {
+                y_length = y_pos - radius;
+            } else {
+                y_length = radius - y_pos;
+            }
+
+            if ((x_length * x_length) + (y_length * y_length) <= (radius * radius)) {
+                LCD_drawPixel(x0 + x_pos - radius, y0 + y_pos - radius, color);
+            }
+        }
+    }
+}
+
+
+
 
 /**************************************************************************//**
 * @fn			void LCD_drawLine(short x0,short y0,short x1,short y1,uint16_t c)

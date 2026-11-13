@@ -8,9 +8,117 @@
 
 #define BUTTON_PIN PB4
 
-volatile uint16_t color = GREEN;
+#define LCD_WIDTH 160
+#define LCD_HEIGHT 128
+#define LCD_SIZE  LCD_WIDTH * LCD_HEIGHT
+
+#define MAIN_LEFT 2
+#define MAIN_RIGHT 120
+#define MAIN_TOP 20
+#define MAIN_BOTTOM 126
+
+#define MODE_LEFT 125
+#define MODE_RIGHT 157
+#define MODE_TOP 20
+#define MODE_BOTTOM 65
+
+#define BATTERY_LEFT 125
+#define BATTERY_RIGHT 151
+#define BATTERY_TOP 112
+#define BATTERY_BOTTOM 123
+
+#define BATTERY_FILL_LEFT  (BATTERY_LEFT + 1)
+#define BATTERY_FILL_RIGHT (BATTERY_RIGHT - 1)
+#define BATTERY_FILL_WIDTH 25
+
+
+volatile uint16_t color = WHITE;
 volatile uint8_t buzzerTicks = 0;
 volatile uint8_t buzzerFreq = 0;
+
+static void drawTitle(void) {
+    static char title[] = "HeartWare";
+    LCD_drawString(3, 5, title, RED, WHITE);
+}
+
+static void drawMainBox(void) {
+    LCD_drawLine(MAIN_LEFT, MAIN_TOP, MAIN_RIGHT, MAIN_TOP, BLACK);
+    LCD_drawLine(MAIN_RIGHT, MAIN_TOP, MAIN_RIGHT, MAIN_BOTTOM, BLACK);
+    LCD_drawLine(MAIN_RIGHT, MAIN_BOTTOM, MAIN_LEFT, MAIN_BOTTOM, BLACK);
+    LCD_drawLine(MAIN_LEFT, MAIN_BOTTOM, MAIN_LEFT, MAIN_TOP, BLACK);
+}
+
+static void drawStatus(uint16_t condition) {
+    static char status[] = "Status";
+    uint16_t color;
+    if (condition == 1) color = GREEN; // NORMAL
+    else color = RED;   // ABNORMAL
+    LCD_drawString(110, 5, status, BLACK, WHITE);
+    LCD_drawCircle(152, 8, 5, BLACK);
+    LCD_drawSolidCircle(152, 8, 4, color);
+}
+
+
+static void drawMode(void) {
+    LCD_drawLine(MODE_LEFT, MODE_TOP, MODE_RIGHT, MODE_TOP, BLACK);
+    LCD_drawLine(MODE_RIGHT, MODE_TOP, MODE_RIGHT, MODE_BOTTOM, BLACK);
+    LCD_drawLine(MODE_RIGHT, MODE_BOTTOM, MODE_LEFT, MODE_BOTTOM, BLACK);
+    LCD_drawLine(MODE_LEFT, MODE_BOTTOM, MODE_LEFT, MODE_TOP, BLACK);
+    static char mode[] = "MODE";
+    static char qrs[] = "QRS";
+    static char stat[] = "STAT";
+    static char dual[] = "DUAL";
+    LCD_drawString(130, 22, mode, BLACK, WHITE);
+    LCD_drawLine(MODE_LEFT, MODE_TOP + 10, MODE_RIGHT, MODE_TOP + 10, BLACK);
+    LCD_drawString(133, 34, qrs, BLACK, WHITE);
+    LCD_drawString(130, 44, stat, BLACK, WHITE);
+    LCD_drawString(130, 54, dual, BLACK, WHITE);
+}
+
+static void drawBattery(void) {
+    LCD_drawLine(BATTERY_LEFT, BATTERY_TOP, BATTERY_RIGHT, BATTERY_TOP, BLACK);
+    LCD_drawLine(BATTERY_RIGHT, BATTERY_TOP, BATTERY_RIGHT, BATTERY_BOTTOM, BLACK);
+    LCD_drawLine(BATTERY_RIGHT, BATTERY_BOTTOM, BATTERY_LEFT, BATTERY_BOTTOM, BLACK);
+    LCD_drawLine(BATTERY_LEFT, BATTERY_BOTTOM, BATTERY_LEFT, BATTERY_TOP, BLACK);
+    LCD_drawBlock(BATTERY_RIGHT + 2, BATTERY_TOP + 2, BATTERY_RIGHT + 4, BATTERY_TOP + 9, BLACK);
+}
+
+static void drawBatteryPercentage(uint8_t percent) {
+    static char life[5];
+    if (percent >= 100) percent = 100;
+    life[0] = (percent >= 100) ? '1' : ' ';
+    life[1] = (percent >= 10)
+              ? '0' + (percent / 10) % 10 : ' ';
+    life[2] = '0' + percent % 10;
+    life[3] = '%';
+    life[4] = '\0';
+    LCD_drawString(128, 102, life, BLACK, WHITE);
+}
+
+static void fillBattery(uint8_t percent) {
+    if (percent >= 100) percent = 100;
+    uint8_t fillWidth = (BATTERY_FILL_WIDTH * percent) / 100;
+    uint8_t fillEnd = BATTERY_FILL_LEFT + fillWidth - 1;
+    
+    uint16_t color = WHITE;
+    if (percent > 60) color = GREEN;
+    else if (percent > 20) color = YELLOW;
+    else color = RED;
+    
+    for (uint8_t y = BATTERY_TOP + 1; y < BATTERY_BOTTOM; y++) {
+        // Clear previous battery fill
+        LCD_drawLine(
+            BATTERY_FILL_LEFT, y,
+            BATTERY_FILL_RIGHT, y,
+            WHITE
+        );
+        
+        // Draw green fill
+        if (fillWidth > 0) {
+            LCD_drawLine(BATTERY_FILL_LEFT, y, fillEnd, y, color);
+        }
+    }
+}
 
 void Initialize()
 {
@@ -20,7 +128,7 @@ void Initialize()
     DDRB  &= ~(1 << BUTTON_PIN);  
     PORTB |=  (1 << BUTTON_PIN); 
 
-    LCD_setScreen(GREEN);
+    LCD_setScreen(WHITE);
     
     DDRD |= (1 << PD3); // Buzzer
     PORTD &= ~(1 << PD3);
@@ -54,8 +162,17 @@ int main(void)
             _delay_ms(20);
 
             if ((PINB & (1 << BUTTON_PIN)) == 0) {
-                color = (color == GREEN) ? WHITE : GREEN;
+                color = (color == WHITE) ? BLACK : WHITE;
                 LCD_setScreen(color);
+                if (color == WHITE) {
+                    drawTitle();
+                    drawMainBox();
+                    drawStatus(0);
+                    drawMode();
+                    drawBattery();
+                    drawBatteryPercentage(100);
+                    fillBattery(100);
+                }
 
                 while ((PINB & (1 << BUTTON_PIN)) == 0) {}
                 _delay_ms(20);
