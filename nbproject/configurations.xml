@@ -12,6 +12,7 @@
       <itemPath>LCD_GFX.h</itemPath>
       <itemPath>ST7735.h</itemPath>
       <itemPath>uart.h</itemPath>
+      <itemPath>i2c.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -33,6 +34,7 @@
       <itemPath>ST7735.c</itemPath>
       <itemPath>uart.c</itemPath>
       <itemPath>LCD_GFX.c</itemPath>
+      <itemPath>temp.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <projectmakefile>Makefile</projectmakefile>
@@ -56,6 +58,7 @@
       <compileType>
         <linkerTool>
           <linkerLibItems>
+            <linkerLibFileItem>lib_i2c_imu.a</linkerLibFileItem>
           </linkerLibItems>
         </linkerTool>
         <archiverTool>
@@ -1197,6 +1200,8 @@
         </XC8-CO>
         <XC8-config-global>
         </XC8-config-global>
+      </item>
+      <item path="temp.c" ex="true" overriding="false">
       </item>
       <item path="ledstatus.c" ex="true" overriding="false">
         <HI-TECH-COMP>
