@@ -9,7 +9,7 @@ int main(void)
     LCD_Init();
     Buzzer_Init();
     
-    uint16_t BPM = 101
+    uint16_t BPM = 101;
 
     while (1) {
         UpdateBuzzer(BPM);
