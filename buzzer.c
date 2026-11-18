@@ -2,10 +2,11 @@
 
 #include <avr/io.h>
 #include <stdint.h>
+#include "buzzer.h"
 
-volatile uint8_t BPM = 101;
+// volatile uint8_t BPM = 101;
 
-void Initialize(void)
+void Buzzer_Init(void)
 {
     DDRD |= (1 << PD3);       // PD3 is buzzer pin
     PORTD &= ~(1 << PD3);    
@@ -22,7 +23,7 @@ void Initialize(void)
     TCCR2B = (1 << WGM22) | (1 << CS22) | (1 << CS21) | (1 << CS20);
 }
 
-void updateBuzzer(uint8_t bpm)
+void UpdateBuzzer(uint16_t bpm)
 {
     if (bpm <= 60 && bpm > 0) { //200hz
         OCR2A = 77;
@@ -32,17 +33,10 @@ void updateBuzzer(uint8_t bpm)
         OCR2B = 19;
     } else {
         TCCR2A &= ~(1 << COM2B1);  // disconnect
+        PORTD &= ~(1 << PD3); // buzzer off
         return;
     }
 
     TCCR2A |= (1 << COM2B1);       // turn on
 }
 
-int main(void)
-{
-    Initialize();
-
-    while (1) {
-        updateBuzzer(BPM);
-    }
-}

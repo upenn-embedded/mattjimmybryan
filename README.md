@@ -173,15 +173,13 @@ demonstration of connection/status indicator functionality (connected)
 code: [LCD File](https://github.com/upenn-embedded/mattjimmybryan/blob/main/lcd.c)
 demonstration of connection/status indicator functionality (disconnected)
 
-
 #### ECG Filter Updates (SRS-01)
 
 code: [ECG Filter File](https://github.com/upenn-embedded/mattjimmybryan/blob/main/ecgfilter.c)
 
-The initial ECG acquisition and ADC processing firmware was developed in preparation for the arrival of our heart rate sensors still pending arrival. The current state of the implementation uses an array of size 250 to hold data points of the tracked heart rate. The samples are collected through the ADC and Timer1 on PC0 with a sampling rate of 500Hz. The stored data in the buffer will later be what gets used to plot our QRS on the LCD. 
+The initial ECG acquisition and ADC processing firmware was developed in preparation for the arrival of our heart rate sensors still pending arrival. The current state of the implementation uses an array of size 250 to hold data points of the tracked heart rate. The samples are collected through the ADC and Timer1 on PC0 with a sampling rate of 500Hz. The stored data in the buffer will later be what gets used to plot our QRS on the LCD.
 
 A preliminary R-R interval estimation was also started, however without the sensors it is not possible to accurately predict thresholds and logic to track until parts arrive. Full signoff of SRS-01 will be completed once the ECG hardware and electrodes are available and the actual rates and ADC thresholds can be tested.
-
 
 ### Current state of project
 
@@ -191,11 +189,12 @@ The primary remaining challenge wil be integrating the ADC data collection and p
 
 ### Next week's plan
 
-As parts start to funnel in we plan on continuously integrating up to our minimally viable product (MVP) demo that we will be demonstrating on the Friday before Thanksgiving. As the remaining hardware and electrodes for our system arrive we will begin to start connecting the independent systems together to ensure functionality works as expected. 
+As parts start to funnel in we plan on continuously integrating up to our minimally viable product (MVP) demo that we will be demonstrating on the Friday before Thanksgiving. As the remaining hardware and electrodes for our system arrive we will begin to start connecting the independent systems together to ensure functionality works as expected.
 
 We have created the following tasks that we intend to work on moving forward.
 
 Tasks:
+
 1. Integration of ECG analog filtration system with ADC
 2. Verify 500 Hz sampling rate
 3. Test R-R peak detection
@@ -204,6 +203,8 @@ Tasks:
 6. Add LCD mode control button
 
 ## Sprint Review #2
+
+Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C communication.
 
 ### Last week's progress
 

@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "ST7735.h"
 #include "LCD_GFX.h"
+#include "lcd.h"
 
 #define BUTTON_PIN PB4
 
@@ -33,8 +34,8 @@
 
 volatile uint8_t brightness = 100;
 volatile uint16_t color = WHITE;
-volatile uint8_t buzzerTicks = 0;
-volatile uint8_t buzzerFreq = 0;
+// volatile uint8_t buzzerTicks = 0;
+// volatile uint8_t buzzerFreq = 0;
 
 static void drawTitle(void) {
     static char title[] = "HeartWare";
@@ -120,66 +121,71 @@ static void fillBattery(uint8_t percent) {
     }
 }
 
-void Initialize()
+void LCD_Init()
 {
     
-    lcd_init();
+    lcd_init(); // from ST7735.h
   
     DDRB  &= ~(1 << BUTTON_PIN);  
     PORTB |=  (1 << BUTTON_PIN); 
 
+
     LCD_setScreen(WHITE);
-    
-    DDRD |= (1 << PD3); // Buzzer
-    PORTD &= ~(1 << PD3);
-
-    TIMSK2 = 0; // disables interrupts
-    TCCR2A = (1 << WGM21) | (1 << WGM20);
-    TCCR2B = 0;
-    TCNT2 = 0;
-
-    OCR2A = 99;
-    OCR2B = 49;
-    
-    TIFR2 = (1 << TOV2);
-    TCCR2B = (1 << WGM22) | (1 << CS22);
-}
-
-void beep()
-{
-    TIMSK2 &= ~(1 << TOIE2);
-    buzzerTicks = 50; // 50 cycles of 2.5khz = 20ms
-    TCCR2A |= (1 << COM2B1);
-    TIFR2 = (1 << TOV2);
-    TIMSK2 |= (1 << TOIE2);
-}
-
-int main(void)
-{
-    Initialize();
     drawTitle();
     drawMainBox();
-    drawStatus(1);
+    drawStatus(0);
     drawMode();
     drawBattery();
-    drawBatteryPercentage(5);
-    fillBattery(5);
-    while (1) {
+    drawBatteryPercentage(100);
+    fillBattery(100);
+    
+    // DDRD |= (1 << PD3); // Buzzer
+    // PORTD &= ~(1 << PD3);
+
+    // TIMSK2 = 0; // disables interrupts
+    // TCCR2A = (1 << WGM21) | (1 << WGM20);
+    // TCCR2B = 0;
+    // TCNT2 = 0;
+
+    // OCR2A = 99;
+    // OCR2B = 49;
+    
+    // TIFR2 = (1 << TOV2);
+    // TCCR2B = (1 << WGM22) | (1 << CS22);
+}
+
+// void beep()
+// {
+//     TIMSK2 &= ~(1 << TOIE2);
+//     buzzerTicks = 50; // 50 cycles of 2.5khz = 20ms
+//     TCCR2A |= (1 << COM2B1);
+//     TIFR2 = (1 << TOV2);
+//     TIMSK2 |= (1 << TOIE2);
+// }
+
+void LCD_Update(void)
+{
+    //LCD_Init();
+    
+    if ((PINB & (1 << BUTTON_PIN)) == 0) {
+        _delay_ms(20);
+
         if ((PINB & (1 << BUTTON_PIN)) == 0) {
-            _delay_ms(20);
-
-            if ((PINB & (1 << BUTTON_PIN)) == 0) {
-                brightness = (brightness == 100) ? 0 : 100;
-                LCD_brightness(brightness);
-//                color = (color == WHITE) ? BLACK : WHITE;
-//                LCD_setScreen(color);
-//                if (color == WHITE) {
-//                    
-//                }
-
-                while ((PINB & (1 << BUTTON_PIN)) == 0) {}
-                _delay_ms(20);
+            color = (color == WHITE) ? BLACK : WHITE;
+            LCD_setScreen(color);
+            if (color == WHITE) {
+                drawTitle();
+                drawMainBox();
+                drawStatus(0);
+                drawMode();
+                drawBattery();
+                drawBatteryPercentage(100);
+                fillBattery(100);
             }
+
+            while ((PINB & (1 << BUTTON_PIN)) == 0) {}
+            _delay_ms(20);
         }
     }
+    
 }

@@ -1,0 +1,1152 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>README.md</title>
+<meta http-equiv="Content-type" content="text/html;charset=UTF-8">
+
+<style>
+/*
+
+Arduino® Light Theme - Stefania Mellai <s.mellai@arduino.cc>
+
+*/
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0.5em;
+  background: #FFFFFF;
+}
+
+.hljs,
+.hljs-subst {
+  color: #434f54;
+}
+
+.hljs-keyword,
+.hljs-attribute,
+.hljs-selector-tag,
+.hljs-doctag,
+.hljs-name {
+  color: #00979D;
+}
+
+.hljs-built_in,
+.hljs-literal,
+.hljs-bullet,
+.hljs-code,
+.hljs-addition {
+  color: #D35400;
+}
+
+.hljs-regexp,
+.hljs-symbol,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-link,
+.hljs-selector-attr,
+.hljs-selector-pseudo {
+  color: #00979D;
+}
+
+.hljs-type,
+.hljs-string,
+.hljs-selector-id,
+.hljs-selector-class,
+.hljs-quote,
+.hljs-template-tag,
+.hljs-deletion {
+  color: #005C5F;
+}
+
+.hljs-title,
+.hljs-section {
+  color: #880000;
+  font-weight: bold;
+}
+
+.hljs-comment {
+  color: rgba(149,165,166,.8);
+}
+
+.hljs-meta-keyword {
+  color: #728E00;
+}
+
+.hljs-meta {
+  color: #434f54;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}
+
+.hljs-function {
+  color: #728E00;
+}
+
+.hljs-number {
+  color: #8A7B52;  
+}
+
+</style>
+
+<style>
+/*---------------------------------------------------------------------------------------------
+ *  Copyright (c) Microsoft Corporation. All rights reserved.
+ *  Licensed under the MIT License. See License.txt in the project root for license information.
+ *--------------------------------------------------------------------------------------------*/
+
+body {
+	font-family:   "HelveticaNeue-Light", sans-serif, "宋体","Segoe WPC", "Segoe UI", "SFUIText-Light","Droid Sans Fallback";
+	font-size: 18px;
+	padding: 0 12px;
+	line-height: 1.6;
+	word-wrap: break-word;
+	color: #333333;
+}
+
+.content-wrapper{
+	max-width: 860px;
+    margin: 0 auto;
+    padding: 0 30px;
+}
+
+#code-csp-warning {
+	position: fixed;
+	top: 0;
+	right: 0;
+	color: white;
+	margin: 16px;
+	text-align: center;
+	font-size: 12px;
+	font-family: sans-serif;
+	background-color:#444444;
+	cursor: pointer;
+	padding: 6px;
+	box-shadow: 1px 1px 1px rgba(0,0,0,.25);
+}
+
+#code-csp-warning:hover {
+	text-decoration: none;
+	background-color:#007acc;
+	box-shadow: 2px 2px 2px rgba(0,0,0,.25);
+}
+
+
+body.scrollBeyondLastLine {
+	margin-bottom: calc(100vh - 22px);
+}
+
+body.showEditorSelection .code-line {
+	position: relative;
+}
+
+body.showEditorSelection .code-active-line:before,
+body.showEditorSelection .code-line:hover:before {
+	content: "";
+	display: block;
+	position: absolute;
+	top: 0;
+	left: -12px;
+	height: 100%;
+}
+
+body.showEditorSelection li.code-active-line:before,
+body.showEditorSelection li.code-line:hover:before {
+	left: -30px;
+}
+
+.vscode-light.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.15);
+}
+
+.vscode-light.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(0, 0, 0, 0.40);
+}
+
+.vscode-dark.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.4);
+}
+
+.vscode-dark.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 255, 255, 0.60);
+}
+
+.vscode-high-contrast.showEditorSelection .code-active-line:before {
+	border-left: 3px solid rgba(255, 160, 0, 0.7);
+}
+
+.vscode-high-contrast.showEditorSelection .code-line:hover:before {
+	border-left: 3px solid rgba(255, 160, 0, 1);
+}
+
+img {
+	max-width: 100%;
+	max-height: 100%;
+}
+
+a {
+	color: #4080D0;
+	text-decoration: none;
+}
+
+a:focus,
+input:focus,
+select:focus,
+textarea:focus {
+	outline: 1px solid -webkit-focus-ring-color;
+	outline-offset: -1px;
+}
+
+hr {
+	border: 0;
+	height: 2px;
+	border-bottom: 2px solid;
+}
+
+h1 {
+	padding-bottom: 0.3em;
+	line-height: 1.2;
+	border-bottom: 1px solid #eee;
+}
+
+
+h2{
+	padding-bottom: .3em;
+    font-size: 2em;
+    line-height: 1.225;
+    border-bottom: 1px solid #eee;
+}
+
+h3{
+	font-size: 1.75em;
+    line-height: 1.225;
+}
+
+h1, h2, h3 {
+	font-weight: bold;
+}
+
+h1 code,
+h2 code,
+h3 code,
+h4 code,
+h5 code,
+h6 code {
+	font-size: inherit;
+	line-height: auto;
+}
+
+a:hover {
+	color: #4080D0;
+	text-decoration: underline;
+}
+
+table {
+	border-collapse: collapse;
+}
+
+table > thead > tr > th {
+	text-align: left;
+	border-bottom: 1px solid;
+}
+
+table > thead > tr > th,
+table > thead > tr > td,
+table > tbody > tr > th,
+table > tbody > tr > td {
+	padding: 5px 10px;
+}
+
+table > tbody > tr + tr > td {
+	border-top: 1px solid;
+}
+
+blockquote {
+	margin: 0 7px 0 5px;
+	padding: 0 16px 0 10px;
+	border-left: 5px solid;
+}
+
+code {
+	font-family: Menlo, Monaco, Consolas, "Droid Sans Mono", "Courier New", monospace, "Droid Sans Fallback";
+	font-size: 14px;
+	line-height: 19px;
+}
+
+body.wordWrap pre {
+	white-space: pre-wrap;
+}
+
+.mac code {
+	font-size: 12px;
+	line-height: 18px;
+}
+
+pre:not(.hljs),
+pre.hljs code > div {
+	padding: 16px;
+	border-radius: 3px;
+	overflow: auto;
+}
+
+/** Theming */
+
+.vscode-light,
+.vscode-light pre code {
+	color: rgb(30, 30, 30);
+}
+
+.vscode-dark,
+.vscode-dark pre code {
+	color: #DDD;
+}
+
+.vscode-high-contrast,
+.vscode-high-contrast pre code {
+	color: white;
+}
+
+.vscode-light code {
+	color: #A31515;
+}
+
+.vscode-dark code {
+	color: #D7BA7D;
+}
+
+.vscode-light pre:not(.hljs),
+.vscode-light code > div {
+	background-color: rgba(220, 220, 220, 0.4);
+}
+
+.vscode-dark pre:not(.hljs),
+.vscode-dark code > div {
+	background-color: rgba(10, 10, 10, 0.4);
+}
+
+.vscode-high-contrast pre:not(.hljs),
+.vscode-high-contrast code > div {
+	background-color: rgb(0, 0, 0);
+}
+
+.vscode-high-contrast h1 {
+	border-color: rgb(0, 0, 0);
+}
+
+.vscode-light table > thead > tr > th {
+	border-color: rgba(0, 0, 0, 0.69);
+}
+
+.vscode-dark table > thead > tr > th {
+	border-color: rgba(255, 255, 255, 0.69);
+}
+
+.vscode-light h1,
+.vscode-light hr,
+.vscode-light table > tbody > tr + tr > td {
+	border-color: rgba(0, 0, 0, 0.18);
+}
+
+.vscode-dark h1,
+.vscode-dark hr,
+.vscode-dark table > tbody > tr + tr > td {
+	border-color: rgba(255, 255, 255, 0.18);
+}
+
+.vscode-light blockquote,
+.vscode-dark blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.vscode-high-contrast blockquote {
+	background: transparent;
+	border-color: #fff;
+}
+</style>
+
+<style>
+/* Obsidian syntax defaults for legacy export (PDF / HTML / DOCX) */
+
+.callout {
+	--callout-accent: #0969da;
+	margin: 12px 0;
+	border-radius: 6px;
+	border-left: 4px solid var(--callout-accent);
+	background: rgba(9, 105, 218, 0.08);
+	color: #333333;
+	overflow: hidden;
+}
+
+.callout[data-callout="note"],
+.callout[data-callout="abstract"],
+.callout[data-callout="info"],
+.callout[data-callout="todo"],
+.callout[data-subtype="note"],
+.callout[data-subtype="abstract"],
+.callout[data-subtype="info"],
+.callout[data-subtype="todo"],
+.callout[data-callout="note" i],
+.callout[data-callout="abstract" i],
+.callout[data-callout="info" i],
+.callout[data-callout="todo" i],
+.callout[data-subtype="note" i],
+.callout[data-subtype="abstract" i],
+.callout[data-subtype="info" i],
+.callout[data-subtype="todo" i] {
+	--callout-accent: #0969da;
+	border-left-color: #0969da;
+	background: rgba(9, 105, 218, 0.08);
+}
+
+.callout[data-callout="tip"],
+.callout[data-callout="hint"],
+.callout[data-subtype="tip"],
+.callout[data-subtype="hint"],
+.callout[data-callout="tip" i],
+.callout[data-callout="hint" i],
+.callout[data-subtype="tip" i],
+.callout[data-subtype="hint" i] {
+	--callout-accent: #116329;
+	border-left-color: #116329;
+	background: rgba(17, 99, 41, 0.08);
+}
+
+.callout[data-callout="important"],
+.callout[data-subtype="important"],
+.callout[data-callout="important" i],
+.callout[data-subtype="important" i] {
+	--callout-accent: #8250df;
+	border-left-color: #8250df;
+	background: rgba(130, 80, 223, 0.08);
+}
+
+.callout[data-callout="warning"],
+.callout[data-subtype="warning"],
+.callout[data-callout="warning" i],
+.callout[data-subtype="warning" i] {
+	--callout-accent: #bc4c00;
+	border-left-color: #bc4c00;
+	background: rgba(188, 76, 0, 0.08);
+}
+
+.callout[data-callout="caution"],
+.callout[data-callout="danger"],
+.callout[data-callout="error"],
+.callout[data-callout="bug"],
+.callout[data-callout="fail"],
+.callout[data-subtype="caution"],
+.callout[data-subtype="danger"],
+.callout[data-subtype="error"],
+.callout[data-subtype="bug"],
+.callout[data-subtype="fail"],
+.callout[data-callout="caution" i],
+.callout[data-callout="danger" i],
+.callout[data-callout="error" i],
+.callout[data-callout="bug" i],
+.callout[data-callout="fail" i],
+.callout[data-subtype="caution" i],
+.callout[data-subtype="danger" i],
+.callout[data-subtype="error" i],
+.callout[data-subtype="bug" i],
+.callout[data-subtype="fail" i] {
+	--callout-accent: #cf222e;
+	border-left-color: #cf222e;
+	background: rgba(207, 34, 46, 0.08);
+}
+
+.callout[data-callout="question"],
+.callout[data-callout="help"],
+.callout[data-callout="faq"],
+.callout[data-subtype="question"],
+.callout[data-subtype="help"],
+.callout[data-subtype="faq"],
+.callout[data-callout="question" i],
+.callout[data-callout="help" i],
+.callout[data-callout="faq" i],
+.callout[data-subtype="question" i],
+.callout[data-subtype="help" i],
+.callout[data-subtype="faq" i] {
+	--callout-accent: #9a6700;
+	border-left-color: #9a6700;
+	background: rgba(154, 103, 0, 0.08);
+}
+
+.callout .callout-title,
+.callout .callout-info {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 12px 14px 0;
+	margin-bottom: 10px;
+	color: var(--callout-accent);
+}
+
+.callout .callout-title-icon,
+.callout .callout-icon {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: 16px;
+	height: 16px;
+	flex-shrink: 0;
+	color: var(--callout-accent);
+}
+
+.callout .callout-title-icon svg {
+	width: 16px;
+	height: 16px;
+}
+
+.callout .callout-title-inner,
+.callout .callout-info > .callout-title {
+	font-weight: 700;
+	font-size: 0.95em;
+	line-height: 1.35;
+	color: var(--callout-accent);
+}
+
+.callout .callout-content {
+	padding: 6px 14px 12px;
+	color: #333333;
+}
+
+.callout .callout-content > :first-child {
+	margin-top: 0;
+}
+
+.callout .callout-content > :last-child {
+	margin-bottom: 0;
+}
+
+.obsidian-wikilink {
+	color: #7c3aed;
+	text-decoration: underline;
+}
+
+.obsidian-wikilink-embed {
+	display: inline-block;
+	padding: 2px 8px;
+	border: 1px dashed #d0d7de;
+	border-radius: 4px;
+	color: #7c3aed;
+}
+
+.obsidian-tag {
+	color: #7c3aed;
+	background: rgba(124, 58, 237, 0.12);
+	border-radius: 4px;
+	padding: 0 4px;
+}
+
+mark {
+	background: rgba(154, 103, 0, 0.35);
+	color: inherit;
+	padding: 0 2px;
+	border-radius: 2px;
+}
+
+[data-type="yaml-front-matter"] {
+	margin: 0 0 16px;
+}
+
+.vditor-properties {
+	border: 1px solid #d0d7de;
+	border-radius: 8px;
+	background: #f6f8fa;
+	overflow: hidden;
+}
+
+.vditor-properties__heading {
+	display: flex;
+	align-items: center;
+	gap: 8px;
+	padding: 8px 12px;
+	border-bottom: 1px solid #d0d7de;
+	background: #f3f4f6;
+	font-size: 0.85rem;
+	font-weight: 600;
+	color: #6b7280;
+}
+
+.vditor-properties__heading-icon::before {
+	content: "☰";
+	opacity: 0.75;
+}
+
+.vditor-properties__table {
+	display: flex;
+	flex-direction: column;
+}
+
+.vditor-properties__row {
+	display: grid;
+	grid-template-columns: minmax(120px, 34%) 1fr;
+	gap: 8px 12px;
+	align-items: start;
+	padding: 8px 12px;
+	border-top: 1px solid rgba(208, 215, 222, 0.45);
+}
+
+.vditor-properties__row:first-child {
+	border-top: none;
+}
+
+.vditor-properties__key {
+	display: flex;
+	align-items: center;
+	gap: 6px;
+	min-width: 0;
+	color: #6b7280;
+	font-size: 0.85rem;
+}
+
+.vditor-properties__key-icon {
+	flex-shrink: 0;
+	width: 14px;
+	height: 14px;
+	opacity: 0.72;
+	text-align: center;
+}
+
+.vditor-properties__key-icon[data-icon="tag"]::before { content: "#"; }
+.vditor-properties__key-icon[data-icon="alias"]::before { content: "⛓"; }
+.vditor-properties__key-icon[data-icon="date"]::before { content: "📅"; }
+.vditor-properties__key-icon[data-icon="toggle"]::before { content: "◉"; }
+.vditor-properties__key-icon[data-icon="number"]::before { content: "#"; }
+.vditor-properties__key-icon[data-icon="list"]::before { content: "≡"; }
+.vditor-properties__key-icon[data-icon="text"]::before { content: "T"; }
+
+.vditor-properties__key-label {
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+}
+
+.vditor-properties__value {
+	min-width: 0;
+	font-size: 0.92rem;
+	color: #333333;
+	word-break: break-word;
+}
+
+.vditor-properties__value--tags,
+.vditor-properties__value--aliases {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 4px;
+}
+
+.vditor-properties__value--aliases {
+	gap: 6px;
+}
+
+.vditor-properties__list {
+	margin: 0;
+	padding-left: 1.1rem;
+}
+
+.vditor-properties__checkbox {
+	display: inline-block;
+	width: 14px;
+	height: 14px;
+	margin-right: 6px;
+	border: 1px solid #d0d7de;
+	border-radius: 3px;
+	vertical-align: -2px;
+	background: #ffffff;
+}
+
+.vditor-properties__checkbox[is-checked="true"] {
+	background: #7c3aed;
+	border-color: #7c3aed;
+	box-shadow: inset 0 0 0 2px #ffffff;
+}
+
+.vditor-properties__empty {
+	opacity: 0.45;
+}
+
+</style>
+
+<style>
+pre {
+	background-color: #f8f8f8;
+	border: 1px solid #cccccc;
+	border-radius: 3px;
+	overflow-x: auto;
+	white-space: pre-wrap;
+	overflow-wrap: break-word;
+}
+
+pre:not(.hljs) {
+	padding: 23px;
+	line-height: 19px;
+}
+
+blockquote {
+	background: rgba(127, 127, 127, 0.1);
+	border-color: rgba(0, 122, 204, 0.5);
+}
+
+.emoji {
+	height: 1.4em;
+}
+
+/* for inline code */
+:not(pre):not(.hljs) > code {
+	color: #C9AE75; /* Change the old color so it seems less like an error */
+	font-size: inherit;
+}
+
+/* Page Break : use <div class="page"/> to insert page break
+-------------------------------------------------------- */
+.page {
+	page-break-after: always;
+}
+
+.table-of-contents li{
+	list-style-type: initial;
+}
+
+</style>
+
+<style>
+@font-face{font-display:block;font-family:KaTeX_AMS;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_AMS-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_AMS-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_AMS-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Caligraphic;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Caligraphic-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Fraktur;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Fraktur-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-BoldItalic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-BoldItalic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-BoldItalic.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:italic;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Italic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Italic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Italic.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Main;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Main-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-BoldItalic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-BoldItalic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-BoldItalic.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Math;font-style:italic;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-Italic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-Italic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Math-Italic.ttf") format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:700;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Bold.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Bold.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Bold.ttf") format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:italic;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Italic.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Italic.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Italic.ttf") format("truetype")}@font-face{font-display:block;font-family:"KaTeX_SansSerif";font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_SansSerif-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Script;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Script-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Script-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Script-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size1;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size1-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size1-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size1-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size2;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size2-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size2-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size2-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size3;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size3-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size3-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size3-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Size4;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size4-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size4-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Size4-Regular.ttf") format("truetype")}@font-face{font-display:block;font-family:KaTeX_Typewriter;font-style:normal;font-weight:400;src:url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Typewriter-Regular.woff2") format("woff2"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Typewriter-Regular.woff") format("woff"),url("https://cdn.jsdelivr.net/npm/katex@0.16.2/dist/fonts/KaTeX_Typewriter-Regular.ttf") format("truetype")}.katex{font:normal 1.21em KaTeX_Main,Times New Roman,serif;line-height:1.2;position:relative;text-indent:0;text-rendering:auto}.katex *{-ms-high-contrast-adjust:none!important;border-color:currentColor}.katex .katex-version:after{content:"0.16.47"}.katex .katex-mathml{border:0;-webkit-clip-path:inset(50%);clip-path:inset(50%);height:1px;overflow:hidden;padding:0;position:absolute;width:1px}.katex .katex-html>.newline{display:block}.katex .base{position:relative;white-space:nowrap;width:-webkit-min-content;width:-moz-min-content;width:min-content}.katex .base,.katex .strut{display:inline-block}.katex .textbf{font-weight:700}.katex .textit{font-style:italic}.katex .textrm{font-family:KaTeX_Main}.katex .textsf{font-family:KaTeX_SansSerif}.katex .texttt{font-family:KaTeX_Typewriter}.katex .mathnormal{font-family:KaTeX_Math;font-style:italic}.katex .mathit{font-family:KaTeX_Main;font-style:italic}.katex .mathrm{font-style:normal}.katex .mathbf{font-family:KaTeX_Main;font-weight:700}.katex .boldsymbol{font-family:KaTeX_Math;font-style:italic;font-weight:700}.katex .amsrm,.katex .mathbb,.katex .textbb{font-family:KaTeX_AMS}.katex .mathcal{font-family:KaTeX_Caligraphic}.katex .mathfrak,.katex .textfrak{font-family:KaTeX_Fraktur}.katex .mathboldfrak,.katex .textboldfrak{font-family:KaTeX_Fraktur;font-weight:700}.katex .mathtt{font-family:KaTeX_Typewriter}.katex .mathscr,.katex .textscr{font-family:KaTeX_Script}.katex .mathsf,.katex .textsf{font-family:KaTeX_SansSerif}.katex .mathboldsf,.katex .textboldsf{font-family:KaTeX_SansSerif;font-weight:700}.katex .mathitsf,.katex .mathsfit,.katex .textitsf{font-family:KaTeX_SansSerif;font-style:italic}.katex .mainrm{font-family:KaTeX_Main;font-style:normal}.katex .vlist-t{border-collapse:collapse;display:inline-table;table-layout:fixed}.katex .vlist-r{display:table-row}.katex .vlist{display:table-cell;position:relative;vertical-align:bottom}.katex .vlist>span{display:block;height:0;position:relative}.katex .vlist>span>span{display:inline-block}.katex .vlist>span>.pstrut{overflow:hidden;width:0}.katex .vlist-t2{margin-right:-2px}.katex .vlist-s{display:table-cell;font-size:1px;min-width:2px;vertical-align:bottom;width:2px}.katex .vbox{align-items:baseline;display:inline-flex;flex-direction:column}.katex .hbox{width:100%}.katex .hbox,.katex .thinbox{display:inline-flex;flex-direction:row}.katex .thinbox{max-width:0;width:0}.katex .msupsub{text-align:left}.katex .mfrac>span>span{text-align:center}.katex .mfrac .frac-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline,.katex .hline,.katex .mfrac .frac-line,.katex .overline .overline-line,.katex .rule,.katex .underline .underline-line{min-height:1px}.katex .mspace{display:inline-block}.katex .smash{display:inline;line-height:0}.katex .clap,.katex .llap,.katex .rlap{position:relative;width:0}.katex .clap>.inner,.katex .llap>.inner,.katex .rlap>.inner{position:absolute}.katex .clap>.fix,.katex .llap>.fix,.katex .rlap>.fix{display:inline-block}.katex .llap>.inner{right:0}.katex .clap>.inner,.katex .rlap>.inner{left:0}.katex .clap>.inner>span{margin-left:-50%;margin-right:50%}.katex .rule{border:0 solid;display:inline-block;position:relative}.katex .hline,.katex .overline .overline-line,.katex .underline .underline-line{border-bottom-style:solid;display:inline-block;width:100%}.katex .hdashline{border-bottom-style:dashed;display:inline-block;width:100%}.katex .sqrt>.root{margin-left:.2777777778em;margin-right:-.5555555556em}.katex .fontsize-ensurer.reset-size1.size1,.katex .sizing.reset-size1.size1{font-size:1em}.katex .fontsize-ensurer.reset-size1.size2,.katex .sizing.reset-size1.size2{font-size:1.2em}.katex .fontsize-ensurer.reset-size1.size3,.katex .sizing.reset-size1.size3{font-size:1.4em}.katex .fontsize-ensurer.reset-size1.size4,.katex .sizing.reset-size1.size4{font-size:1.6em}.katex .fontsize-ensurer.reset-size1.size5,.katex .sizing.reset-size1.size5{font-size:1.8em}.katex .fontsize-ensurer.reset-size1.size6,.katex .sizing.reset-size1.size6{font-size:2em}.katex .fontsize-ensurer.reset-size1.size7,.katex .sizing.reset-size1.size7{font-size:2.4em}.katex .fontsize-ensurer.reset-size1.size8,.katex .sizing.reset-size1.size8{font-size:2.88em}.katex .fontsize-ensurer.reset-size1.size9,.katex .sizing.reset-size1.size9{font-size:3.456em}.katex .fontsize-ensurer.reset-size1.size10,.katex .sizing.reset-size1.size10{font-size:4.148em}.katex .fontsize-ensurer.reset-size1.size11,.katex .sizing.reset-size1.size11{font-size:4.976em}.katex .fontsize-ensurer.reset-size2.size1,.katex .sizing.reset-size2.size1{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size2.size2,.katex .sizing.reset-size2.size2{font-size:1em}.katex .fontsize-ensurer.reset-size2.size3,.katex .sizing.reset-size2.size3{font-size:1.1666666667em}.katex .fontsize-ensurer.reset-size2.size4,.katex .sizing.reset-size2.size4{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size2.size5,.katex .sizing.reset-size2.size5{font-size:1.5em}.katex .fontsize-ensurer.reset-size2.size6,.katex .sizing.reset-size2.size6{font-size:1.6666666667em}.katex .fontsize-ensurer.reset-size2.size7,.katex .sizing.reset-size2.size7{font-size:2em}.katex .fontsize-ensurer.reset-size2.size8,.katex .sizing.reset-size2.size8{font-size:2.4em}.katex .fontsize-ensurer.reset-size2.size9,.katex .sizing.reset-size2.size9{font-size:2.88em}.katex .fontsize-ensurer.reset-size2.size10,.katex .sizing.reset-size2.size10{font-size:3.4566666667em}.katex .fontsize-ensurer.reset-size2.size11,.katex .sizing.reset-size2.size11{font-size:4.1466666667em}.katex .fontsize-ensurer.reset-size3.size1,.katex .sizing.reset-size3.size1{font-size:.7142857143em}.katex .fontsize-ensurer.reset-size3.size2,.katex .sizing.reset-size3.size2{font-size:.8571428571em}.katex .fontsize-ensurer.reset-size3.size3,.katex .sizing.reset-size3.size3{font-size:1em}.katex .fontsize-ensurer.reset-size3.size4,.katex .sizing.reset-size3.size4{font-size:1.1428571429em}.katex .fontsize-ensurer.reset-size3.size5,.katex .sizing.reset-size3.size5{font-size:1.2857142857em}.katex .fontsize-ensurer.reset-size3.size6,.katex .sizing.reset-size3.size6{font-size:1.4285714286em}.katex .fontsize-ensurer.reset-size3.size7,.katex .sizing.reset-size3.size7{font-size:1.7142857143em}.katex .fontsize-ensurer.reset-size3.size8,.katex .sizing.reset-size3.size8{font-size:2.0571428571em}.katex .fontsize-ensurer.reset-size3.size9,.katex .sizing.reset-size3.size9{font-size:2.4685714286em}.katex .fontsize-ensurer.reset-size3.size10,.katex .sizing.reset-size3.size10{font-size:2.9628571429em}.katex .fontsize-ensurer.reset-size3.size11,.katex .sizing.reset-size3.size11{font-size:3.5542857143em}.katex .fontsize-ensurer.reset-size4.size1,.katex .sizing.reset-size4.size1{font-size:.625em}.katex .fontsize-ensurer.reset-size4.size2,.katex .sizing.reset-size4.size2{font-size:.75em}.katex .fontsize-ensurer.reset-size4.size3,.katex .sizing.reset-size4.size3{font-size:.875em}.katex .fontsize-ensurer.reset-size4.size4,.katex .sizing.reset-size4.size4{font-size:1em}.katex .fontsize-ensurer.reset-size4.size5,.katex .sizing.reset-size4.size5{font-size:1.125em}.katex .fontsize-ensurer.reset-size4.size6,.katex .sizing.reset-size4.size6{font-size:1.25em}.katex .fontsize-ensurer.reset-size4.size7,.katex .sizing.reset-size4.size7{font-size:1.5em}.katex .fontsize-ensurer.reset-size4.size8,.katex .sizing.reset-size4.size8{font-size:1.8em}.katex .fontsize-ensurer.reset-size4.size9,.katex .sizing.reset-size4.size9{font-size:2.16em}.katex .fontsize-ensurer.reset-size4.size10,.katex .sizing.reset-size4.size10{font-size:2.5925em}.katex .fontsize-ensurer.reset-size4.size11,.katex .sizing.reset-size4.size11{font-size:3.11em}.katex .fontsize-ensurer.reset-size5.size1,.katex .sizing.reset-size5.size1{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size5.size2,.katex .sizing.reset-size5.size2{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size5.size3,.katex .sizing.reset-size5.size3{font-size:.7777777778em}.katex .fontsize-ensurer.reset-size5.size4,.katex .sizing.reset-size5.size4{font-size:.8888888889em}.katex .fontsize-ensurer.reset-size5.size5,.katex .sizing.reset-size5.size5{font-size:1em}.katex .fontsize-ensurer.reset-size5.size6,.katex .sizing.reset-size5.size6{font-size:1.1111111111em}.katex .fontsize-ensurer.reset-size5.size7,.katex .sizing.reset-size5.size7{font-size:1.3333333333em}.katex .fontsize-ensurer.reset-size5.size8,.katex .sizing.reset-size5.size8{font-size:1.6em}.katex .fontsize-ensurer.reset-size5.size9,.katex .sizing.reset-size5.size9{font-size:1.92em}.katex .fontsize-ensurer.reset-size5.size10,.katex .sizing.reset-size5.size10{font-size:2.3044444444em}.katex .fontsize-ensurer.reset-size5.size11,.katex .sizing.reset-size5.size11{font-size:2.7644444444em}.katex .fontsize-ensurer.reset-size6.size1,.katex .sizing.reset-size6.size1{font-size:.5em}.katex .fontsize-ensurer.reset-size6.size2,.katex .sizing.reset-size6.size2{font-size:.6em}.katex .fontsize-ensurer.reset-size6.size3,.katex .sizing.reset-size6.size3{font-size:.7em}.katex .fontsize-ensurer.reset-size6.size4,.katex .sizing.reset-size6.size4{font-size:.8em}.katex .fontsize-ensurer.reset-size6.size5,.katex .sizing.reset-size6.size5{font-size:.9em}.katex .fontsize-ensurer.reset-size6.size6,.katex .sizing.reset-size6.size6{font-size:1em}.katex .fontsize-ensurer.reset-size6.size7,.katex .sizing.reset-size6.size7{font-size:1.2em}.katex .fontsize-ensurer.reset-size6.size8,.katex .sizing.reset-size6.size8{font-size:1.44em}.katex .fontsize-ensurer.reset-size6.size9,.katex .sizing.reset-size6.size9{font-size:1.728em}.katex .fontsize-ensurer.reset-size6.size10,.katex .sizing.reset-size6.size10{font-size:2.074em}.katex .fontsize-ensurer.reset-size6.size11,.katex .sizing.reset-size6.size11{font-size:2.488em}.katex .fontsize-ensurer.reset-size7.size1,.katex .sizing.reset-size7.size1{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size7.size2,.katex .sizing.reset-size7.size2{font-size:.5em}.katex .fontsize-ensurer.reset-size7.size3,.katex .sizing.reset-size7.size3{font-size:.5833333333em}.katex .fontsize-ensurer.reset-size7.size4,.katex .sizing.reset-size7.size4{font-size:.6666666667em}.katex .fontsize-ensurer.reset-size7.size5,.katex .sizing.reset-size7.size5{font-size:.75em}.katex .fontsize-ensurer.reset-size7.size6,.katex .sizing.reset-size7.size6{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size7.size7,.katex .sizing.reset-size7.size7{font-size:1em}.katex .fontsize-ensurer.reset-size7.size8,.katex .sizing.reset-size7.size8{font-size:1.2em}.katex .fontsize-ensurer.reset-size7.size9,.katex .sizing.reset-size7.size9{font-size:1.44em}.katex .fontsize-ensurer.reset-size7.size10,.katex .sizing.reset-size7.size10{font-size:1.7283333333em}.katex .fontsize-ensurer.reset-size7.size11,.katex .sizing.reset-size7.size11{font-size:2.0733333333em}.katex .fontsize-ensurer.reset-size8.size1,.katex .sizing.reset-size8.size1{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size8.size2,.katex .sizing.reset-size8.size2{font-size:.4166666667em}.katex .fontsize-ensurer.reset-size8.size3,.katex .sizing.reset-size8.size3{font-size:.4861111111em}.katex .fontsize-ensurer.reset-size8.size4,.katex .sizing.reset-size8.size4{font-size:.5555555556em}.katex .fontsize-ensurer.reset-size8.size5,.katex .sizing.reset-size8.size5{font-size:.625em}.katex .fontsize-ensurer.reset-size8.size6,.katex .sizing.reset-size8.size6{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size8.size7,.katex .sizing.reset-size8.size7{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size8.size8,.katex .sizing.reset-size8.size8{font-size:1em}.katex .fontsize-ensurer.reset-size8.size9,.katex .sizing.reset-size8.size9{font-size:1.2em}.katex .fontsize-ensurer.reset-size8.size10,.katex .sizing.reset-size8.size10{font-size:1.4402777778em}.katex .fontsize-ensurer.reset-size8.size11,.katex .sizing.reset-size8.size11{font-size:1.7277777778em}.katex .fontsize-ensurer.reset-size9.size1,.katex .sizing.reset-size9.size1{font-size:.2893518519em}.katex .fontsize-ensurer.reset-size9.size2,.katex .sizing.reset-size9.size2{font-size:.3472222222em}.katex .fontsize-ensurer.reset-size9.size3,.katex .sizing.reset-size9.size3{font-size:.4050925926em}.katex .fontsize-ensurer.reset-size9.size4,.katex .sizing.reset-size9.size4{font-size:.462962963em}.katex .fontsize-ensurer.reset-size9.size5,.katex .sizing.reset-size9.size5{font-size:.5208333333em}.katex .fontsize-ensurer.reset-size9.size6,.katex .sizing.reset-size9.size6{font-size:.5787037037em}.katex .fontsize-ensurer.reset-size9.size7,.katex .sizing.reset-size9.size7{font-size:.6944444444em}.katex .fontsize-ensurer.reset-size9.size8,.katex .sizing.reset-size9.size8{font-size:.8333333333em}.katex .fontsize-ensurer.reset-size9.size9,.katex .sizing.reset-size9.size9{font-size:1em}.katex .fontsize-ensurer.reset-size9.size10,.katex .sizing.reset-size9.size10{font-size:1.2002314815em}.katex .fontsize-ensurer.reset-size9.size11,.katex .sizing.reset-size9.size11{font-size:1.4398148148em}.katex .fontsize-ensurer.reset-size10.size1,.katex .sizing.reset-size10.size1{font-size:.2410800386em}.katex .fontsize-ensurer.reset-size10.size2,.katex .sizing.reset-size10.size2{font-size:.2892960463em}.katex .fontsize-ensurer.reset-size10.size3,.katex .sizing.reset-size10.size3{font-size:.337512054em}.katex .fontsize-ensurer.reset-size10.size4,.katex .sizing.reset-size10.size4{font-size:.3857280617em}.katex .fontsize-ensurer.reset-size10.size5,.katex .sizing.reset-size10.size5{font-size:.4339440694em}.katex .fontsize-ensurer.reset-size10.size6,.katex .sizing.reset-size10.size6{font-size:.4821600771em}.katex .fontsize-ensurer.reset-size10.size7,.katex .sizing.reset-size10.size7{font-size:.5785920926em}.katex .fontsize-ensurer.reset-size10.size8,.katex .sizing.reset-size10.size8{font-size:.6943105111em}.katex .fontsize-ensurer.reset-size10.size9,.katex .sizing.reset-size10.size9{font-size:.8331726133em}.katex .fontsize-ensurer.reset-size10.size10,.katex .sizing.reset-size10.size10{font-size:1em}.katex .fontsize-ensurer.reset-size10.size11,.katex .sizing.reset-size10.size11{font-size:1.1996142719em}.katex .fontsize-ensurer.reset-size11.size1,.katex .sizing.reset-size11.size1{font-size:.2009646302em}.katex .fontsize-ensurer.reset-size11.size2,.katex .sizing.reset-size11.size2{font-size:.2411575563em}.katex .fontsize-ensurer.reset-size11.size3,.katex .sizing.reset-size11.size3{font-size:.2813504823em}.katex .fontsize-ensurer.reset-size11.size4,.katex .sizing.reset-size11.size4{font-size:.3215434084em}.katex .fontsize-ensurer.reset-size11.size5,.katex .sizing.reset-size11.size5{font-size:.3617363344em}.katex .fontsize-ensurer.reset-size11.size6,.katex .sizing.reset-size11.size6{font-size:.4019292605em}.katex .fontsize-ensurer.reset-size11.size7,.katex .sizing.reset-size11.size7{font-size:.4823151125em}.katex .fontsize-ensurer.reset-size11.size8,.katex .sizing.reset-size11.size8{font-size:.578778135em}.katex .fontsize-ensurer.reset-size11.size9,.katex .sizing.reset-size11.size9{font-size:.6945337621em}.katex .fontsize-ensurer.reset-size11.size10,.katex .sizing.reset-size11.size10{font-size:.8336012862em}.katex .fontsize-ensurer.reset-size11.size11,.katex .sizing.reset-size11.size11{font-size:1em}.katex .delimsizing.size1{font-family:KaTeX_Size1}.katex .delimsizing.size2{font-family:KaTeX_Size2}.katex .delimsizing.size3{font-family:KaTeX_Size3}.katex .delimsizing.size4{font-family:KaTeX_Size4}.katex .delimsizing.mult .delim-size1>span{font-family:KaTeX_Size1}.katex .delimsizing.mult .delim-size4>span{font-family:KaTeX_Size4}.katex .nulldelimiter{display:inline-block;width:.12em}.katex .delimcenter,.katex .op-symbol{position:relative}.katex .op-symbol.small-op{font-family:KaTeX_Size1}.katex .op-symbol.large-op{font-family:KaTeX_Size2}.katex .accent>.vlist-t,.katex .op-limits>.vlist-t{text-align:center}.katex .accent .accent-body{position:relative}.katex .accent .accent-body:not(.accent-full){width:0}.katex .overlay{display:block}.katex .mtable .vertical-separator{display:inline-block;min-width:1px}.katex .mtable .arraycolsep{display:inline-block}.katex .mtable .col-align-c>.vlist-t{text-align:center}.katex .mtable .col-align-l>.vlist-t{text-align:left}.katex .mtable .col-align-r>.vlist-t{text-align:right}.katex .svg-align{text-align:left}.katex svg{fill:currentColor;stroke:currentColor;display:block;height:inherit;position:absolute;width:100%}.katex svg path{stroke:none}.katex svg{fill-rule:nonzero;fill-opacity:1;stroke-width:1;stroke-linecap:butt;stroke-linejoin:miter;stroke-miterlimit:4;stroke-dasharray:none;stroke-dashoffset:0;stroke-opacity:1}.katex img{border-style:none;max-height:none;max-width:none;min-height:0;min-width:0}.katex .stretchy{display:block;overflow:hidden;position:relative;width:100%}.katex .stretchy:after,.katex .stretchy:before{content:""}.katex .hide-tail{overflow:hidden;position:relative;width:100%}.katex .halfarrow-left{left:0;overflow:hidden;position:absolute;width:50.2%}.katex .halfarrow-right{overflow:hidden;position:absolute;right:0;width:50.2%}.katex .brace-left{left:0;overflow:hidden;position:absolute;width:25.1%}.katex .brace-center{left:25%;overflow:hidden;position:absolute;width:50%}.katex .brace-right{overflow:hidden;position:absolute;right:0;width:25.1%}.katex .x-arrow-pad{padding:0 .5em}.katex .cd-arrow-pad{padding:0 .55556em 0 .27778em}.katex .mover,.katex .munder,.katex .x-arrow{text-align:center}.katex .boxpad{padding:0 .3em}.katex .fbox,.katex .fcolorbox{border:.04em solid;box-sizing:border-box}.katex .cancel-pad{padding:0 .2em}.katex .cancel-lap{margin-left:-.2em;margin-right:-.2em}.katex .sout{border-bottom-style:solid;border-bottom-width:.08em}.katex .angl{border-right:.049em solid;border-top:.049em solid;box-sizing:border-box;margin-right:.03889em}.katex .anglpad{padding:0 .03889em}.katex .eqn-num:before{content:"(" counter(katexEqnNo) ")";counter-increment:katexEqnNo}.katex .mml-eqn-num:before{content:"(" counter(mmlEqnNo) ")";counter-increment:mmlEqnNo}.katex .mtr-glue{width:50%}.katex .cd-vert-arrow{display:inline-block;position:relative}.katex .cd-label-left{display:inline-block;position:absolute;right:calc(50% + .3em);text-align:left}.katex .cd-label-right{display:inline-block;left:calc(50% + .3em);position:absolute;text-align:right}.katex-display{display:block;margin:1em 0;text-align:center}.katex-display>.katex{display:block;text-align:center;white-space:nowrap}.katex-display>.katex>.katex-html{display:block;position:relative}.katex-display>.katex>.katex-html>.tag{position:absolute;right:0}.katex-display.leqno>.katex>.katex-html>.tag{left:0;right:auto}.katex-display.fleqn>.katex{padding-left:2em;text-align:left}body{counter-reset:katexEqnNo mmlEqnNo}
+
+</style>
+<style>
+body {
+    padding-top: 20px;
+}
+</style>
+</head>
+<body>
+    <div class="content-wrapper">
+        <h1 id="final-project" tabindex="-1">Final Project</h1>
+<p><strong>Team Number: 31</strong></p>
+<p><strong>Team Name: HeartWare</strong></p>
+<table>
+<thead>
+<tr>
+<th>Team Member Name</th>
+<th>Email Address</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Bryan Chen</td>
+<td>byxchen@engineering.upenn.edu</td>
+</tr>
+<tr>
+<td>Matt Hudson</td>
+<td>mrhudson@engineering.upenn.edu</td>
+</tr>
+<tr>
+<td>Jimmy Qiu</td>
+<td>boyuanq2@engineering.upenn.edu</td>
+</tr>
+</tbody>
+</table>
+<p><strong>GitHub Repository URL:</strong> https://github.com/upenn-embedded/mattjimmybryan</p>
+<p><strong>GitHub Pages Website URL:</strong> [for final submission]</p>
+<h2 id="final-project-proposal" tabindex="-1">Final Project Proposal</h2>
+<h3 id="1.-abstract" tabindex="-1">1. Abstract</h3>
+<p>In this project, we aim to develop a portable electrocardiogram (ECG) monitor using the ATmega328PB, peripheral circuitry and an LCD display for user interaction. The ECG signals will be acquired through surface electrodes, amplified using an instrumentation amplifier, and accompanied by signal filtering techniques to extract electrical cardiac activity. The LCD will continuously display the QRS complex while calculating the beats per minute (BPM). Additional features will include battery powered operation, audible alert when abnormal heart rates are detected, and LEDs to indicate device status (on or off). The final design will integrate hardware and software codesign and analog to digital signal conversion to provide real-time visualization of the user's cardiac health and basic information.</p>
+<h3 id="2.-motivation" tabindex="-1">2. Motivation</h3>
+<p>Cardiovascular disease remains a major public health concern, affecting ~131 million Americans in 2026. However, despite its prevalence, cardiac care and treatments impose significant financial boundaries, with procedures for implantable devices such as pacemakers costing between <span class="katex"><span class="katex-mathml"><math xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><mn>6</mn><mo separator="true">,</mo><mn>400</mn><mi>a</mi><mi>n</mi><mi>d</mi></mrow><annotation encoding="application/x-tex">6,400 and </annotation></semantics></math></span><span class="katex-html" aria-hidden="true"><span class="base"><span class="strut" style="height:0.8889em;vertical-align:-0.1944em;"></span><span class="mord">6</span><span class="mpunct">,</span><span class="mspace" style="margin-right:0.1667em;"></span><span class="mord">400</span><span class="mord mathnormal">an</span><span class="mord mathnormal">d</span></span></span></span>17,700. The steep cost paired with the large affected demographic make accessible technologies even more necessary in improving awareness and health of the greater population. Our project aims to address these needs by developing a low cost and portable medical device for real time display of a user's current cardiovascular health. By combining inexpensive electrical components with embedded firmware we can provide access to those who may be concerned about their health with a significantly smaller financial risk. While our device will not be able to replace professional equipment, or clinical care, it represents an opportunity to explore how engineering techniques can create an affordable device to provide basic information and create a larger understanding to the general population.</p>
+<p>Source: <a href="https://www.heart.org/-/media/PHD-Files-2/Science-News/2/2026-Heart-and-Stroke-Stat-Update/At-A-Glance/2026-Stats-Update-Fact-Sheet-At-A-Glance-Statistics_final.pdf?sc_lang=en&amp;utm_source=chatgpt.com">2026 Heart and Stroke Statistics Fact Sheet</a></p>
+<h3 id="3.-system-block-diagram" tabindex="-1">3. System Block Diagram</h3>
+<p><img src="image/README/1792942552693.png" alt="1792942552693"></p>
+<p><strong>Technical Topics Covered</strong></p>
+<p>Our project will incorporate at least three advanced technical topics from ESE 5190:</p>
+<ol>
+<li><strong>Noise Filtering and Signal Conditioning:</strong> Amplification and filtering of ECG signals.</li>
+<li><strong>Timers and Interrupts:</strong> Timer-driven ADC sampling to acquire ECG signals, and manage buzzer, LED, and GPIOs.</li>
+<li><strong>Digital Signal Processing:</strong> R-peak detection and R–R interval calculations to determine heart rate in BPM.</li>
+</ol>
+<h3 id="4.-design-sketches" tabindex="-1">4. Design Sketches</h3>
+<p><img src="image/README/1792942565653.png" alt="1792942565653"></p>
+<p><img src="ESE5190Sketch.png" alt="ESE 5190 project sketch"></p>
+<h3 id="5.-software-requirements-specification-(srs)" tabindex="-1">5. Software Requirements Specification (SRS)</h3>
+<p><strong>5.1 Definitions and Abbreviations</strong></p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS</td>
+<td>Software Requirements Specification: defines required firmware behavior and how it will be validated.</td>
+</tr>
+<tr>
+<td>Firmware</td>
+<td>Software running on the ATmega328PB that controls ECG sampling, signal processing, the display, and user interaction.</td>
+</tr>
+<tr>
+<td>ADC</td>
+<td>Analog-to-digital converter: the ATmega328PB peripheral that converts the conditioned ECG voltage into digital samples.</td>
+</tr>
+<tr>
+<td>ECG</td>
+<td>Electrocardiogram: a recording of the heart's electrical activity.</td>
+</tr>
+<tr>
+<td>HR</td>
+<td>Heart rate: the number of heartbeats per minute.</td>
+</tr>
+<tr>
+<td>BPM</td>
+<td>Beats per minute: the unit used to report heart rate.</td>
+</tr>
+<tr>
+<td>QRS Complex</td>
+<td>The portion of an ECG waveform associated with ventricular depolarization.</td>
+</tr>
+<tr>
+<td>R Peak</td>
+<td>A prominent peak within the QRS complex used to identify a heartbeat.</td>
+</tr>
+<tr>
+<td>Hz</td>
+<td>Hertz: one cycle or event per second, used to express sampling rates, display refresh rates, and buzzer frequencies.</td>
+</tr>
+<tr>
+<td>Sampling Rate</td>
+<td>The number of analog signal measurements acquired per second, expressed in hertz (Hz).</td>
+</tr>
+<tr>
+<td>Refresh Rate</td>
+<td>The number of display updates per second, expressed in hertz (Hz).</td>
+</tr>
+<tr>
+<td>LCD</td>
+<td>Liquid crystal display: the screen used to show the ECG waveform, BPM, and device messages.</td>
+</tr>
+<tr>
+<td>LED</td>
+<td>Light-emitting diode: the indicator used to show device status.</td>
+</tr>
+<tr>
+<td>UI</td>
+<td>User interface: the buttons, display, and indicators used to interact with the device.</td>
+</tr>
+<tr>
+<td>UART</td>
+<td>Universal Asynchronous Receiver/Transmitter: a serial interface used for debugging and measurement logs.</td>
+</tr>
+<tr>
+<td>Interrupt</td>
+<td>An event that temporarily redirects firmware execution to handle a time-sensitive task, such as sampling.</td>
+</tr>
+<tr>
+<td>Signal Loss</td>
+<td>A disconnected ECG input or absence of a valid ECG signal. After 10 seconds, the firmware displays a no-signal message and suppresses the BPM reading and buzzer alert until a valid signal returns.</td>
+</tr>
+<tr>
+<td>Simulated ECG</td>
+<td>A test waveform representing an ECG signal, used to validate sampling, waveform display, and heart-rate calculation at known rates.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>5.2 Functionality</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Validation technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS-01</td>
+<td><strong>ECG Sampling:</strong> The ATmega328PB shall sample the analog signal using its internal ADC at a minimum frequency of 125 Hz and a target of 500 Hz.</td>
+<td>Apply a simulated ECG waveform and verify the sampling rate using UART, timer interrupts, or an oscilloscope.</td>
+</tr>
+<tr>
+<td>SRS-02</td>
+<td><strong>Real-Time Visualization:</strong> The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The display refresh rate shall be at least 50 Hz to appear seamless.</td>
+<td>Apply a simulated ECG waveform and verify that the displayed QRS complex matches the input. Ensure that the LCD runs for a minimum of 3 minutes without freezing or glitching.</td>
+</tr>
+<tr>
+<td>SRS-03</td>
+<td><strong>Heart Rate Calculation:</strong> The system shall detect the R peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate.</td>
+<td>Provide pulsed signals at 3 different rates and ensure the BPM indicator on the LCD or through UART is within +/- 5 BPM of the actual rate.</td>
+</tr>
+<tr>
+<td>SRS-04</td>
+<td><strong>Buzzer Alert for Abnormal Heart Rate:</strong> The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The buzzer will generate 200 Hz for under 60 BPM and 400 Hz for over 100 BPM.</td>
+<td>Hardcode BPM values outside the intended range in the firmware and verify that the frequencies are approximately 200 Hz and 400 Hz, respectively. Then test within the 60 to 100 BPM range and confirm that no buzzer output is triggered.</td>
+</tr>
+<tr>
+<td>SRS-05</td>
+<td><strong>UI Control:</strong> Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle the display option between the ECG waveform and heart rate information.</td>
+<td>Press the button repeatedly and verify that ECG acquisition starts and stops, the LCD changes modes, and the LED responds correctly.</td>
+</tr>
+<tr>
+<td>SRS-06</td>
+<td><strong>Signal Loss Handling:</strong> If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a &quot;No Signal&quot; or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.</td>
+<td>Disconnect the electrodes or simulated input. Verify the message appears within the required time and that the BPM reading and any applicable buzzer alert resume only after the signal returns.</td>
+</tr>
+<tr>
+<td>SRS-07</td>
+<td><strong>BPM Display:</strong> After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.</td>
+<td>Apply simulated ECG signals at several known heart rates and measure the time from a rate change to the corresponding display update using a stopwatch or phone.</td>
+</tr>
+<tr>
+<td>SRS-08</td>
+<td><strong>Continuous Operation:</strong> The system shall acquire and display ECG data continuously for at least 5 minutes without freezing or requiring a reset of the system.</td>
+<td>Run the device with a simulated ECG input for 5 minutes and check for interruptions, display freezes, or unexpected resets. If this passes, run the device for an extended period and record the time of any faults.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="6.-hardware-requirements-specification-(hrs)" tabindex="-1">6. Hardware Requirements Specification (HRS)</h3>
+<p><strong>6.1 Definitions and Abbreviations</strong></p>
+<table>
+<thead>
+<tr>
+<th>Term</th>
+<th>Definition</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HRS</td>
+<td>Hardware Requirements Specification: defines required electrical and physical characteristics and how they will be validated.</td>
+</tr>
+<tr>
+<td>Single-Lead ECG</td>
+<td>One ECG measurement channel obtained from the voltage difference between two measurement electrodes, with a third electrode used for body bias.</td>
+</tr>
+<tr>
+<td>Lead-Off Detection</td>
+<td>Detection of a disconnected measurement electrode.</td>
+</tr>
+<tr>
+<td>PWM</td>
+<td>Pulse-width modulation: a digital output waveform used to drive the passive piezoelectric transducer.</td>
+</tr>
+<tr>
+<td>I²C</td>
+<td>Inter-Integrated Circuit: a synchronous serial interface using clock and data lines.</td>
+</tr>
+<tr>
+<td>SPI</td>
+<td>Serial Peripheral Interface: a synchronous serial interface used to communicate with peripheral devices such as the display.</td>
+</tr>
+<tr>
+<td>Passive Piezoelectric Transducer</td>
+<td>An audible output component driven by an external electrical waveform, allowing firmware to select the alert frequency.</td>
+</tr>
+<tr>
+<td>Momentary Pushbutton</td>
+<td>A switch that returns to its resting state when released and provides user input to the ATmega328PB.</td>
+</tr>
+<tr>
+<td>Regulated Supply</td>
+<td>A power supply designed to maintain the required output voltage as battery voltage and circuit load change. The project requires 3.3 V ±5%.</td>
+</tr>
+<tr>
+<td>Clipping</td>
+<td>Distortion that occurs when a signal exceeds the voltage range a circuit or ADC can represent.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>6.2 Functionality</strong></p>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Description</th>
+<th>Validation technique</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HRS-01</td>
+<td><strong>ECG Signal Acquisition:</strong> The system shall use a three-electrode, single-lead ECG analog front end to acquire cardiac electrical activity and provide an analog output compatible with the ATmega328PB ADC input range. The ECG front end shall also provide lead-off detection to identify disconnected measurement electrodes.</td>
+<td>Apply a known test waveform to the ECG front end and verify that its analog output remains within the ADC input range without clipping. Connect and disconnect the measurement electrodes individually and verify that the corresponding lead-off signals are detected by the ATmega328PB.</td>
+</tr>
+<tr>
+<td>HRS-02</td>
+<td><strong>System Power:</strong> The system shall operate from a regulated 3.3 V ±5% supply. All major components, including the ATmega328PB, ECG analog front end, display, and user-interface circuitry, shall be electrically compatible with the 3.3 V power and logic domain.</td>
+<td>Measure the 3.3 V rail with a digital multimeter while the complete system is operating. Verify that the supply voltage remains between 3.135 V and 3.465 V and that all connected subsystems operate normally without resets or communication failures.</td>
+</tr>
+<tr>
+<td>HRS-03</td>
+<td><strong>Graphical Display:</strong> The system shall include a graphical display with a resolution of at least 128 × 64 pixels, communicating with the ATmega328PB through I²C or SPI. The display hardware shall support simultaneous visualization of the ECG waveform, BPM value, and electrode connection status.</td>
+<td>Display a known test waveform, BPM value, and lead status simultaneously. Verify that all elements are clearly visible and that digital communication between the ATmega328PB and display operates correctly using a logic analyser or oscilloscope.</td>
+</tr>
+<tr>
+<td>HRS-04</td>
+<td><strong>Audible Alert Output:</strong> The system shall include a passive piezoelectric transducer driven by a PWM-capable output of the ATmega328PB. The transducer shall be capable of producing at least two distinguishable audible tones for different alert conditions while operating from the 3.3 V system.</td>
+<td>Drive the piezo with two programmed PWM frequencies and verify the output waveform and frequency using an oscilloscope or logic analyzer. Confirm that both tones are clearly audible and distinguishable during normal device operation.</td>
+</tr>
+<tr>
+<td>HRS-05</td>
+<td><strong>User Control Input:</strong> The system shall include a momentary pushbutton connected to a digital input of the ATmega328PB to allow the user to switch between the idle and active measurement. Additionally it will include a button to toggle between the QRS wave and statistics(BPM). states.</td>
+<td>Press the pushbutton repeatedly and verify that the ATmega328PB detects each press and correctly transitions between idle and active measurement states without unintended multiple transitions. Verify that pressing the pushbutton updates the LCD screen.</td>
+</tr>
+<tr>
+<td>HRS-06</td>
+<td><strong>Portable Battery Power:</strong> The system shall operate from a standalone battery-powered source and provide the regulated 3.3 V ±5% supply defined in HRS-02. While ECG electrodes are attached to a user, the device shall not be simultaneously connected to mains-powered equipment or a USB-powered host computer.</td>
+<td>Power the complete system solely from the battery source and operate the ECG acquisition, display, status indicators, and alert circuitry for at least 5 minutes. Verify that the system remains functional without resets and that the regulated supply remains within the required range.</td>
+</tr>
+<tr>
+<td>HRS-07</td>
+<td><strong>Status Indicator:</strong> The system shall include at least one LED driven by a digital output of the ATmega328PB to provide a visible indication of the device operating state.</td>
+<td>Command the system between idle and active measurement states using the control button and verify that the LED changes state accordingly. Measure the LED control signal with a multimeter, oscilloscope, or logic analyzer to verify correct electrical operation.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="7.-bill-of-materials-(bom)" tabindex="-1">7. Bill of Materials (BOM)</h3>
+<p>https://docs.google.com/spreadsheets/d/1KBFTJuBjLsbWtBLyIm2XzEv-prqk1y54U0NLaHctBtY/edit?usp=sharing</p>
+<h3 id="8.-final-demo-goals" tabindex="-1">8. Final Demo Goals</h3>
+<p>For our final demonstration, our team will showcase the portable ECG by connecting it to at least two team members using the three surface electrodes on each wrist and the left ankle. With the device operating on a battery pack, we will demonstrate its ability to continuously update the QRS waveform on the LCD while the user is moving. We will first display each team member's resting heart rate while they are sitting or standing in place, and then have them perform some reasonable, light activity to elevate their heart rate. While they are moving, the LCD should show the QRS waveform updating and the BPM indication increasing, then slowly decreasing post-activity. This demonstration will exemplify the device's real-time signal acquisition without confining the person to a specific location.</p>
+<p>The demonstration will be completed indoors and will not require any external or specialized equipment. The primary constraints will be ensuring consistent electrode placement across team members and ensuring that the batteries have enough power to keep the device on throughout the demonstration. A backup ECG signal will also be provided in case live measurements are unsuccessful at the time of the demonstration or cannot be performed safely.</p>
+<h3 id="9.-sprint-planning" tabindex="-1">9. Sprint Planning</h3>
+<p>Our team will organize the project into multiple sprints, each with specific milestones and measurable deliverables. We will prioritize ECG signal acquisition, ADC sampling, waveform visualization, and preliminary BPM calculation for the MVP demo on November 20, 2026. The following sprint will focus on BPM refinements, display controls, status LEDs, and audible alerts before portable integration. Each sprint will build upon the previous one, allowing us to identify and resolve technical challenges and reevaluate future goals. We will evaluate completed tasks against our software and hardware requirements to ensure we remain on schedule.</p>
+<table>
+<thead>
+<tr>
+<th>Sprint</th>
+<th>Schedule and milestone</th>
+<th>Planned work</th>
+<th>Deliverable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Sprint 1: Circuit Development and Initial Integration</td>
+<td>October 26 to November 13. November 6: Finalize bill of materials, component selection, and parts ordering. Begin analog circuit prototyping and develop initial ADC and LCD test programs. November 13 (Sprint Review <span class="obsidian-tag">#1</span>): Demonstrate ECG signal amplification and filtering using a simulated input, verify ADC sampling through UART, and establish basic LCD communication.</td>
+<td>Finalize components. Prototype the analog circuit. Develop and test ADC and LCD interfaces.</td>
+<td>Functional analog acquisition circuit and independently tested MCU/LCD interfaces.</td>
+</tr>
+<tr>
+<td>Sprint 2: Signal Processing and MVP Demo</td>
+<td>November 14 to November 20, 2026. November 20 (Sprint Review <span class="obsidian-tag">#2</span> and MVP Demo): Demonstrate ECG acquisition, ADC sampling, waveform visualization, and preliminary BPM calculation using simulated ECG signals.</td>
+<td>Integrate the filtered analog ECG signal with the ATmega328PB. Implement continuous ADC sampling and real-time LCD waveform visualization. Develop R-peak detection and preliminary BPM calculation.</td>
+<td>Working MVP with integrated ECG acquisition, ADC sampling, waveform visualization, and preliminary BPM calculation by November 20.</td>
+</tr>
+<tr>
+<td>Sprint 3: Refinement and Validation</td>
+<td>November 21 to November 25. November 25: Complete refinements and validate the remaining core software and hardware requirements.</td>
+<td>Refine BPM calculation and validate it against simulated ECG signals at known heart rates. Integrate display controls, status LEDs, and buzzer functionality. Resolve remaining hardware/software communication issues.</td>
+<td>Refined ECG monitor prototype with validated BPM calculation, display controls, status indicators, and audible alerts.</td>
+</tr>
+<tr>
+<td>Sprint 4: Portable Integration and Final Demonstration</td>
+<td>November 26 to December 4. December 4 (Final Demo): Demonstrate the portable monitor on two team members, showing an increase in BPM and decreased R-R intervals following physical activity. December 7: Complete final documentation, GitHub updates, and project report.</td>
+<td>Integrate all components with the battery supply and portable enclosure. Validate signal quality, BPM accuracy, battery operation, and user interface functionality. Following instructor-approved electrical safety verification, test ECG acquisition on team members at rest and after light physical activity. Complete final documentation and project report.</td>
+<td>Fully integrated portable ECG prototype with documented validation results and updated GitHub project materials.</td>
+</tr>
+</tbody>
+</table>
+<p>Responsibilities will be divided among Bryan, Jimmy, and Matt, with individual ownership of analog ECG acquisition, embedded firmware and signal processing, and display and mechanical integration. All three members will collaborate on system integration, testing, and validation.</p>
+<p><strong>This is the end of the Project Proposal section. The remaining sections will be filled out based on the milestone schedule.</strong></p>
+<h2 id="sprint-review" tabindex="-1">Sprint Review <span class="obsidian-tag">#1</span></h2>
+<h3 id="last-week's-progress" tabindex="-1">Last week's progress</h3>
+<h4 id="buzzer-updates-(srs-04)-(hrs-04)" tabindex="-1">Buzzer Updates (SRS-04) (HRS-04)</h4>
+<p>The buzzer was implemented using Timer2 on the ATMega328PB with PD3 used as the PWM output pin. Two separate frequencies of ~200Hz and ~400Hz were generated to correspond with heart-rate conditions in the SRS-04 specification.</p>
+<p><img src="image/README/1794532425514.png" alt="1794532425514"></p>
+<p><img src="image/README/1794532433351.png" alt="1794532433351"></p>
+<p>code: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/buzzer.c">Buzzer Code</a></p>
+<p>These oscilliscope images demonstrate that our firmware allows us to run the specified frequencies for bradycardia and tachycardia on our system. 200Hz for bradycardia and 400Hz for tachycardia. This testing demonstrated that the microcontroller can generate two distinguishable frequencies mimicking our HRS-04 specification.</p>
+<h4 id="lcd-updates-(hrs-03)" tabindex="-1">LCD Updates (HRS-03)</h4>
+<p>LCD communication and display functionality were successfully implemented and tested. The display is currently capable of updating different battery conditions, displaying the team name, our operating modes, and an empty section for the live QRS complex that will be generated once our hardware arrives. These tests establish basic communication using SPI to transfer data between the ATMega328PB and the LCD. The real team ECG waveform propogated onto the LCD is still required before full signoff on HRS-03, but as much progress was made with the current hardware constraints.</p>
+<p><img src="image/README/w-s1.jpg" alt="alt text">
+demonstration of 80% battery life mapped to the LCD</p>
+<p><img src="image/README/w-s2.jpg" alt="alt text">
+demonstration of 45% battery life mapped to the LCD</p>
+<p><img src="image/README/w-s3.jpg" alt="alt text">
+demonstration of 6% battery life mapped to the LCD</p>
+<p><img src="image/README/w-s4.jpg" alt="alt text">
+demonstration of connection/status indicator functionality (connected)</p>
+<p><img src="image/README/w-s5.jpg" alt="alt text"></p>
+<p>code: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/lcd.c">LCD File</a>
+demonstration of connection/status indicator functionality (disconnected)</p>
+<h4 id="ecg-filter-updates-(srs-01)" tabindex="-1">ECG Filter Updates (SRS-01)</h4>
+<p>code: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/ecgfilter.c">ECG Filter File</a></p>
+<p>The initial ECG acquisition and ADC processing firmware was developed in preparation for the arrival of our heart rate sensors still pending arrival. The current state of the implementation uses an array of size 250 to hold data points of the tracked heart rate. The samples are collected through the ADC and Timer1 on PC0 with a sampling rate of 500Hz. The stored data in the buffer will later be what gets used to plot our QRS on the LCD.</p>
+<p>A preliminary R-R interval estimation was also started, however without the sensors it is not possible to accurately predict thresholds and logic to track until parts arrive. Full signoff of SRS-01 will be completed once the ECG hardware and electrodes are available and the actual rates and ADC thresholds can be tested.</p>
+<h3 id="current-state-of-project" tabindex="-1">Current state of project</h3>
+<p>As of November 13th, 2026 several major subsystems are functioning independently. The buzzer has been implemented, and verified at required frequencies (200Hz and 400Hz). The basic LCD display communication is consistenly functioning from an on/off state, updates on battery and status are functional and the overall display layout is in place for ease of further expansion to live data tracking. Additionally, the ECG firmware is in place for time controlled sampling and data storage. However, this portion of the system has not yet been validated.</p>
+<p>The primary remaining challenge wil be integrating the ADC data collection and plotting algorithm, along with adding an additional button to control the mode and LCD information displayed (QRS, health related statistics and information, etc.)</p>
+<h3 id="next-week's-plan" tabindex="-1">Next week's plan</h3>
+<p>As parts start to funnel in we plan on continuously integrating up to our minimally viable product (MVP) demo that we will be demonstrating on the Friday before Thanksgiving. As the remaining hardware and electrodes for our system arrive we will begin to start connecting the independent systems together to ensure functionality works as expected.</p>
+<p>We have created the following tasks that we intend to work on moving forward.</p>
+<p>Tasks:</p>
+<ol>
+<li>Integration of ECG analog filtration system with ADC</li>
+<li>Verify 500 Hz sampling rate</li>
+<li>Test R-R peak detection</li>
+<li>Verify BPM calculation</li>
+<li>Integrate BPM with buzer</li>
+<li>Add LCD mode control button</li>
+</ol>
+<h2 id="sprint-review-1" tabindex="-1">Sprint Review <span class="obsidian-tag">#2</span></h2>
+<h3 id="last-week's-progress-1" tabindex="-1">Last week's progress</h3>
+<h3 id="current-state-of-project-1" tabindex="-1">Current state of project</h3>
+<h3 id="next-week's-plan-1" tabindex="-1">Next week's plan</h3>
+<h2 id="mvp-demo" tabindex="-1">MVP Demo</h2>
+<h2 id="final-report" tabindex="-1">Final Report</h2>
+<p>Don't forget to make the GitHub pages public website!
+If you've never made a GitHub pages website before, you can follow this webpage (though, substitute your final project repository for the GitHub username one in the quickstart guide):  <a href="https://docs.github.com/en/pages/quickstart">https://docs.github.com/en/pages/quickstart</a></p>
+<h3 id="1.-video" tabindex="-1">1. Video</h3>
+<h3 id="2.-images" tabindex="-1">2. Images</h3>
+<h3 id="3.-results" tabindex="-1">3. Results</h3>
+<h4 id="3.1-software-requirements-specification-(srs)-results" tabindex="-1">3.1 Software Requirements Specification (SRS) Results</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Description</th>
+<th>Validation Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SRS-01</td>
+<td>The IMU 3-axis acceleration will be measured with 16-bit depth every 100 milliseconds +/-10 milliseconds.</td>
+<td>Confirmed, logged output from the MCU is saved to &quot;validation&quot; folder in GitHub repository.</td>
+</tr>
+</tbody>
+</table>
+<h4 id="3.2-hardware-requirements-specification-(hrs)-results" tabindex="-1">3.2 Hardware Requirements Specification (HRS) Results</h4>
+<table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Description</th>
+<th>Validation Outcome</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>HRS-01</td>
+<td>A distance sensor shall be used for obstacle detection. The sensor shall detect obstacles at a maximum distance of at least 10 cm.</td>
+<td>Confirmed, sensed obstacles up to 15 cm. Video in &quot;validation&quot; folder, shows tape measure and logged output to terminal.</td>
+</tr>
+<tr>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<h3 id="4.-conclusion" tabindex="-1">4. Conclusion</h3>
+<h2 id="references" tabindex="-1">References</h2>
+
+    </div>
+</body>
+</html>
