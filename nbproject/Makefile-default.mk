@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=lcd.c ST7735.c uart.c LCD_GFX.c
+SOURCEFILES_QUOTED_IF_SPACED=heartware.c lcd.c ST7735.c uart.c LCD_GFX.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/lcd.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/lcd.o.d ${OBJECTDIR}/ST7735.o.d ${OBJECTDIR}/uart.o.d ${OBJECTDIR}/LCD_GFX.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/heartware.o ${OBJECTDIR}/lcd.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/heartware.o.d ${OBJECTDIR}/lcd.o.d ${OBJECTDIR}/ST7735.o.d ${OBJECTDIR}/uart.o.d ${OBJECTDIR}/LCD_GFX.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/lcd.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o
+OBJECTFILES=${OBJECTDIR}/heartware.o ${OBJECTDIR}/lcd.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o
 
 # Source Files
-SOURCEFILES=lcd.c ST7735.c uart.c LCD_GFX.c
+SOURCEFILES=heartware.c lcd.c ST7735.c uart.c LCD_GFX.c
 
 
 
@@ -88,50 +88,62 @@ MP_PROCESSOR_OPTION=ATmega328PB
 # ------------------------------------------------------------------------------------
 # Rules for buildStep: compile
 ifeq ($(TYPE_IMAGE), DEBUG_RUN)
-${OBJECTDIR}/lcd.o: lcd.c  .generated_files/flags/default/e1bae4c1c421d3df3b7d6e8617952ca562349ba5 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/heartware.o: heartware.c  .generated_files/flags/default/d3889b572f6d85b5a6eca117124cba6e80999539 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/heartware.o.d 
+	@${RM} ${OBJECTDIR}/heartware.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/heartware.o.d" -MT "${OBJECTDIR}/heartware.o.d" -MT ${OBJECTDIR}/heartware.o -o ${OBJECTDIR}/heartware.o heartware.c 
+	
+${OBJECTDIR}/lcd.o: lcd.c  .generated_files/flags/default/e9476cd301a459a67270ceffa723449fca074704 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/lcd.o.d 
 	@${RM} ${OBJECTDIR}/lcd.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/lcd.o.d" -MT "${OBJECTDIR}/lcd.o.d" -MT ${OBJECTDIR}/lcd.o -o ${OBJECTDIR}/lcd.o lcd.c 
 	
-${OBJECTDIR}/ST7735.o: ST7735.c  .generated_files/flags/default/b6de066845ac5bebaeb74cd95065c6f646c327f6 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/ST7735.o: ST7735.c  .generated_files/flags/default/ece54d8d7623f7c5458ec66f4c30dd6256406fd6 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/ST7735.o.d 
 	@${RM} ${OBJECTDIR}/ST7735.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/ST7735.o.d" -MT "${OBJECTDIR}/ST7735.o.d" -MT ${OBJECTDIR}/ST7735.o -o ${OBJECTDIR}/ST7735.o ST7735.c 
 	
-${OBJECTDIR}/uart.o: uart.c  .generated_files/flags/default/700c7d3d425970a208188707b0160fd402bf749f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/uart.o: uart.c  .generated_files/flags/default/c736d8cacb97f25dc8ea88087b3ee12a966e0718 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/uart.o.d 
 	@${RM} ${OBJECTDIR}/uart.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/uart.o.d" -MT "${OBJECTDIR}/uart.o.d" -MT ${OBJECTDIR}/uart.o -o ${OBJECTDIR}/uart.o uart.c 
 	
-${OBJECTDIR}/LCD_GFX.o: LCD_GFX.c  .generated_files/flags/default/a624f954fe1d7f641f5bacb2d2b79c9d0d702b49 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/LCD_GFX.o: LCD_GFX.c  .generated_files/flags/default/cac30d4a164dea19d5f0a34fa6c5b9f790bc69f0 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/LCD_GFX.o.d 
 	@${RM} ${OBJECTDIR}/LCD_GFX.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/LCD_GFX.o.d" -MT "${OBJECTDIR}/LCD_GFX.o.d" -MT ${OBJECTDIR}/LCD_GFX.o -o ${OBJECTDIR}/LCD_GFX.o LCD_GFX.c 
 	
 else
-${OBJECTDIR}/lcd.o: lcd.c  .generated_files/flags/default/7268ec865700c62f625ecf6f9bc23037f078ea3b .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/heartware.o: heartware.c  .generated_files/flags/default/daae0c26553b434b57bce09dde6cc9d73ddce8a7 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/heartware.o.d 
+	@${RM} ${OBJECTDIR}/heartware.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/heartware.o.d" -MT "${OBJECTDIR}/heartware.o.d" -MT ${OBJECTDIR}/heartware.o -o ${OBJECTDIR}/heartware.o heartware.c 
+	
+${OBJECTDIR}/lcd.o: lcd.c  .generated_files/flags/default/4801ca4185ecf5e0f93999528f8672b713bd705f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/lcd.o.d 
 	@${RM} ${OBJECTDIR}/lcd.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/lcd.o.d" -MT "${OBJECTDIR}/lcd.o.d" -MT ${OBJECTDIR}/lcd.o -o ${OBJECTDIR}/lcd.o lcd.c 
 	
-${OBJECTDIR}/ST7735.o: ST7735.c  .generated_files/flags/default/8af995648a27f60ae9c1e95f629fa74a19b31ee5 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/ST7735.o: ST7735.c  .generated_files/flags/default/dcd76ceb55c2ab0d5e7181b4ee544cecf0e2393f .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/ST7735.o.d 
 	@${RM} ${OBJECTDIR}/ST7735.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/ST7735.o.d" -MT "${OBJECTDIR}/ST7735.o.d" -MT ${OBJECTDIR}/ST7735.o -o ${OBJECTDIR}/ST7735.o ST7735.c 
 	
-${OBJECTDIR}/uart.o: uart.c  .generated_files/flags/default/bea20f5adcfb73f2e77f0fe0b9449f9e6359c087 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/uart.o: uart.c  .generated_files/flags/default/47bd1f7f32af203d6a46131e01325976bbb06a9 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/uart.o.d 
 	@${RM} ${OBJECTDIR}/uart.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/uart.o.d" -MT "${OBJECTDIR}/uart.o.d" -MT ${OBJECTDIR}/uart.o -o ${OBJECTDIR}/uart.o uart.c 
 	
-${OBJECTDIR}/LCD_GFX.o: LCD_GFX.c  .generated_files/flags/default/b7e6ee4eae6a9dbb77c2b459fadd5f194921b4fc .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+${OBJECTDIR}/LCD_GFX.o: LCD_GFX.c  .generated_files/flags/default/6aa7e34a5e78f6180f42be4210bd6d950953aea2 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/LCD_GFX.o.d 
 	@${RM} ${OBJECTDIR}/LCD_GFX.o 

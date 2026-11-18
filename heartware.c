@@ -5,13 +5,26 @@
 #include "LCD_GFX.h"
 #include <util/delay.h>
 #include <stdlib.h>
+#include <stdint.h>
+#include "lcd.h"
+#include "buzzer.h"
+#include "ecgfilter.h"
 
-void Initialize(void)
-{
-}
+
+
 
 int main(void)
 {
-    Initialize();
+    LCD_Init();
+    Buzzer_Init();
+
+    uint16_t BPM = 101;
+
+
+    while (1) {
+        LCD_Update();
+        UpdateBuzzer(BPM);
+    }
+
     return 0;
 }
