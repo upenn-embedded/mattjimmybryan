@@ -5,6 +5,7 @@
 #include <stdint.h>
 #include "ST7735.h"
 #include "LCD_GFX.h"
+#include "ledstatus.h"
 #include "lcd.h"
 
 #define BUTTON_PIN PB4
@@ -32,6 +33,10 @@
 #define BATTERY_FILL_RIGHT (BATTERY_RIGHT - 1)
 #define BATTERY_FILL_WIDTH 25
 
+#define STATUS_DISCONNECT 0
+#define STATUS_CONNECT   1
+
+static uint8_t currentStatus = STATUS_CONNECT;
 volatile uint8_t brightness = 100;
 volatile uint16_t color = WHITE;
 // volatile uint8_t buzzerTicks = 0;
@@ -49,16 +54,30 @@ static void drawMainBox(void) {
     LCD_drawLine(MAIN_LEFT, MAIN_BOTTOM, MAIN_LEFT, MAIN_TOP, BLACK);
 }
 
-static void drawStatus(uint16_t condition) {
+static void drawStatus(void) {
     static char status[] = "Status";
     uint16_t color;
-    if (condition == 1) color = GREEN; // NORMAL
+    if (currentStatus == 1) color = GREEN; // NORMAL
     else color = RED;   // ABNORMAL
     LCD_drawString(110, 5, status, BLACK, WHITE);
     LCD_drawCircle(152, 8, 5, BLACK);
     LCD_drawSolidCircle(152, 8, 4, color);
 }
 
+uint8_t LCD_GetStatus(void) {
+    return currentStatus;
+}
+
+void LCD_SetStatus(uint8_t status) {
+    if (status != currentStatus) {
+        currentStatus = status;
+        drawStatus();
+    }
+}
+    
+uint8_t LCD_IsEnabled(void) {
+    return brightness != 0;
+}
 
 static void drawMode(void) {
     LCD_drawLine(MODE_LEFT, MODE_TOP, MODE_RIGHT, MODE_TOP, BLACK);
@@ -133,7 +152,7 @@ void LCD_Init()
     LCD_setScreen(WHITE);
     drawTitle();
     drawMainBox();
-    drawStatus(0);
+    drawStatus();
     drawMode();
     drawBattery();
     drawBatteryPercentage(100);
