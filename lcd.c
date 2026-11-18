@@ -166,24 +166,12 @@ void LCD_Init()
 void LCD_Update(void)
 {
     //LCD_Init();
-    drawTitle();
-    drawMainBox();
-    drawStatus(0);
-    drawMode();
-    drawBattery();
-    drawBatteryPercentage(100);
-    fillBattery(100);
     if ((PINB & (1 << BUTTON_PIN)) == 0) {
         _delay_ms(20);
 
         if ((PINB & (1 << BUTTON_PIN)) == 0) {
             brightness = (brightness == 100) ? 0 : 100;
             LCD_brightness(brightness);
-            // color = (color == WHITE) ? BLACK : WHITE;
-            // LCD_setScreen(color);
-            // if (color == WHITE) {
-                
-            // }
 
             while ((PINB & (1 << BUTTON_PIN)) == 0) {}
             _delay_ms(20);
