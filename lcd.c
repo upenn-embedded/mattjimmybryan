@@ -31,7 +31,7 @@
 #define BATTERY_FILL_RIGHT (BATTERY_RIGHT - 1)
 #define BATTERY_FILL_WIDTH 25
 
-
+volatile uint8_t brightness = 100;
 volatile uint16_t color = WHITE;
 volatile uint8_t buzzerTicks = 0;
 volatile uint8_t buzzerFreq = 0;
@@ -157,22 +157,25 @@ void beep()
 int main(void)
 {
     Initialize();
+    drawTitle();
+    drawMainBox();
+    drawStatus(1);
+    drawMode();
+    drawBattery();
+    drawBatteryPercentage(5);
+    fillBattery(5);
     while (1) {
         if ((PINB & (1 << BUTTON_PIN)) == 0) {
             _delay_ms(20);
 
             if ((PINB & (1 << BUTTON_PIN)) == 0) {
-                color = (color == WHITE) ? BLACK : WHITE;
-                LCD_setScreen(color);
-                if (color == WHITE) {
-                    drawTitle();
-                    drawMainBox();
-                    drawStatus(0);
-                    drawMode();
-                    drawBattery();
-                    drawBatteryPercentage(100);
-                    fillBattery(100);
-                }
+                brightness = (brightness == 100) ? 0 : 100;
+                LCD_brightness(brightness);
+//                color = (color == WHITE) ? BLACK : WHITE;
+//                LCD_setScreen(color);
+//                if (color == WHITE) {
+//                    
+//                }
 
                 while ((PINB & (1 << BUTTON_PIN)) == 0) {}
                 _delay_ms(20);
