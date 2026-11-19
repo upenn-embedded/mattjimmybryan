@@ -5,6 +5,7 @@
                    displayName="Header Files"
                    projectFiles="true">
       <itemPath>buzzer.h</itemPath>
+      <itemPath>mode.h</itemPath>
       <itemPath>ecgfilter.h</itemPath>
       <itemPath>heartware.h</itemPath>
       <itemPath>lcd.h</itemPath>
@@ -26,6 +27,7 @@
                    displayName="Source Files"
                    projectFiles="true">
       <itemPath>buzzer.c</itemPath>
+      <itemPath>mode.c</itemPath>
       <itemPath>ecgfilter.c</itemPath>
       <itemPath>heartware.c</itemPath>
       <itemPath>lcd.c</itemPath>
