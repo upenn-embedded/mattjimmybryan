@@ -6,6 +6,7 @@
 #include "ST7735.h"
 #include "LCD_GFX.h"
 #include "ledstatus.h"
+#include "mode.h"
 #include "lcd.h"
 
 #define BUTTON_PIN PB4
@@ -79,7 +80,7 @@ uint8_t LCD_IsEnabled(void) {
     return brightness != 0;
 }
 
-static void drawMode(void) {
+void drawMode(void) {
     LCD_drawLine(MODE_LEFT, MODE_TOP, MODE_RIGHT, MODE_TOP, BLACK);
     LCD_drawLine(MODE_RIGHT, MODE_TOP, MODE_RIGHT, MODE_BOTTOM, BLACK);
     LCD_drawLine(MODE_RIGHT, MODE_BOTTOM, MODE_LEFT, MODE_BOTTOM, BLACK);
@@ -90,9 +91,18 @@ static void drawMode(void) {
     static char dual[] = "DUAL";
     LCD_drawString(130, 22, mode, BLACK, WHITE);
     LCD_drawLine(MODE_LEFT, MODE_TOP + 10, MODE_RIGHT, MODE_TOP + 10, BLACK);
-    LCD_drawString(133, 34, qrs, BLACK, WHITE);
-    LCD_drawString(130, 44, stat, BLACK, WHITE);
-    LCD_drawString(130, 54, dual, BLACK, WHITE);
+    if (Mode_GetMode() == 0) {
+        LCD_drawString(130, 54, dual, WHITE, WHITE);
+        LCD_drawString(133, 34, qrs, BLACK, WHITE);
+    }
+    else if (Mode_GetMode() == 1) {
+        LCD_drawString(133, 34, qrs, WHITE, WHITE);
+        LCD_drawString(130, 44, stat, BLACK, WHITE);
+    }
+    else {
+        LCD_drawString(130, 44, stat, WHITE, WHITE);
+        LCD_drawString(130, 54, dual, BLACK, WHITE);
+    }
 }
 
 static void drawBattery(void) {

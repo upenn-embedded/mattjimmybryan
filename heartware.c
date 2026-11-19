@@ -1,9 +1,10 @@
 #define F_CPU 16000000UL
 
-#include <avr/delay.h>
+#include <util/delay.h>
 #include <stdint.h>
 #include "lcd.h"
 #include "ledstatus.h"
+#include "mode.h"
 #include "buzzer.h"
 
 int main(void)
@@ -11,6 +12,7 @@ int main(void)
     LCD_Init();
     Buzzer_Init();
     LED_Init();
+    Mode_Init();
     
     uint16_t BPM = 101;
     
@@ -19,5 +21,6 @@ int main(void)
         LED_StatusUpdate();
         UpdateBuzzer(BPM);
         LCD_Update();
+        Mode_Update();
     }
 }
