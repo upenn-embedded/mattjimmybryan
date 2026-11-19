@@ -51,17 +51,17 @@ OBJECTDIR=build/${CND_CONF}/${IMAGE_TYPE}
 DISTDIR=dist/${CND_CONF}/${IMAGE_TYPE}
 
 # Source Files Quoted if spaced
-SOURCEFILES_QUOTED_IF_SPACED=mode.c buzzer.c ecgfilter.c heartware.c lcd.c ledstatus.c ST7735.c uart.c LCD_GFX.c
+SOURCEFILES_QUOTED_IF_SPACED=buzzer.c ecgfilter.c heartware.c lcd.c ledstatus.c ST7735.c uart.c LCD_GFX.c mode.c temp.c
 
 # Object Files Quoted if spaced
-OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/mode.o ${OBJECTDIR}/buzzer.o ${OBJECTDIR}/ecgfilter.o ${OBJECTDIR}/heartware.o ${OBJECTDIR}/lcd.o ${OBJECTDIR}/ledstatus.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o
-POSSIBLE_DEPFILES=${OBJECTDIR}/mode.o.d ${OBJECTDIR}/buzzer.o.d ${OBJECTDIR}/ecgfilter.o.d ${OBJECTDIR}/heartware.o.d ${OBJECTDIR}/lcd.o.d ${OBJECTDIR}/ledstatus.o.d ${OBJECTDIR}/ST7735.o.d ${OBJECTDIR}/uart.o.d ${OBJECTDIR}/LCD_GFX.o.d
+OBJECTFILES_QUOTED_IF_SPACED=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/ecgfilter.o ${OBJECTDIR}/heartware.o ${OBJECTDIR}/lcd.o ${OBJECTDIR}/ledstatus.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o ${OBJECTDIR}/mode.o ${OBJECTDIR}/temp.o
+POSSIBLE_DEPFILES=${OBJECTDIR}/buzzer.o.d ${OBJECTDIR}/ecgfilter.o.d ${OBJECTDIR}/heartware.o.d ${OBJECTDIR}/lcd.o.d ${OBJECTDIR}/ledstatus.o.d ${OBJECTDIR}/ST7735.o.d ${OBJECTDIR}/uart.o.d ${OBJECTDIR}/LCD_GFX.o.d ${OBJECTDIR}/mode.o.d ${OBJECTDIR}/temp.o.d
 
 # Object Files
-OBJECTFILES=${OBJECTDIR}/mode.o ${OBJECTDIR}/buzzer.o ${OBJECTDIR}/ecgfilter.o ${OBJECTDIR}/heartware.o ${OBJECTDIR}/lcd.o ${OBJECTDIR}/ledstatus.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o
+OBJECTFILES=${OBJECTDIR}/buzzer.o ${OBJECTDIR}/ecgfilter.o ${OBJECTDIR}/heartware.o ${OBJECTDIR}/lcd.o ${OBJECTDIR}/ledstatus.o ${OBJECTDIR}/ST7735.o ${OBJECTDIR}/uart.o ${OBJECTDIR}/LCD_GFX.o ${OBJECTDIR}/mode.o ${OBJECTDIR}/temp.o
 
 # Source Files
-SOURCEFILES=mode.c buzzer.c ecgfilter.c heartware.c lcd.c ledstatus.c ST7735.c uart.c LCD_GFX.c
+SOURCEFILES=buzzer.c ecgfilter.c heartware.c lcd.c ledstatus.c ST7735.c uart.c LCD_GFX.c mode.c temp.c
 
 
 
@@ -88,13 +88,6 @@ MP_PROCESSOR_OPTION=ATmega328PB
 # ------------------------------------------------------------------------------------
 # Rules for buildStep: compile
 ifeq ($(TYPE_IMAGE), DEBUG_RUN)
-${OBJECTDIR}/mode.o: mode.c
-	@${MKDIR} "${OBJECTDIR}" 
-	@${RM} ${OBJECTDIR}/mode.o.d 
-	@${RM} ${OBJECTDIR}/mode.o 
-	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/mode.o.d" -MT "${OBJECTDIR}/mode.o.d" -MT ${OBJECTDIR}/mode.o -o ${OBJECTDIR}/mode.o mode.c 
-	
-
 ${OBJECTDIR}/buzzer.o: buzzer.c  .generated_files/flags/default/bc7f2e111c9a39c21fc72f147ab96e964e6f34ae .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/buzzer.o.d 
@@ -143,14 +136,19 @@ ${OBJECTDIR}/LCD_GFX.o: LCD_GFX.c  .generated_files/flags/default/cac30d4a164dea
 	@${RM} ${OBJECTDIR}/LCD_GFX.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/LCD_GFX.o.d" -MT "${OBJECTDIR}/LCD_GFX.o.d" -MT ${OBJECTDIR}/LCD_GFX.o -o ${OBJECTDIR}/LCD_GFX.o LCD_GFX.c 
 	
-else
-${OBJECTDIR}/mode.o: mode.c
+${OBJECTDIR}/mode.o: mode.c  .generated_files/flags/default/8a8b010d2b1c9540898d7ee7c790d84ebb7783ac .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/mode.o.d 
 	@${RM} ${OBJECTDIR}/mode.o 
-	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/mode.o.d" -MT "${OBJECTDIR}/mode.o.d" -MT ${OBJECTDIR}/mode.o -o ${OBJECTDIR}/mode.o mode.c 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/mode.o.d" -MT "${OBJECTDIR}/mode.o.d" -MT ${OBJECTDIR}/mode.o -o ${OBJECTDIR}/mode.o mode.c 
 	
-
+${OBJECTDIR}/temp.o: temp.c  .generated_files/flags/default/d240117bba4999ba38a84039c291617d3013f1e5 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/temp.o.d 
+	@${RM} ${OBJECTDIR}/temp.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -D__DEBUG=1 -g -DDEBUG  -gdwarf-2  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/temp.o.d" -MT "${OBJECTDIR}/temp.o.d" -MT ${OBJECTDIR}/temp.o -o ${OBJECTDIR}/temp.o temp.c 
+	
+else
 ${OBJECTDIR}/buzzer.o: buzzer.c  .generated_files/flags/default/943668933b74ddeb39905e4f24a4a6e7c8607623 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
 	@${MKDIR} "${OBJECTDIR}" 
 	@${RM} ${OBJECTDIR}/buzzer.o.d 
@@ -199,6 +197,18 @@ ${OBJECTDIR}/LCD_GFX.o: LCD_GFX.c  .generated_files/flags/default/6aa7e34a5e78f6
 	@${RM} ${OBJECTDIR}/LCD_GFX.o 
 	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/LCD_GFX.o.d" -MT "${OBJECTDIR}/LCD_GFX.o.d" -MT ${OBJECTDIR}/LCD_GFX.o -o ${OBJECTDIR}/LCD_GFX.o LCD_GFX.c 
 	
+${OBJECTDIR}/mode.o: mode.c  .generated_files/flags/default/bf1d21befe385f664792adf2d70dc434b2198b53 .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/mode.o.d 
+	@${RM} ${OBJECTDIR}/mode.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/mode.o.d" -MT "${OBJECTDIR}/mode.o.d" -MT ${OBJECTDIR}/mode.o -o ${OBJECTDIR}/mode.o mode.c 
+	
+${OBJECTDIR}/temp.o: temp.c  .generated_files/flags/default/f003698ba8f33c18d4e9efdfbbf1c66c016440ed .generated_files/flags/default/da39a3ee5e6b4b0d3255bfef95601890afd80709
+	@${MKDIR} "${OBJECTDIR}" 
+	@${RM} ${OBJECTDIR}/temp.o.d 
+	@${RM} ${OBJECTDIR}/temp.o 
+	${MP_CC} $(MP_EXTRA_CC_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -c  -x c -D__$(MP_PROCESSOR_OPTION)__   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -DXPRJ_default=$(CND_CONF)  $(COMPARISON_BUILD)  -gdwarf-3 -mno-const-data-in-progmem     -MD -MP -MF "${OBJECTDIR}/temp.o.d" -MT "${OBJECTDIR}/temp.o.d" -MT ${OBJECTDIR}/temp.o -o ${OBJECTDIR}/temp.o temp.c 
+	
 endif
 
 # ------------------------------------------------------------------------------------
@@ -216,16 +226,16 @@ endif
 # ------------------------------------------------------------------------------------
 # Rules for buildStep: link
 ifeq ($(TYPE_IMAGE), DEBUG_RUN)
-${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${OUTPUT_SUFFIX}: ${OBJECTFILES}  nbproject/Makefile-${CND_CONF}.mk    
+${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${OUTPUT_SUFFIX}: ${OBJECTFILES}  nbproject/Makefile-${CND_CONF}.mk  lib_i2c_imu.a  
 	@${MKDIR} ${DISTDIR} 
-	${MP_CC} $(MP_EXTRA_LD_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -Wl,-Map=${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.map  -D__DEBUG=1  -DXPRJ_default=$(CND_CONF)  -Wl,--defsym=__MPLAB_BUILD=1   -mdfp="${DFP_DIR}/xc8"   -gdwarf-2 -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -gdwarf-3 -mno-const-data-in-progmem     $(COMPARISON_BUILD) -Wl,--memorysummary,${DISTDIR}/memoryfile.xml -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${DEBUGGABLE_SUFFIX}  -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${OUTPUT_SUFFIX}  ${OBJECTFILES_QUOTED_IF_SPACED}      -Wl,--start-group  -Wl,-lm -Wl,--end-group  -Wl,--defsym=__MPLAB_DEBUG=1,--defsym=__DEBUG=1
+	${MP_CC} $(MP_EXTRA_LD_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -Wl,-Map=${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.map  -D__DEBUG=1  -DXPRJ_default=$(CND_CONF)  -Wl,--defsym=__MPLAB_BUILD=1   -mdfp="${DFP_DIR}/xc8"   -gdwarf-2 -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -gdwarf-3 -mno-const-data-in-progmem     $(COMPARISON_BUILD) -Wl,--memorysummary,${DISTDIR}/memoryfile.xml -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${DEBUGGABLE_SUFFIX}  -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${OUTPUT_SUFFIX}  ${OBJECTFILES_QUOTED_IF_SPACED}    lib_i2c_imu.a  -Wl,--start-group  -Wl,-lm -Wl,--end-group  -Wl,--defsym=__MPLAB_DEBUG=1,--defsym=__DEBUG=1
 	@${RM} ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.hex 
 	
 	
 else
-${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${OUTPUT_SUFFIX}: ${OBJECTFILES}  nbproject/Makefile-${CND_CONF}.mk   
+${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${OUTPUT_SUFFIX}: ${OBJECTFILES}  nbproject/Makefile-${CND_CONF}.mk  lib_i2c_imu.a 
 	@${MKDIR} ${DISTDIR} 
-	${MP_CC} $(MP_EXTRA_LD_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -Wl,-Map=${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.map  -DXPRJ_default=$(CND_CONF)  -Wl,--defsym=__MPLAB_BUILD=1   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -gdwarf-3 -mno-const-data-in-progmem     $(COMPARISON_BUILD) -Wl,--memorysummary,${DISTDIR}/memoryfile.xml -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${DEBUGGABLE_SUFFIX}  -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${DEBUGGABLE_SUFFIX}  ${OBJECTFILES_QUOTED_IF_SPACED}      -Wl,--start-group  -Wl,-lm -Wl,--end-group 
+	${MP_CC} $(MP_EXTRA_LD_PRE) -mcpu=$(MP_PROCESSOR_OPTION) -Wl,-Map=${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.map  -DXPRJ_default=$(CND_CONF)  -Wl,--defsym=__MPLAB_BUILD=1   -mdfp="${DFP_DIR}/xc8"  -Wl,--gc-sections -O1 -ffunction-sections -fdata-sections -fshort-enums -fno-common -funsigned-char -funsigned-bitfields -Wall -gdwarf-3 -mno-const-data-in-progmem     $(COMPARISON_BUILD) -Wl,--memorysummary,${DISTDIR}/memoryfile.xml -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${DEBUGGABLE_SUFFIX}  -o ${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${DEBUGGABLE_SUFFIX}  ${OBJECTFILES_QUOTED_IF_SPACED}    lib_i2c_imu.a  -Wl,--start-group  -Wl,-lm -Wl,--end-group 
 	${MP_CC_DIR}/avr-objcopy -O ihex "${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.${DEBUGGABLE_SUFFIX}" "${DISTDIR}/mattjimmybryan.${IMAGE_TYPE}.hex"
 	
 endif

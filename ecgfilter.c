@@ -8,6 +8,7 @@
 #include "uart.h"
 #include <stdio.h>
 #include "ecgfilter.h"
+#include "mode.h"
 
 
 //variables to track HR
@@ -89,13 +90,13 @@ void ECGPlotting(uint16_t sample) {
     
     //plotting the ECG waveform on the LCD using the ecg_history array
     static uint8_t xpos = 3; //starting x position for plotting inside the graph box
-    static uint8_t ypos = 21 + (125 - 21) / 2; //starting y position for plotting inside the graph box (with the 21 pixel offset)
-    int16_t next_ypos = 73 - ((int32_t)sample - 512) * 104 /1023; //scaling the sample value to fit inside the graph box (with the 73 pixel offset)
+    static uint8_t ypos = 10 + 21 + (125 - 21) / 2; //starting y position for plotting inside the graph box (with the 21 pixel offset) (83)
+    int16_t next_ypos = 83 - ((int32_t)sample - 512) * 104 /1023; //scaling the sample value to fit inside the graph box (with the 73 pixel offset)
     
     //clamp y limts to the graph box
-    if (next_ypos < 21)
+    if (next_ypos < 40)
     {
-        next_ypos = 21; 
+        next_ypos = 40; 
     } 
     if (next_ypos > 125) {
         next_ypos = 125; 
@@ -107,7 +108,7 @@ void ECGPlotting(uint16_t sample) {
         // LCD_drawBlock(3, 21, 3, 125, WHITE); //clear old position
     }
     
-    LCD_drawBlock(xpos + 1, 21, xpos + 1, 125, WHITE); //clear old position
+    LCD_drawBlock(xpos + 1, 40, xpos + 1, 125, WHITE); //clear old position
     
     LCD_drawLine(xpos, ypos, xpos + 1, next_ypos, BLACK); //connect the dots
     

@@ -9,10 +9,13 @@
 #include "ecgfilter.h"
 #include "ST7735.h"
 #include "LCD_GFX.h"
+#include "temp.h"
+#include "i2c.h"
 
 
 int main(void)
 {
+    i2c_init(F_CPU, 100000UL);
     LCD_Init();
     Buzzer_Init();
     LED_Init();
@@ -21,10 +24,26 @@ int main(void)
     
     uint16_t BPM = 90; // variable to hold the BPM value
     uint16_t sample = 0; // variable to hold the sample value
+
     
     
     while (1) {
-        ECGDataCollection(&sample); 
+        uint8_t mode = Mode_GetMode();
+        switch (mode) {
+            case 0: // QRS mode
+                ECGDataCollection(&sample);
+                break;
+            case 1: // STAT mode
+               DisplayTemp();
+            
+                break;
+            case 2: // DUAL mode
+                ECGDataCollection(&sample);
+                DisplayTemp();
+                break;
+            default:
+                break;
+        }
         LED_StatusUpdate();
         UpdateBuzzer(BPM);
         LCD_Update();

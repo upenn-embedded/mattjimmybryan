@@ -25,10 +25,11 @@ void Mode_SetMode(uint8_t mode) {
 }
 
 void Mode_Update(void) {
-    if ((PIND & (1 << MODE_PIN)) == 0) {
+    //0 = QRS, 1 = STAT, 2 = DUAL
+    if ((PIND & (1 << MODE_PIN)) == 0) { 
         _delay_ms(20);
 
-        if ((PIND & (1 << MODE_PIN)) == 0) {
+        if ((PIND & (1 << MODE_PIN)) == 0) { 
             currentMode++;
             if (currentMode > 2) currentMode = 0;
             drawMode();
