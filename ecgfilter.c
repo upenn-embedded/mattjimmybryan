@@ -5,6 +5,9 @@
 #include "LCD_GFX.h"
 #include <util/delay.h>
 #include <stdlib.h>
+#include "uart.h"
+#include <stdio.h>
+#include "ecgfilter.h"
 
 
 //variables to track HR
@@ -16,7 +19,7 @@ volatile uint16_t sample_recorded = 0;
 volatile uint32_t ecg_history[250] = {0}; //empty on startup, size 250
 volatile uint8_t history_index = 0; //start of history tracker
 
-void Initialize(void) {
+void ECG_Init(void) {
     //setup for ADC (matt code from lab 3 - theramin)
     //select Vref = AVcc
     ADMUX |= (1 << REFS0);
@@ -75,25 +78,69 @@ void beatDetection(uint16_t adc_value)
     }
 }
 
-int main(void) {
-    Initialize();
-    while (1) {
-        if (TIFR1 & (1 << OCF1A)) //hit sample time for the ADC
+void ECGPlotting(uint16_t sample) {
+    static uint8_t count = 0;
+    if (count < 10) { 
+    count++;
+    return;
+    }
+    count = 0;
+    
+    
+    //plotting the ECG waveform on the LCD using the ecg_history array
+    static uint8_t xpos = 3; //starting x position for plotting inside the graph box
+    static uint8_t ypos = 21 + (125 - 21) / 2; //starting y position for plotting inside the graph box (with the 21 pixel offset)
+    int16_t next_ypos = 73 - ((int32_t)sample - 512) * 104 /1023; //scaling the sample value to fit inside the graph box (with the 73 pixel offset)
+    
+    //clamp y limts to the graph box
+    if (next_ypos < 21)
+    {
+        next_ypos = 21; 
+    } 
+    if (next_ypos > 125) {
+        next_ypos = 125; 
+    }
+    if (xpos >= 119)
+    {
+        xpos = 3; //wrap around to the left edge of the graph box
+        ypos = next_ypos; //reset y position to the current sample value
+        // LCD_drawBlock(3, 21, 3, 125, WHITE); //clear old position
+    }
+    
+    LCD_drawBlock(xpos + 1, 21, xpos + 1, 125, WHITE); //clear old position
+    
+    LCD_drawLine(xpos, ypos, xpos + 1, next_ypos, BLACK); //connect the dots
+    
+    ypos = next_ypos; //update the y position for the next sample
+    xpos++; //inc x position for the next sample
+    
+}
+
+
+
+int ECGDataCollection(uint16_t *sample) {
+    // uart_init();
+    // ECG_Init();
+    
+    if (TIFR1 & (1 << OCF1A)) //hit sample time for the ADC
+    {
+        TIFR1 = (1 << OCF1A); //clear flag for next use
+        ADCSRA |= (1 << ADSC); // start conversion
+        while (ADCSRA & (1 << ADSC));
+        uint16_t adc_value = ADC; //adc value stored
+        *sample = adc_value; //store the sample value in the provided pointer for heartware.c to use
+        //printf("%u\r\n", adc_value); //printing ADC to test ECG noise
+        
+        ecg_history[history_index] = adc_value;
+        ECGPlotting(ecg_history[history_index]); //plotting the ECG waveform on the LCD using the ecg_history array
+        history_index++;
+
+        if (history_index >= 250) //history array full
         {
-            TIFR1 |= (1 << OCF1A); //clear flag for next use
-            ADCSRA |= (1 << ADSC); // start conversion
-            while (ADCSRA & (1 << ADSC));
-            uint16_t adc_value = ADC; //adc value stored
-            ecg_history[history_index] = adc_value;
-            history_index++;
-            if (history_index >= 250) //history array full
-            {
-                history_index = 0; //start over
-            }
-            beatDetection(adc_value);
+            history_index = 0; //start over
         }
-
-
+        beatDetection(adc_value);
+        return 1; //data collected
     }
     return 0;
 }
