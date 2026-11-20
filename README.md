@@ -206,6 +206,18 @@ Tasks:
 
 ### Last week's progress:
 
+
+Previously assigned task Checklist:
+1. Integration of ECG analog filtration system with ADC (DONE)
+2. Verify 500 Hz sampling rate (DONE)
+3. Test R-R peak detection (DONE)
+4. Verify BPM calculation (PARTIALLY COMPLETE)
+5. Integrate BPM with buzer (PARTIALLY COMPLETE)
+6. Add LCD mode control button (DONE)
+
+Reasons for incomplete tasks:
+4 + 5. The Buzzer was not yet integrated because we are seeing inconsistent readings when directly connecting to a person and reading data, the BPM calculation updates logically with the signal seen on the LCD but is not matching expected BPM and thus we are in the process of determining what the next best way to proceed is. The buzzer would essentially always be on since the noise causes a BPM calculation of over 100 for a majoirty of the runtime.
+
 Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C communication. 
 
 HRS-06 / HRS-02: Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.
