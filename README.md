@@ -218,6 +218,8 @@ Previously assigned task Checklist:
 Reasons for incomplete tasks:
 4 + 5. The Buzzer was not yet integrated because we are seeing inconsistent readings when directly connecting to a person and reading data, the BPM calculation updates logically with the signal seen on the LCD but is not matching expected BPM and thus we are in the process of determining what the next best way to proceed is. The buzzer would essentially always be on since the noise causes a BPM calculation of over 100 for a majoirty of the runtime.
 
+
+### Team's Completed Work
 Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C communication. 
 
 HRS-06 / HRS-02: Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.
@@ -252,8 +254,28 @@ HRS-06: Entire system works purely on battery power.
 
 ### Current state of project
 
+Our Heartware project has almost acheived the MVP state!
+The AD8232 ECG outputs are sampled by the ATMega328PB ADC using Timer1 and PC0 at a verified 500Hz. The sampling verification was done using PC1 and the refresh was done using the PC1 pin updating the LCD. The System now supports an ON/OFF control along with a second button that controls 3 different mode displays (QRS, STATS, DUAL). The temperature and BPM are displayed but still need to be verified to confirm that firmware calculations are deriving the correct displayed outputs. The LED status indicator current works with the ON/OFF and will need to be configured further to match when ECG leads are attached to a person or valid signal vs. when they are floating. Remaining work is to refine the R-R detection, and corresponding buzzer activation, implement the lead status, and compact the system into a 3D printed case. 
+
+SRS/HRS Checklist:
+SRS-01 --- COMPLETE
+SRS-02 --- COMPLETE
+SRS-03 --- Accurate BPM needs verifcation, but displays
+SRS-04 --- Buzzer Works, pending SRS-03 completion
+SRS-05 --- COMPLETE
+SRS-06 --- NOT IMPLEMENTED
+SRS-07 --- Implemented but not validated
+SRS-08 --- Implemented but not validated
+
+HRS-01 --- Implemented but not validated
+HRS-03 --- Implemented but not validated
+HRS-04 --- COMPLETE
+HRS-05 --- COMPLETE
+HRS-06 --- COMPLETE
+HRS-07 --- COMPLETE
 ### Next week's plan
 
+Our next plan will to be to complete the SRS/HRS incompleted tasks and begin designing the 3D printed case to make our device portable. Please refer to the SRS/HRS Checklist to understand where the teams priorities lie moving forward. 
 ## MVP Demo
 
 ## Final Report
