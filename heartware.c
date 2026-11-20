@@ -34,7 +34,8 @@ int main(void)
                 ECGDataCollection(&sample);
                 break;
             case 1: // STAT mode
-               DisplayTemp();
+                ECGDataCollection(&sample);
+                DisplayTemp();
             
                 break;
             case 2: // DUAL mode

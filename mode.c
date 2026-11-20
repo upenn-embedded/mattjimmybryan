@@ -5,6 +5,7 @@
 #include <avr/io.h>
 #include <stdint.h>
 #include <util/delay.h>
+#include "LCD_GFX.h"
 
 
 #define MODE_PIN PD2
@@ -32,6 +33,7 @@ void Mode_Update(void) {
         if ((PIND & (1 << MODE_PIN)) == 0) { 
             currentMode++;
             if (currentMode > 2) currentMode = 0;
+            LCD_drawBlock(3,21,119,125,WHITE); //clear old position
             drawMode();
 
             while ((PIND & (1 << MODE_PIN)) == 0) {}

@@ -17,7 +17,7 @@ volatile uint16_t R_peak_curr = 0;
 volatile uint16_t R_R_peak = 0;
 volatile uint16_t beats_per_min = 0;
 volatile uint16_t sample_recorded = 0;
-volatile uint32_t ecg_history[250] = {0}; //empty on startup, size 250
+volatile uint16_t ecg_history[250] = {0}; //empty on startup, size 250
 volatile uint8_t history_index = 0; //start of history tracker
 
 void ECG_Init(void) {
@@ -76,6 +76,14 @@ void beatDetection(uint16_t adc_value)
         {
             beats_per_min = 30000 / R_R_peak; 
         }
+        uint8_t mode = Mode_GetMode();
+        if (mode == 1 || mode == 2) //only update BPM in STAT or DUAL mode
+        {
+            char bpm_str[16];
+            snprintf(bpm_str, sizeof(bpm_str), "BPM: %5u", beats_per_min);
+            LCD_drawString(8, 32, bpm_str, BLACK, WHITE);
+        }
+
     }
 }
 
@@ -133,7 +141,10 @@ int ECGDataCollection(uint16_t *sample) {
         //printf("%u\r\n", adc_value); //printing ADC to test ECG noise
         
         ecg_history[history_index] = adc_value;
+        uint8_t mode = Mode_GetMode();
+        if (mode == 0 || mode == 2) { //only plot in QRS or DUAL mode
         ECGPlotting(ecg_history[history_index]); //plotting the ECG waveform on the LCD using the ecg_history array
+        }
         history_index++;
 
         if (history_index >= 250) //history array full
