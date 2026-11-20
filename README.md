@@ -204,9 +204,31 @@ Tasks:
 
 ## Sprint Review #2
 
-Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C communication.
+### Last week's progress:
 
-### Last week's progress
+Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C communication. 
+
+Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.
+
+![1795130108795](image/README/1795130108795.png)
+
+Configured the LED to turn on when the LCD is on and off when the LCD is off. 
+
+![1795132300595](image/README/1795132300595.png)
+
+![1795132315810](image/README/1795132315810.png)
+
+Configured temperature and BPM display on LCD. It cycles through three modes: QRS, STAT, and DUAL. QRS shows only the waveform, STAT shows only statistics (temp and BPM), and DUAL shows both. 
+
+![1795132967364](image/README/1795132967364.png)
+
+![1795132981971](image/README/1795132981971.png)
+
+![1795133000224](image/README/1795133000224.png)
+
+Configured ADC output operates at 500 Hz.
+
+![1795133677585](image/README/1795133677585.png)
 
 ### Current state of project
 
