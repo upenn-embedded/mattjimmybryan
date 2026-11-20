@@ -89,7 +89,7 @@ void beatDetection(uint16_t adc_value)
 
 void ECGPlotting(uint16_t sample) {
     static uint8_t count = 0;
-    if (count < 10) { 
+    if (count < 9) { 
     count++;
     return;
     }
