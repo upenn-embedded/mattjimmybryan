@@ -157,8 +157,8 @@ void LCD_Init()
   
     DDRB  &= ~(1 << BUTTON_PIN);  
     PORTB |=  (1 << BUTTON_PIN); 
-    DDRD  &= ~(1 << PD0);  
-    PORTD |=  (1 << PD0); 
+    DDRD  &= ~_BV(PD0);
+    PORTD &= ~_BV(PD0); 
 
     LCD_setScreen(WHITE);
     drawTitle();
@@ -208,9 +208,14 @@ void LCD_Update(void)
         }
     }
 
-    if ((PIND & (1 << PD0)) == 1) {
-        currentStatus = 0;
-        drawStatus;
+    uint8_t newStatus =
+        (PIND & _BV(PD0)) ? STATUS_DISCONNECT : STATUS_CONNECT;
+
+    if (newStatus != currentStatus) {
+        currentStatus = newStatus;
+        drawStatus();          // green when connected, red when disconnected
     }
-    
+
+        LED_StatusUpdate();        // also handles the initial state
 }
+    

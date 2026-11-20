@@ -25,7 +25,6 @@ void LED_Off(void)
     PORTC &= ~(1 << LED_PIN);
 }
 
-
 void LED_StatusUpdate() {
     if (LCD_IsEnabled() && LCD_GetStatus() == 1)
         LED_On();
