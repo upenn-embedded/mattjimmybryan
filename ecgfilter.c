@@ -64,17 +64,20 @@ void ECG_Init(void) {
 void beatDetection(uint16_t adc_value)
 {
     sample_recorded++;
+    static uint8_t over_threshold = 0;
     
-    if (adc_value > 512) //arbitrary threshold to see R peak
+    if (adc_value > 500 && !over_threshold) //arbitrary threshold to see R peak
     {
-        
+        over_threshold = 1;
+
         R_peak_prev = R_peak_curr;
         R_peak_curr = sample_recorded;
         R_R_peak = R_peak_curr - R_peak_prev;
         
-        if (R_R_peak != 0)
+        if (R_peak_prev != 0 && R_R_peak >= 500)
         {
-            beats_per_min = 30000 / R_R_peak; 
+            beats_per_min = 106800UL / R_R_peak; //sampling rate is 2000Hz, previously seeing 135 at 120bpm so 2000 * 120/135 = 1780 * 60 bpm baseline 
+            printf("BPM: %u\r\n", beats_per_min);
         }
         uint8_t mode = Mode_GetMode();
         if (mode == 1 || mode == 2) //only update BPM in STAT or DUAL mode
@@ -83,7 +86,10 @@ void beatDetection(uint16_t adc_value)
             snprintf(bpm_str, sizeof(bpm_str), "BPM: %5u", beats_per_min);
             LCD_drawString(8, 32, bpm_str, BLACK, WHITE);
         }
+    }
 
+    if (adc_value <= 500) {
+        over_threshold = 0;
     }
 }
 
@@ -138,7 +144,7 @@ int ECGDataCollection(uint16_t *sample) {
         while (ADCSRA & (1 << ADSC));
         uint16_t adc_value = ADC; //adc value stored
         *sample = adc_value; //store the sample value in the provided pointer for heartware.c to use
-        printf("%u\r\n", adc_value); //printing ADC to test ECG noise
+        //printf("%u\r\n", adc_value); //printing ADC to test ECG noise
         
         ecg_history[history_index] = adc_value;
         uint8_t mode = Mode_GetMode();

@@ -28,31 +28,43 @@ int main(void)
     uint16_t BPM = 90; // variable to hold the BPM value
     uint16_t sample = 0; // variable to hold the sample value
 
-    DDRC |= (1 << PC1); //ADC input pin to check sampling rate
+    //DDRC |= (1 << PC1); //ADC input pin to check sampling rate
 
-    
+    uint16_t temp_count = 0;
     
     while (1) {
         uint8_t mode = Mode_GetMode();
 
-        if (ECGDataCollection(&sample)) {
-                PORTC |= (1 << PC1);       // pulse begins
-                _delay_us(100);
-                PORTC &= ~(1 << PC1);      // pulse ends
-            }
+        // if (ECGDataCollection(&sample)) {
+        //         PORTC |= (1 << PC1);       // pulse begins
+        //         _delay_us(100);
+        //         PORTC &= ~(1 << PC1);      // pulse ends
+        //     }
 
         switch (mode) {
             case 0: // QRS mode
-                //ECGDataCollection(&sample);
+                temp_count = 0;
+                ECGDataCollection(&sample);
                 break;
             case 1: // STAT mode
-                //ECGDataCollection(&sample);
-                DisplayTemp();
-            
-                break;
+                if (ECGDataCollection(&sample)) {
+                    temp_count++;
+
+                    if (temp_count >= 1000) {
+                        temp_count = 0;
+                        DisplayTemp();
+                    }
+                }
+        break;
             case 2: // DUAL mode
-                //ECGDataCollection(&sample);
-                DisplayTemp();
+                if (ECGDataCollection(&sample)) {
+                    temp_count++;
+
+                    if (temp_count >= 1000) {
+                        temp_count = 0;
+                        DisplayTemp();
+                    }
+                }
                 break;
             default:
                 break;
