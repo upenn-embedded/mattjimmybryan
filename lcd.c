@@ -157,7 +157,8 @@ void LCD_Init()
   
     DDRB  &= ~(1 << BUTTON_PIN);  
     PORTB |=  (1 << BUTTON_PIN); 
-
+    DDRD  &= ~(1 << PD0);  
+    PORTD |=  (1 << PD0); 
 
     LCD_setScreen(WHITE);
     drawTitle();
@@ -205,6 +206,11 @@ void LCD_Update(void)
             while ((PINB & (1 << BUTTON_PIN)) == 0) {}
             _delay_ms(20);
         }
+    }
+
+    if ((PIND & (1 << PD0)) == 1) {
+        currentStatus = 0;
+        drawStatus;
     }
     
 }
