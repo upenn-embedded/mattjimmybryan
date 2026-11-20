@@ -69,9 +69,9 @@ int main(void)
             default:
                 break;
         }
-        LED_StatusUpdate();
         UpdateBuzzer(BPM);
         LCD_Update();
         Mode_Update();
+        LED_StatusUpdate();
     }
 }
