@@ -56,7 +56,7 @@ void ECG_Init(void) {
     TCCR1B |= (1 << WGM12); //ctc mode
 
     TCNT1 = 0; //setting counter to 0
-    OCR1A = 3999; //16Mhz / 2MHz prescaler /500Hz sample ~ 4000 -> set to 3999
+    OCR1A = 999; //16Mhz / 2MHz prescaler /500Hz sample ~ 4000 -> set to 3999
 
 
 }
@@ -89,7 +89,7 @@ void beatDetection(uint16_t adc_value)
 
 void ECGPlotting(uint16_t sample) {
     static uint8_t count = 0;
-    if (count < 9) { 
+    if (count < 2) { 
     count++;
     return;
     }
@@ -138,7 +138,7 @@ int ECGDataCollection(uint16_t *sample) {
         while (ADCSRA & (1 << ADSC));
         uint16_t adc_value = ADC; //adc value stored
         *sample = adc_value; //store the sample value in the provided pointer for heartware.c to use
-        //printf("%u\r\n", adc_value); //printing ADC to test ECG noise
+        printf("%u\r\n", adc_value); //printing ADC to test ECG noise
         
         ecg_history[history_index] = adc_value;
         uint8_t mode = Mode_GetMode();

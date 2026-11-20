@@ -12,10 +12,12 @@
 #include "temp.h"
 #include "i2c.h"
 #include <avr/io.h>
+#include "uart.h"
 
 
 int main(void)
 {
+    uart_init();
     i2c_init(F_CPU, 100000UL);
     LCD_Init();
     Buzzer_Init();
