@@ -208,17 +208,17 @@ Tasks:
 
 Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C communication. 
 
-Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.
+HRS-06 / HRS-02: Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.
 
 ![1795130108795](image/README/1795130108795.png)
 
-Configured the LED to turn on when the LCD is on and off when the LCD is off. 
+HRS-07: Configured the LED to turn on when the LCD is on and off when the LCD is off.
 
 ![1795132300595](image/README/1795132300595.png)
 
 ![1795132315810](image/README/1795132315810.png)
 
-Configured temperature and BPM display on LCD. It cycles through three modes: QRS, STAT, and DUAL. QRS shows only the waveform, STAT shows only statistics (temp and BPM), and DUAL shows both. 
+SRS-07 / HRS-03 / HRS-05: Configured temperature and BPM display on LCD. It cycles through three modes: QRS, STAT, and DUAL. QRS shows only the waveform, STAT shows only statistics (temp and BPM), and DUAL shows both.
 
 ![1795132967364](image/README/1795132967364.png)
 
@@ -226,9 +226,17 @@ Configured temperature and BPM display on LCD. It cycles through three modes: QR
 
 ![1795133000224](image/README/1795133000224.png)
 
-Configured ADC output operates at 500 Hz.
+SRS-01: Configured ADC output operates at 500 Hz. PC1 for timer1 is the output
 
 ![1795133677585](image/README/1795133677585.png)
+
+SRS-02: Configured ECG eval board refreshes atleast 50 hz freq.
+
+![1795133869444](image/README/1795133869444.png)
+
+HRS-06: Entire system works purely on battery power.
+
+![1795134192116](image/README/1795134192116.png)
 
 ### Current state of project
 
