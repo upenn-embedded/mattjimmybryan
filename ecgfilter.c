@@ -77,7 +77,7 @@ void beatDetection(uint16_t adc_value)
         if (R_peak_prev != 0 && R_R_peak >= 500)
         {
             beats_per_min = 106800UL / R_R_peak; //sampling rate is 2000Hz, previously seeing 135 at 120bpm so 2000 * 120/135 = 1780 * 60 bpm baseline 
-            printf("BPM: %u\r\n", beats_per_min);
+            //printf("BPM: %u\r\n", beats_per_min);
         }
         uint8_t mode = Mode_GetMode();
         if (mode == 1 || mode == 2) //only update BPM in STAT or DUAL mode

@@ -25,7 +25,7 @@ int main(void)
     ECG_Init();
     Mode_Init();
     
-    uint16_t BPM = 90; // variable to hold the BPM value
+    //uint16_t BPM = 90; // variable to hold the BPM value
     uint16_t sample = 0; // variable to hold the sample value
 
     //DDRC |= (1 << PC1); //ADC input pin to check sampling rate
@@ -69,7 +69,7 @@ int main(void)
             default:
                 break;
         }
-        UpdateBuzzer(BPM);
+        UpdateBuzzer(beats_per_min);
         LCD_Update();
         Mode_Update();
         LED_StatusUpdate();
