@@ -54,7 +54,7 @@ void ECG_Init(void) {
     TCCR1B |= (1 << WGM12); //ctc mode
 
     TCNT1 = 0; //setting counter to 0
-    OCR1A = 999; //16Mhz / 2MHz prescaler /500Hz sample ~ 4000 -> set to 3999
+    OCR1A = 999; //16Mhz / 2MHz prescaler /2kHz sample ~ 1000 -> set to 999
 
 
 }
@@ -131,8 +131,6 @@ void ECGPlotting(uint16_t sample) {
 
 
 int ECGDataCollection(uint16_t *sample) {
-    // uart_init();
-    // ECG_Init();
     
     if (TIFR1 & (1 << OCF1A)) //hit sample time for the ADC
     {
