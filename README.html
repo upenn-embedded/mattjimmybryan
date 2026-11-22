@@ -1095,10 +1095,85 @@ demonstration of connection/status indicator functionality (disconnected)</p>
 <li>Add LCD mode control button</li>
 </ol>
 <h2 id="sprint-review-1" tabindex="-1">Sprint Review <span class="obsidian-tag">#2</span></h2>
-<h3 id="last-week's-progress-1" tabindex="-1">Last week's progress</h3>
+<h3 id="last-week's-progress%3A" tabindex="-1">Last week's progress:</h3>
+<p>Previously assigned task Checklist:</p>
+<ol>
+<li>Integration of ECG analog filtration system with ADC (DONE)</li>
+<li>Verify 500 Hz sampling rate (DONE)</li>
+<li>Test R-R peak detection (DONE)</li>
+<li>Verify BPM calculation (PARTIALLY COMPLETE)</li>
+<li>Integrate BPM with buzer (PARTIALLY COMPLETE)</li>
+<li>Add LCD mode control button (DONE)</li>
+</ol>
+<p>Reasons for incomplete tasks:
+4 + 5. The Buzzer was not yet integrated because we are seeing inconsistent readings when directly connecting to a person and reading data, the BPM calculation updates logically with the signal seen on the LCD but is not matching expected BPM and thus we are in the process of determining what the next best way to proceed is. The buzzer would essentially always be on since the noise causes a BPM calculation of over 100 for a majoirty of the runtime.</p>
+<h3 id="team's-completed-work" tabindex="-1">Team's Completed Work</h3>
+<p>Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C communication.</p>
+<p>HRS-06 / HRS-02: Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.</p>
+<p><img src="image/README/1795130108795.png" alt="1795130108795"></p>
+<p>HRS-07: Configured the LED to turn on when the LCD is on and off when the LCD is off.</p>
+<p><img src="image/README/1795132300595.png" alt="1795132300595"></p>
+<p><img src="image/README/1795132315810.png" alt="1795132315810"></p>
+<p>SRS-07 / HRS-03 / HRS-05: Configured temperature and BPM display on LCD. It cycles through three modes: QRS, STAT, and DUAL. QRS shows only the waveform, STAT shows only statistics (temp and BPM), and DUAL shows both.</p>
+<p><img src="image/README/1795132967364.png" alt="1795132967364"></p>
+<p><img src="image/README/1795132981971.png" alt="1795132981971"></p>
+<p><img src="image/README/1795133000224.png" alt="1795133000224"></p>
+<p>SRS-01: Configured ADC output operates at 500 Hz. PC1 for timer1 is the output</p>
+<p><img src="image/README/1795133677585.png" alt="1795133677585"></p>
+<p>SRS-02: Configured ECG eval board refreshes atleast 50 hz freq.</p>
+<p><img src="image/README/1795133869444.png" alt="1795133869444"></p>
+<p>HRS-06: Entire system works purely on battery power.</p>
+<p><img src="image/README/1795134192116.png" alt="1795134192116"></p>
 <h3 id="current-state-of-project-1" tabindex="-1">Current state of project</h3>
+<p>Our Heartware project has almost acheived the MVP state!
+The AD8232 ECG outputs are sampled by the ATMega328PB ADC using Timer1 and PC0 at a verified 500Hz. The sampling verification was done using PC1 and the refresh was done using the PC1 pin updating the LCD. The System now supports an ON/OFF control along with a second button that controls 3 different mode displays (QRS, STATS, DUAL). The temperature and BPM are displayed but still need to be verified to confirm that firmware calculations are deriving the correct displayed outputs. The LED status indicator current works with the ON/OFF and will need to be configured further to match when ECG leads are attached to a person or valid signal vs. when they are floating. Remaining work is to refine the R-R detection, and corresponding buzzer activation, implement the lead status, and compact the system into a 3D printed case.</p>
+<p>SRS/HRS Checklist:</p>
+<ul>
+<li>SRS-01 --- COMPLETE</li>
+<li>SRS-02 --- COMPLETE</li>
+<li>SRS-03 --- Accurate BPM needs verifcation, but displays</li>
+<li>SRS-04 --- Buzzer Works, pending SRS-03 completion</li>
+<li>SRS-05 --- COMPLETE</li>
+<li>SRS-06 --- NOT IMPLEMENTED</li>
+<li>SRS-07 --- Implemented but not validated</li>
+<li>SRS-08 --- Implemented but not validated</li>
+<li>HRS-01 --- Implemented but not validated</li>
+<li>HRS-03 --- Implemented but not validated</li>
+<li>HRS-04 --- COMPLETE</li>
+<li>HRS-05 --- COMPLETE</li>
+<li>HRS-06 --- COMPLETE</li>
+<li>HRS-07 --- COMPLETE</li>
+</ul>
 <h3 id="next-week's-plan-1" tabindex="-1">Next week's plan</h3>
+<p>Our next plan will to be to complete the SRS/HRS incompleted tasks and begin designing the 3D printed case to make our device portable. Please refer to the SRS/HRS Checklist to understand where the teams priorities lie moving forward.</p>
 <h2 id="mvp-demo" tabindex="-1">MVP Demo</h2>
+<p><img src="image/README/1795381943821.png" alt="1795381943821"></p>
+<p>Our new system block diagram: this includes specifications of each IC that we ordered, as well as the new temperature sensor pathway. Our power distribution is also slightly different.</p>
+<p><img src="image/README/1795382465979.png" alt="1795382465979"></p>
+<p>Our compacted, one breadboard implementation of the hardware.</p>
+<p><img src="image/README/1795382509426.png" alt="1795382509426"></p>
+<p>The first iteration of the lid of the box for our portable ECG monitor: front and back.</p>
+<p><img src="image/README/1795382574973.png" alt="1795382574973"></p>
+<p>SRS/HRS Checklist:</p>
+<ul>
+<li>SRS-01 --- COMPLETE</li>
+<li>SRS-02 --- COMPLETE</li>
+<li>SRS-03 --- COMPLETE</li>
+<li>SRS-04 --- COMPLETE</li>
+<li>SRS-05 --- COMPLETE</li>
+<li>SRS-06 --- COMPLETE</li>
+<li>SRS-07 --- COMPLETE</li>
+<li>SRS-08 --- Implemented but not validated</li>
+<li>HRS-01 --- Implemented with simulated heartrate</li>
+<li>HRS-02 --- COMPLETE</li>
+<li>HRS-03 --- COMPLETE</li>
+<li>HRS-04 --- COMPLETE</li>
+<li>HRS-05 --- COMPLETE</li>
+<li>HRS-06 --- COMPLETE</li>
+<li>HRS-07 --- COMPLETE</li>
+</ul>
+<p>MVP Demo Slideshow (includes risk management)</p>
+<p><a href="https://docs.google.com/presentation/d/12h9kgiUYTsj-NEjsOep9HWgDab1scpezJu-YhzjZ2vU/edit?usp=sharing">docs.google.com/presentation/d/12h9kgiUYTsj-NEjsOep9HWgDab1scpezJu-YhzjZ2vU/edit?usp=sharing</a></p>
 <h2 id="final-report" tabindex="-1">Final Report</h2>
 <p>Don't forget to make the GitHub pages public website!
 If you've never made a GitHub pages website before, you can follow this webpage (though, substitute your final project repository for the GitHub username one in the quickstart guide):  <a href="https://docs.github.com/en/pages/quickstart">https://docs.github.com/en/pages/quickstart</a></p>
