@@ -168,30 +168,8 @@ void LCD_Init()
     drawBattery();
     drawBatteryPercentage(100);
     fillBattery(100);
-    
-    // DDRD |= (1 << PD3); // Buzzer
-    // PORTD &= ~(1 << PD3);
 
-    // TIMSK2 = 0; // disables interrupts
-    // TCCR2A = (1 << WGM21) | (1 << WGM20);
-    // TCCR2B = 0;
-    // TCNT2 = 0;
-
-    // OCR2A = 99;
-    // OCR2B = 49;
-    
-    // TIFR2 = (1 << TOV2);
-    // TCCR2B = (1 << WGM22) | (1 << CS22);
 }
-
-// void beep()
-// {
-//     TIMSK2 &= ~(1 << TOIE2);
-//     buzzerTicks = 50; // 50 cycles of 2.5khz = 20ms
-//     TCCR2A |= (1 << COM2B1);
-//     TIFR2 = (1 << TOV2);
-//     TIMSK2 |= (1 << TOIE2);
-// }
 
 void LCD_Update(void)
 {

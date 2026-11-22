@@ -24,54 +24,45 @@ int main(void)
     LED_Init();
     ECG_Init();
     Mode_Init();
-    
-    //uint16_t BPM = 90; // variable to hold the BPM value
-    uint16_t sample = 0; // variable to hold the sample value
 
-    //DDRC |= (1 << PC1); //ADC input pin to check sampling rate
+    uint16_t sample = 0; // variable to hold the ECG sample value
 
     uint16_t temp_count = 0;
     
     while (1) {
-        uint8_t mode = Mode_GetMode();
+        uint8_t mode = Mode_GetMode(); //call mode.c to get the current mode
 
-        // if (ECGDataCollection(&sample)) {
-        //         PORTC |= (1 << PC1);       // pulse begins
-        //         _delay_us(100);
-        //         PORTC &= ~(1 << PC1);      // pulse ends
-        //     }
-
-        switch (mode) {
+        switch (mode) { //mode case handling
             case 0: // QRS mode
-                temp_count = 0;
-                ECGDataCollection(&sample);
+                temp_count = 0; // reset temp_count when not in STAT or DUAL mode
+                ECGDataCollection(&sample); //collect ECG samples and process
                 break;
             case 1: // STAT mode
-                if (ECGDataCollection(&sample)) {
-                    temp_count++;
+                if (ECGDataCollection(&sample)) { //collect ECG samples and process
+                    temp_count++; // increment temp_count for every sample collected
 
-                    if (temp_count >= 1000) {
-                        temp_count = 0;
-                        DisplayTemp();
+                    if (temp_count >= 1000) { // if 1000 samples have been collected, display temperature
+                        temp_count = 0; //reset temp_count
+                        DisplayTemp(); //print to LCD
                     }
                 }
-        break;
+                break;
             case 2: // DUAL mode
-                if (ECGDataCollection(&sample)) {
-                    temp_count++;
+                if (ECGDataCollection(&sample)) { //collect ECG samples and process
+                    temp_count++; // increment temp_count for every sample collected
 
-                    if (temp_count >= 1000) {
-                        temp_count = 0;
-                        DisplayTemp();
+                    if (temp_count >= 1000) { // if 1000 samples have been collected, display temperature  
+                        temp_count = 0; //reset temp_count
+                        DisplayTemp(); //print to LCD
                     }
                 }
                 break;
             default:
                 break;
         }
-        UpdateBuzzer(beats_per_min);
-        LCD_Update();
-        Mode_Update();
-        LED_StatusUpdate();
+        UpdateBuzzer(beats_per_min); //use the current BPM to update the buzzer frequency (ON/OFF)
+        LCD_Update(); //continuously update the LCD display with the latest information
+        Mode_Update(); //check for mode updates
+        LED_StatusUpdate(); //update the LED with status information (connected/disconnected)
     }
 }
