@@ -64,15 +64,25 @@ void beatDetection(uint16_t adc_value)
     sample_recorded++; //collected samples for R-R calculation
     static uint8_t over_threshold = 0; //flag to track if the signal is over the threshold for our R peak detection
     
-    if (adc_value > 500 && !over_threshold) //value over threshold and not already flagged
+    if (adc_value > 450 && !over_threshold) //value over threshold and not already flagged
     {
         over_threshold = 1; //value is over threshold, set flag to 1
+
+        // BEGIN R-PEAK REFRACTORY TEST
+        // Ignore early crossings before they can replace the last accepted peak.
+        // 500 samples is about 250 ms at the nominal 2 kHz sample rate.
+        // const uint16_t refractory_samples = 10;
+        // if (R_peak_curr != 0 &&
+        //     (uint16_t)(sample_recorded - R_peak_curr) <= refractory_samples) {
+        //     return;
+        // }
+        // END R-PEAK REFRACTORY TEST
 
         R_peak_prev = R_peak_curr; //store previous R peak value
         R_peak_curr = sample_recorded; //store current R peak value
         R_R_peak = R_peak_curr - R_peak_prev; //calculate the difference between R peaks in ADC samples
         
-        if (R_peak_prev != 0 && R_R_peak >= 500) //skips first peak because no previous, make sure R-R is at least 500 samples apart to avoid false detection
+        if (R_peak_prev != 0 && R_R_peak >= 450) //skips first peak because no previous, make sure R-R is at least 500 samples apart to avoid false detection
         {
             beats_per_min = 106800UL / R_R_peak; //sampling rate is 2000Hz, previously seeing 135 at 120bpm so 2000 * 120/135 = 1780 * 60 bpm baseline 
         }
@@ -85,12 +95,17 @@ void beatDetection(uint16_t adc_value)
         }
     }
 
-    if (adc_value <= 500) {
+    if (adc_value <= 450) {
         over_threshold = 0;
     }
 }
 
 void ECGPlotting(uint16_t sample) {
+
+    if (sample < 300 || sample > 450) {
+    return;
+    }
+
     static uint8_t count = 0;
     if (count < 26) { 
     count++;
