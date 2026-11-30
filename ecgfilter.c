@@ -92,7 +92,7 @@ void beatDetection(uint16_t adc_value)
 
 void ECGPlotting(uint16_t sample) {
     static uint8_t count = 0;
-    if (count < 2) { 
+    if (count < 26) { 
     count++;
     return;
     }
@@ -139,6 +139,7 @@ int ECGDataCollection(uint16_t *sample) {
         while (ADCSRA & (1 << ADSC)); //wait for conversion to complete
         uint16_t adc_value = ADC; //adc value stored
         *sample = adc_value; //store the sample value in the provided pointer for heartware.c to use
+        //printf("ADC Value: %u\n", adc_value); //print the ADC value to UART for debugging
         
         ecg_history[history_index] = adc_value;
         uint8_t mode = Mode_GetMode();
