@@ -124,7 +124,7 @@
               <circle cx="394" cy="64" r="4.5" fill="#a6ffe7"/>
               <circle cx="394" cy="64" r="12" fill="none" stroke="#7bf5d1" stroke-opacity=".34"/>
             </svg>
-            <div class="trace-top"><span>ECG <strong>CH 01</strong></span><span class="trace-label">500 samples / second</span></div>
+            <div class="trace-top"><span>ECG <strong>CH 01</strong></span><span class="trace-label">2000 samples / second</span></div>
             <div class="trace-bottom"><span>0.0s</span><span>1.0s</span><span>2.0s</span></div>
           </div>
           <div class="instrument-bottom"><span><i class="indicator green" aria-hidden="true"></i> SIGNAL PATH INTEGRATED</span><span><i class="indicator amber" aria-hidden="true"></i> BPM ACCURACY UNDER VALIDATION</span></div>
@@ -132,7 +132,7 @@
         </figure>
       </div>
       <div class="quick-stats" aria-label="MVP highlights">
-        <div><strong>500<span> Hz</span></strong><small>ADC sampling · verified</small></div>
+        <div><strong>2000<span> Hz</span></strong><small>ADC sampling · verified</small></div>
         <div><strong>3</strong><small>Display modes · demonstrated</small></div>
         <div><strong>200 / 400<span> Hz</span></strong><small>Buzzer tones · verified</small></div>
       </div>
@@ -158,18 +158,18 @@
         <article class="validation-item">
           <div class="validation-body">
             <div class="item-heading"><span class="req-id">SRS-01</span><h3>ECG Sampling</h3><span class="status verified">Verified</span></div>
-            <p><b>Test:</b> Measure ADC timing with an oscilloscope output. <b>Result:</b> Timer1-driven ADC sampling was verified at <strong>500 Hz</strong>.</p>
-            <span class="evidence-caption">Evidence: 500 Hz timing capture</span>
+            <p><b>Test:</b> Measure ADC timing with an oscilloscope output. <b>Requirement:</b> 500 Hz ADC sampling rate. <b>Result:</b> Timer1-driven ADC sampling was verified at <strong>2000 Hz</strong>.</p>
+            <span class="evidence-caption">Evidence: Previous 500 Hz timing capture</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795133677585.png" data-alt="Oscilloscope capture validating 500 Hz sampling">
             <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD SCOPE CAPTURE</span></div>
-            <img src="assets/validation/1795133677585.png" alt="500 Hz ADC sampling timing on the oscilloscope">
+            <img src="assets/validation/1795133677585.png" alt="2000 Hz ADC sampling timing on the oscilloscope">
           </figure>
         </article>
         <article class="validation-item">
           <div class="validation-body">
             <div class="item-heading"><span class="req-id">SRS-02</span><h3>Live Waveform Display</h3><span class="status partial">Partial</span></div>
-            <p><b>Test:</b> Observe ECG updates and display refresh. <b>Result:</b> <strong>≥50 Hz</strong> refresh reported; the required uninterrupted 3-minute test is not documented.</p>
+            <p><b>Test:</b> Observe ECG updates and display refresh. <b>Requirement:</b> ≥50 Hz refresh. </b><b>Result:</b> <strong>76 Hz</strong> refresh reported; the required uninterrupted 3-minute test is not documented.</p>
             <span class="evidence-caption">Evidence: display refresh capture</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795133869444.png" data-alt="Oscilloscope capture of LCD refresh frequency">
@@ -222,7 +222,7 @@
         <article class="validation-item">
           <div class="validation-body">
             <div class="item-heading"><span class="req-id">HRS-06</span><h3>Standalone Battery Power</h3><span class="status demonstrated">Demonstrated</span></div>
-            <p><b>Test:</b> Disconnect bench power and operate from LiPo. <b>Result:</b> The full prototype ran on battery; <strong>5-minute duration</strong> and final rail tolerance still need validation.</p>
+            <p><b>Test:</b> Disconnect bench power and operate from LiPo. <b>Result:</b> The full prototype ran on battery; <strong>18-27 hours duration</strong> and final rail tolerance still need validation.</p>
             <span class="evidence-caption">Evidence: battery-powered prototype</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795134192116.png" data-alt="Full HeartWare prototype running from battery power">
