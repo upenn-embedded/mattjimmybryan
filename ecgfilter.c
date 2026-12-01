@@ -6,6 +6,7 @@
 #include <util/delay.h>
 #include <stdlib.h>
 #include "uart.h"
+#include "lcd.h"
 #include <stdio.h>
 #include "ecgfilter.h"
 #include "mode.h"
@@ -150,6 +151,7 @@ int ECGDataCollection(uint16_t *sample) {
     if (TIFR1 & (1 << OCF1A)) //hit sample time for the ADC
     {
         TIFR1 = (1 << OCF1A); //clear flag for next use
+        LCD_BatterySampleTick();
         ADCSRA |= (1 << ADSC); // start conversion
         while (ADCSRA & (1 << ADSC)); //wait for conversion to complete
         uint16_t adc_value = ADC; //adc value stored

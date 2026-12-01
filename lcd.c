@@ -37,9 +37,20 @@
 #define STATUS_DISCONNECT 0
 #define STATUS_CONNECT   1
 
+#define BATTERY_CAPACITY_MAS (1080UL * 3600UL)
+#define BATTERY_ON_MA 65
+#define BATTERY_OFF_MA 45
+
+#define ECG_SAMPLE_RATE 2000
+
+static uint32_t batteryRemaining = BATTERY_CAPACITY_MAS;
+static uint16_t batteryTicks = 0;
+static uint8_t lastBatteryPercent = 100;
+
 static uint8_t currentStatus = STATUS_CONNECT;
 volatile uint8_t brightness = 100;
 volatile uint16_t color = WHITE;
+
 // volatile uint8_t buzzerTicks = 0;
 // volatile uint8_t buzzerFreq = 0;
 
@@ -78,6 +89,30 @@ void LCD_SetStatus(uint8_t status) {
     
 uint8_t LCD_IsEnabled(void) {
     return brightness != 0;
+}
+
+void void LCD_BatterySampleTick(void) {
+    batteryTicks++;
+
+    if (batteryTicks >= ECG_SAMPLE_RATE) {
+        batteryTicks = 0;
+
+        uint8_t current =
+            LCD_IsEnabled() ? BATTERY_ON_MA : BATTERY_OFF_MA;
+
+        if (batteryRemaining >= current)
+            batteryRemaining -= current;
+        else
+            batteryRemaining = 0;
+    }
+}
+
+static uint8_t getBatteryPercent(void) {
+    return (uint8_t)(
+        (batteryRemaining * 100UL +
+         BATTERY_CAPACITY_MAS - 1UL)
+        / BATTERY_CAPACITY_MAS
+    );
 }
 
 void drawMode(void) {
@@ -193,7 +228,16 @@ void LCD_Update(void)
         currentStatus = newStatus;
         drawStatus();          // green when connected, red when disconnected
     }
+        // Update battery indicator only when percentage changes
+    if (LCD_IsEnabled()) {
+        uint8_t percent = getBatteryPercent();
 
-        LED_StatusUpdate();        // also handles the initial state
+        if (percent != lastBatteryPercent) {
+            drawBatteryPercentage(percent);
+            fillBattery(percent);
+            lastBatteryPercent = percent;
+        }
+    }
+    LED_StatusUpdate();        // also handles the initial state
 }
     
