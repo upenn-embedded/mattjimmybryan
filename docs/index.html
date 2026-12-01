@@ -59,6 +59,55 @@
       .intro h1 { font-size:52px; }
     }
     @media(prefers-reduced-motion: reduce) { .hero-button { transition:none; } }
+
+    /* Requirements matrix: complete SRS / HRS, followed by selected photographic evidence. */
+    .requirements-heading{display:flex;align-items:end;justify-content:space-between;gap:16px;margin:12px 0 15px}
+    .requirements-heading h3{font-size:19px;line-height:1.3;letter-spacing:-.02em;margin:5px 0 0}
+    .requirements-count{font-size:10px;font-weight:800;letter-spacing:.11em;color:#92b3b8;white-space:nowrap}
+    .requirements-table-wrap{border:1px solid var(--line);border-radius:11px;overflow:hidden;background:#0b1e25}
+    .requirements-table{width:100%;border-collapse:collapse;table-layout:fixed;font-size:12.5px;line-height:1.65}
+    .requirements-table col.id-col{width:98px}
+    .requirements-table col.description-col{width:47%}
+    .requirements-table col.result-col{width:auto}
+    .requirements-table th,.requirements-table td{padding:16px 18px;text-align:left;vertical-align:top;border-bottom:1px solid #29434a}
+    .requirements-table thead th{padding-top:13px;padding-bottom:13px;background:#142c34;color:#b3c9ca;text-transform:uppercase;letter-spacing:.1em;font-size:10px;font-weight:800}
+    .requirements-table tbody tr:last-child>th,.requirements-table tbody tr:last-child>td{border-bottom:0}
+    .requirements-table tbody tr:nth-child(2n){background:rgba(20,47,55,.24)}
+    .requirements-table tbody tr:hover{background:rgba(34,75,78,.3)}
+    .requirements-table tbody th{font-weight:800}
+    .matrix-id{color:var(--accent);font-size:11px;font-weight:800;white-space:nowrap;font-family:ui-monospace,Consolas,monospace}
+    .matrix-title{display:block;color:#f1faf7;font-size:12.7px;line-height:1.45;margin-bottom:5px}
+    .matrix-description{color:#aabfc3;display:block}
+    .requirements-table tbody td:last-child{color:#c3d2d4}
+    .matrix-status{display:inline-block;padding:2px 8px;margin:0 5px 5px 0;border-radius:999px;font-size:10px;line-height:1.5;font-weight:800;white-space:nowrap}
+    .matrix-status.reported,.matrix-status.demonstrated{color:#9bedd4;background:#194438}
+    .matrix-status.partial,.matrix-status.modified{color:#f3cc91;background:#453722}
+    .matrix-status.pending{color:#a5c4d1;background:#24404d}
+    .matrix-evidence{display:block;margin-top:8px;color:#819fa8;font-size:10.5px;line-height:1.45;overflow-wrap:anywhere}
+    .evidence-heading{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:33px 0 12px}
+    .evidence-heading>span:last-child{color:#8da8ac;font-size:11px}
+    @media(max-width:760px){
+      .requirements-table col.id-col{width:82px}
+      .requirements-table col.description-col{width:45%}
+      .requirements-table th,.requirements-table td{padding:12px 10px}
+      .requirements-table{font-size:11.7px}
+    }
+    @media(max-width:570px){
+      .requirements-heading{align-items:start}
+      .requirements-heading h3{font-size:17px}
+      .requirements-count{margin-top:5px;font-size:9px}
+      .requirements-table-wrap{border:0;background:transparent;overflow:visible}
+      .requirements-table,.requirements-table tbody,.requirements-table tr,.requirements-table th,.requirements-table td{display:block;width:100%}
+      .requirements-table colgroup,.requirements-table thead{display:none}
+      .requirements-table tbody tr{border:1px solid var(--line);border-radius:9px;overflow:hidden;background:#0d222a;margin-bottom:11px}
+      .requirements-table tbody tr:nth-child(2n){background:#0d222a}
+      .requirements-table tbody th{padding:13px 14px 3px;border-bottom:none}
+      .requirements-table tbody td{border-bottom:none;padding:5px 14px 13px}
+      .requirements-table tbody td:last-child{padding-top:12px;border-top:1px solid #2a464b;background:#122b32}
+      .matrix-title{font-size:13px}
+      .requirements-table tbody tr:last-child>th,.requirements-table tbody tr:last-child>td{border-bottom:0}
+      .evidence-heading{margin-top:26px}
+    }
   </style>
 </head>
 <body>
@@ -141,7 +190,7 @@
     <section id="system" class="system panel" aria-labelledby="system-title">
       <div class="section-lead compact-lead">
         <div><span class="overline">SYSTEM AT A GLANCE</span><h2 id="system-title">How it works</h2></div>
-        <p>ECG acquisition and live display are integrated; reliable BPM estimation with noisy human ECG remains the main challenge.</p>
+        <p>ECG acquisition and live display are integrated. Simulator BPM accuracy is reported within ±5 BPM; human-signal robustness remains a challenge.</p>
       </div>
       <div class="path" aria-label="Hardware signal flow">
         <span>3 electrodes</span><b aria-hidden="true">→</b><span>AD8232 front end</span><b aria-hidden="true">→</b><span>ATmega328PB</span><b aria-hidden="true">→</b><span>ST7735 TFT</span>
@@ -152,8 +201,61 @@
     <section id="srs" class="report-section" aria-labelledby="srs-title">
       <div class="section-lead">
         <div><span class="overline">01 / SOFTWARE</span><h2 id="srs-title">SRS Validation</h2></div>
-        <p>Three featured software requirements, using results documented at the MVP milestone.</p>
+        <p>Complete SRS requirements and the team’s latest validation notes, followed by selected evidence.</p>
       </div>
+      <div class="requirements-heading">
+        <div><span class="overline">REQUIREMENTS MATRIX</span><h3>Software requirements &amp; outcomes</h3></div>
+        <span class="requirements-count">08 REQUIREMENTS</span>
+      </div>
+      <div class="requirements-table-wrap">
+        <table class="requirements-table" aria-label="SRS requirements and validation outcomes">
+          <colgroup><col class="id-col"><col class="description-col"><col class="result-col"></colgroup>
+          <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Validation outcome</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-01</span></th>
+              <td><strong class="matrix-title">ECG Sampling</strong><span class="matrix-description">The ATmega328PB shall sample the analog signal using its internal ADC at a minimum frequency of 125 Hz and a target of 500 Hz.</span></td>
+              <td><span class="matrix-status reported">Reported</span> 2 kHz ADC sampling reported, exceeding the 500 Hz target.<small class="matrix-evidence">Evidence noted: adc_refresh_rate.png</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-02</span></th>
+              <td><strong class="matrix-title">Real-Time Visualization</strong><span class="matrix-description">The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The display refresh rate shall be at least 50 Hz to appear seamless.</span></td>
+              <td><span class="matrix-status reported">Reported</span> ECG-to-LCD data updates reported at approximately 667 Hz (once per three ADC samples), above the 50 Hz requirement. This is an update rate, not necessarily the full-screen frame rate.<small class="matrix-evidence">Evidence noted: lcd_refresh_rate.png</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-03</span></th>
+              <td><strong class="matrix-title">Heart Rate Calculation</strong><span class="matrix-description">The system shall detect the R peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate.</span></td>
+              <td><span class="matrix-status reported">Reported</span> Simulator testing reports heart-rate error within ±5 BPM across 30–140 BPM; an 80 BPM example is documented.<small class="matrix-evidence">Evidence noted: bpm_accuracy_80.jpg</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-04</span></th>
+              <td><strong class="matrix-title">Buzzer Alert for Abnormal Heart Rate</strong><span class="matrix-description">The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The buzzer will generate 200 Hz for under 60 BPM and 400 Hz for over 100 BPM.</span></td>
+              <td><span class="matrix-status reported">Reported</span> Buzzer tones of 200 Hz for low BPM and 400 Hz for high BPM are reported.<small class="matrix-evidence">Evidence noted: buzzer_200hz.png · buzzer_400hz.png</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-05</span></th>
+              <td><strong class="matrix-title">UI Control</strong><span class="matrix-description">Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle the display option between the ECG waveform and heart rate information.</span></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> Both controls operate; the mode button cycles through QRS / STAT / DUAL. The power button controls the display/backlight while ECG monitoring continues.<small class="matrix-evidence">Evidence noted: status_dual.png · status_qrs.png · status_stat.png</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-06</span></th>
+              <td><strong class="matrix-title">Signal Loss Handling</strong><span class="matrix-description">If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a &quot;No Signal&quot; or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.</span></td>
+              <td><span class="matrix-status partial">Partial</span> Lead removal changes the status indicator and LED. The specified 10-second handling and suppression of BPM/buzzer are not documented.<small class="matrix-evidence">Evidence noted: status_disconnected.jpg</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-07</span></th>
+              <td><strong class="matrix-title">BPM Display</strong><span class="matrix-description">After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.</span></td>
+              <td><span class="matrix-status pending">Pending</span> A validation video showing BPM update timing after connection is still requested.<small class="matrix-evidence">Evidence noted: Video to be added</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">SRS-08</span></th>
+              <td><strong class="matrix-title">Continuous Operation</strong><span class="matrix-description">The system shall acquire and display ECG data continuously for at least ten hours without freezing or requiring a reset of the system.</span></td>
+              <td><span class="matrix-status pending">Pending</span> Battery current was measured at 65 mA (display on) and 45 mA (backlight off). Estimated 16.6–24 h using 1080 mAh usable capacity; a 10-hour uninterrupted run is not yet documented.<small class="matrix-evidence">Evidence noted: Current measurement / endurance test</small></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="evidence-heading"><span class="overline">SELECTED EVIDENCE</span><span>Tap an image to enlarge</span></div>
       <div class="validation-list">
         <article class="validation-item">
           <div class="validation-body">
@@ -168,11 +270,11 @@
         </article>
         <article class="validation-item">
           <div class="validation-body">
-            <div class="item-heading"><span class="req-id">SRS-02</span><h3>Live Waveform Display</h3><span class="status partial">Partial</span></div>
-            <p><b>Test:</b> Observe ECG updates and display refresh. <b>Requirement:</b> ≥50 Hz refresh. </b><b>Result:</b> <strong>76 Hz</strong> refresh reported; the required uninterrupted 3-minute test is not documented.</p>
-            <span class="evidence-caption">Evidence: display refresh capture</span>
+            <div class="item-heading"><span class="req-id">SRS-02</span><h3>Live Waveform Display</h3><span class="status partial">Updated</span></div>
+            <p><b>Test:</b> Measure LCD data update timing. <b>Requirement:</b> ≥50 Hz update rate. <b>Result:</b> The team now reports approximately <strong>667 Hz</strong> data updates (every three ADC samples). The image below is from the earlier ~76 Hz implementation; the latest oscilloscope capture is listed in the requirements table.</p>
+            <span class="evidence-caption">Evidence: earlier LCD update-rate capture</span>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1795133869444.png" data-alt="Oscilloscope capture of LCD refresh frequency">
+          <figure class="evidence" data-photo="assets/validation/1795133869444.png" data-alt="Earlier oscilloscope capture of LCD update timing">
             <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD SCOPE CAPTURE</span></div>
             <img src="assets/validation/1795133869444.png" alt="LCD refresh timing capture">
           </figure>
@@ -194,8 +296,56 @@
     <section id="hrs" class="report-section" aria-labelledby="hrs-title">
       <div class="section-lead">
         <div><span class="overline">02 / HARDWARE</span><h2 id="hrs-title">HRS Validation</h2></div>
-        <p>Three demonstrated hardware requirements with methods and evidence.</p>
+        <p>Complete HRS requirements, design changes and validation notes, followed by selected evidence.</p>
       </div>
+      <div class="requirements-heading">
+        <div><span class="overline">REQUIREMENTS MATRIX</span><h3>Hardware requirements &amp; outcomes</h3></div>
+        <span class="requirements-count">07 REQUIREMENTS</span>
+      </div>
+      <div class="requirements-table-wrap">
+        <table class="requirements-table" aria-label="HRS requirements and validation outcomes">
+          <colgroup><col class="id-col"><col class="description-col"><col class="result-col"></colgroup>
+          <thead><tr><th scope="col">ID</th><th scope="col">Requirement</th><th scope="col">Validation outcome</th></tr></thead>
+          <tbody>
+            <tr>
+              <th scope="row"><span class="matrix-id">HRS-01</span></th>
+              <td><strong class="matrix-title">ECG Signal Acquisition</strong><span class="matrix-description">The system shall use a three-electrode, single-lead ECG analog front end to acquire cardiac electrical activity and provide an analog output compatible with the ATmega328PB ADC input range. The ECG front end shall also provide lead-off detection to identify disconnected measurement electrodes.</span></td>
+              <td><span class="matrix-status pending">Evidence needed</span> The AD8232 three-electrode signal path is described in the project, but this HRS row has no separate recorded validation outcome.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">HRS-02</span></th>
+              <td><strong class="matrix-title">System Power</strong><span class="matrix-description">The system shall operate from a regulated 3.3 V ±5% supply. All major components, including the ATmega328PB, ECG analog front end, display, and user-interface circuitry, shall be electrically compatible with the 3.3 V power and logic domain.</span></td>
+              <td><span class="matrix-status modified">Modified</span> The final design uses 5 V for the main system and 3.3 V for the ECG front end rather than a single 3.3 V domain. Supply rails were captured on an oscilloscope.<small class="matrix-evidence">Evidence noted: power_scope.png</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">HRS-03</span></th>
+              <td><strong class="matrix-title">Graphical Display</strong><span class="matrix-description">The system shall include a graphical display with a resolution of at least 128 × 64 pixels, communicating with the ATmega328PB through I²C or SPI. The display hardware shall support simultaneous visualization of the ECG waveform, BPM value, and electrode connection status.</span></td>
+              <td><span class="matrix-status pending">Evidence needed</span> The ST7735 160 × 128 SPI display is integrated; a dedicated validation outcome for this hardware requirement has not been entered.</td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">HRS-04</span></th>
+              <td><strong class="matrix-title">Audible Alert Output</strong><span class="matrix-description">The system shall include a passive piezoelectric transducer driven by a PWM-capable output of the ATmega328PB. The transducer shall be capable of producing at least two distinguishable audible tones for different alert conditions while operating from the 3.3 V system.</span></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> The passive piezo buzzer produces distinct approximately 200 Hz and 400 Hz tones; the original 3.3 V-only power condition was revised in HRS-02.<small class="matrix-evidence">Evidence noted: Buzzer oscilloscope captures</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">HRS-05</span></th>
+              <td><strong class="matrix-title">User Control Input</strong><span class="matrix-description">The system shall include a momentary pushbutton connected to a digital input of the ATmega328PB to allow the user to switch between the idle and active measurement. Additionally it will include a button to toggle between the QRS wave and statistics(BPM). states.</span></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> Two pushbuttons are integrated for display on/off and QRS / STAT / DUAL view selection. ECG acquisition continues when the display is off.<small class="matrix-evidence">Evidence noted: Mode photos</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">HRS-06</span></th>
+              <td><strong class="matrix-title">Portable Battery Power</strong><span class="matrix-description">The system shall operate from a standalone battery-powered source and provide the regulated 3.3 V ±5% supply defined in HRS-02. While ECG electrodes are attached to a user, the device shall not be simultaneously connected to mains-powered equipment or a USB-powered host computer.</span></td>
+              <td><span class="matrix-status partial">Partial</span> LiPo-only operation has been demonstrated. The 65/45 mA readings predict approximately 16.6–24 h from 1080 mAh usable capacity; the original 3.3 V supply wording was revised.<small class="matrix-evidence">Evidence noted: Battery-powered prototype photo</small></td>
+            </tr>
+            <tr>
+              <th scope="row"><span class="matrix-id">HRS-07</span></th>
+              <td><strong class="matrix-title">Status Indicator</strong><span class="matrix-description">The system shall include at least one LED driven by a digital output of the ATmega328PB to provide a visible indication of the device operating state.</span></td>
+              <td><span class="matrix-status pending">Evidence needed</span> The status LED is implemented; this requirement has no separate validation result in the supplied HRS table.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="evidence-heading"><span class="overline">SELECTED EVIDENCE</span><span>Tap an image to enlarge</span></div>
       <div class="validation-list">
         <article class="validation-item">
           <div class="validation-body">
@@ -222,7 +372,7 @@
         <article class="validation-item">
           <div class="validation-body">
             <div class="item-heading"><span class="req-id">HRS-06</span><h3>Standalone Battery Power</h3><span class="status demonstrated">Demonstrated</span></div>
-            <p><b>Test:</b> Disconnect bench power and operate from LiPo. <b>Result:</b> The full prototype ran on battery; <strong>18-27 hours duration</strong> and final rail tolerance still need validation.</p>
+            <p><b>Test:</b> Disconnect bench power and operate from LiPo; measure battery-side current with a multimeter. <b>Result:</b> Battery-only operation demonstrated. At <strong>65 mA display-on / 45 mA backlight-off</strong>, estimated runtime is <strong>16.6–24 h</strong> using 90% of nominal 1200 mAh capacity; continuous endurance is not yet tested.</p>
             <span class="evidence-caption">Evidence: battery-powered prototype</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795134192116.png" data-alt="Full HeartWare prototype running from battery power">
@@ -231,14 +381,6 @@
           </figure>
         </article>
       </div>
-      <details class="open-issues">
-        <summary>Remaining validation & design notes <span>+</span></summary>
-        <div class="issues-body">
-          <p><strong>Accuracy and safety:</strong> SRS-03 (±5 BPM), SRS-04 (automatic alert logic), and SRS-06 (10-second signal-loss handling) need completion or formal validation. SRS-07/08 timing and continuous operation also require recorded tests.</p>
-          <p><strong>Power:</strong> Sprint Review #2 describes a 5 V rail for MCU/display and 3.3 V for the ECG board; this must be reconciled with the original HRS-02 3.3 V specification.</p>
-          <p>See the <a href="https://github.com/upenn-embedded/mattjimmybryan#readme" target="_blank" rel="noopener noreferrer">full README ↗</a> for the complete SRS/HRS definitions and sprint records.</p>
-        </div>
-      </details>
     </section>
 
     <section class="closing" aria-label="Upcoming report sections">
