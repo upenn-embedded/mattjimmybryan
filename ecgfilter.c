@@ -69,15 +69,6 @@ void beatDetection(uint16_t adc_value)
     {
         over_threshold = 1; //value is over threshold, set flag to 1
 
-        // BEGIN R-PEAK REFRACTORY TEST
-        // Ignore early crossings before they can replace the last accepted peak.
-        // 500 samples is about 250 ms at the nominal 2 kHz sample rate.
-        // const uint16_t refractory_samples = 10;
-        // if (R_peak_curr != 0 &&
-        //     (uint16_t)(sample_recorded - R_peak_curr) <= refractory_samples) {
-        //     return;
-        // }
-        // END R-PEAK REFRACTORY TEST
 
         R_peak_prev = R_peak_curr; //store previous R peak value
         R_peak_curr = sample_recorded; //store current R peak value
@@ -106,6 +97,10 @@ void ECGPlotting(uint16_t sample) {
     if (sample < 300 || sample > 450) {
     return;
     }
+
+    if (sample >= 306 && sample <= 316) {
+    sample = 311;
+}
 
     static uint8_t count = 0;
     if (count < 26) { 
