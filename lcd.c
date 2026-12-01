@@ -91,7 +91,7 @@ uint8_t LCD_IsEnabled(void) {
     return brightness != 0;
 }
 
-void void LCD_BatterySampleTick(void) {
+void LCD_BatterySampleTick(void) {
     batteryTicks++;
 
     if (batteryTicks >= ECG_SAMPLE_RATE) {
