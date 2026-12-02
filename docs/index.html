@@ -265,7 +265,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-05</span></th>
               <td><strong class="matrix-title">UI Control</strong><span class="matrix-description">Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle the display option between the ECG waveform and heart rate information.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> The mode button cycles through QRS, STAT, and DUAL. The backlight button toggles the LCD backlight while ECG monitoring continues.<small class="matrix-evidence">Evidence noted: status_dual.png · status_qrs.png · status_stat.png</small></td>
+              <td><span class="matrix-status modified">Modified</span> The original requirement called for the button to turn the device off. The final design uses that button to toggle only the LCD backlight, allowing ECG acquisition to continue while the screen is dark. The mode button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_qrs.png">QRS</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_stat.png">STAT</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">DUAL</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-06</span></th>
@@ -275,7 +275,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-07</span></th>
               <td><strong class="matrix-title">BPM Display</strong><span class="matrix-description">After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> The final report records a BPM update after one sampling window. <small class="matrix-evidence">Evidence: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/bpm_startup.MOV">BPM startup video (Videos/bpm_startup.MOV)</a></small></td>
+              <td><span class="matrix-status reported">Reported</span> A nonzero BPM in STAT or DUAL mode requires two detected R peaks. At a steady 80 BPM, the calculated update time is approximately 0.75 seconds after the first detected peak (60 ÷ 80), assuming the next beat is detected. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/bpm_startup.MOV">Startup video</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-08</span></th>
@@ -346,7 +346,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-02</span></th>
               <td><strong class="matrix-title">System Power</strong><span class="matrix-description">The system shall operate from a regulated 3.3 V ±5% supply. All major components, including the ATmega328PB, ECG analog front end, display, and user-interface circuitry, shall be electrically compatible with the 3.3 V power and logic domain.</span></td>
-              <td><span class="matrix-status modified">Modified</span> The final design uses 5 V for the main system and 3.3 V for the ECG front end rather than a single 3.3 V domain. Supply rails were captured on an oscilloscope.<small class="matrix-evidence">Evidence noted: power_scope.png</small></td>
+              <td><span class="matrix-status modified">Modified</span> The original design specified a single regulated 3.3 V supply. In the final design, the LiPo feeds a buck-boost converter that supplies 5 V to the ATmega328PB MCU board and LCD. The MCU board provides a separate 3.3 V supply to the AD8232 ECG front end. The existing oscilloscope capture shows the battery voltage (blue), the 5 V rail (yellow), and the 3.3 V rail (green). <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_scope.png">Voltage measurements</a></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-03</span></th>
@@ -361,7 +361,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-05</span></th>
               <td><strong class="matrix-title">User Control Input</strong><span class="matrix-description">The system shall include a momentary pushbutton connected to a digital input of the ATmega328PB to allow the user to switch between the idle and active measurement. Additionally it will include a button to toggle between the QRS wave and statistics(BPM). states.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> One pushbutton toggles the LCD backlight and the other cycles through QRS, STAT, and DUAL. ECG acquisition continues with the backlight off.<small class="matrix-evidence">Evidence noted: Mode photos</small></td>
+              <td><span class="matrix-status modified">Modified</span> The original pushbutton was intended to switch between idle and active measurement. The implemented backlight button changes LCD illumination only. ECG acquisition continues in either backlight state. A separate button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/button_check.MOV">Button demonstration</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-06</span></th>
