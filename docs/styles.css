@@ -106,3 +106,10 @@
  .instrument-top{font-size:7px}
  .instrument-bottom{font-size:7px}
 }
+#conclusion > summary{position:relative;cursor:pointer;list-style:none;padding-right:28px}
+#conclusion > summary::-webkit-details-marker{display:none}
+#conclusion h2{margin-bottom:0}
+#conclusion[open] > summary{margin-bottom:15px}
+#conclusion .conclusion-toggle{position:absolute;right:0;top:50%;font-size:22px;line-height:1;color:var(--accent);transform:translateY(-50%)}
+#conclusion[open] .conclusion-toggle{transform:translateY(-50%) rotate(45deg)}
+#conclusion p{min-height:0}
