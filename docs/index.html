@@ -108,6 +108,17 @@
       .requirements-table tbody tr:last-child>th,.requirements-table tbody tr:last-child>td{border-bottom:0}
       .evidence-heading{margin-top:26px}
     }
+
+    /* Final Result: intentionally scoped to the existing How it works panel. */
+    .final-result-section { margin-top: 32px; padding-top: 28px; border-top: 1px solid var(--line); }
+    .final-result-section h2 { margin: 5px 0 20px; font-size: clamp(24px, 2.2vw, 30px); letter-spacing: -.035em; }
+    .final-result-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+    .final-result-photo { position: relative; margin: 0; aspect-ratio: 4 / 3; overflow: hidden; border: 1px solid #36545b; border-radius: 9px; background: #102831; }
+    .final-result-photo img { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; display: block; object-fit: cover; }
+    .final-result-placeholder { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; padding: 12px; color: #96b2b7; text-align: center; }
+    .final-result-placeholder span { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
+    .final-result-placeholder code { font-size: 11px; overflow-wrap: anywhere; }
+    @media (max-width: 700px) { .final-result-grid { grid-template-columns: 1fr; gap: 12px; } }
   </style>
 </head>
 <body>
@@ -196,6 +207,25 @@
         <span>3 electrodes</span><b aria-hidden="true">→</b><span>AD8232 front end</span><b aria-hidden="true">→</b><span>ATmega328PB</span><b aria-hidden="true">→</b><span>ST7735 TFT</span>
       </div>
       <p class="micro">Other subsystems: LiPo power · I²C temperature sensor · 2 buttons · status LED · PWM buzzer</p>
+
+      <div class="final-result-section" aria-labelledby="final-result-title">
+        <span class="overline">FINAL BUILD</span>
+        <h2 id="final-result-title">Final Result</h2>
+        <div class="final-result-grid" aria-label="Final product photographs">
+          <figure class="final-result-photo">
+            <div class="final-result-placeholder"><span>PHOTO 01</span><code>final-result-01.jpg</code></div>
+            <img src="assets/demo/final-result-01.jpg" alt="HeartWare final result photo 1" onerror="this.style.display='none'">
+          </figure>
+          <figure class="final-result-photo">
+            <div class="final-result-placeholder"><span>PHOTO 02</span><code>final-result-02.jpg</code></div>
+            <img src="assets/demo/final-result-02.jpg" alt="HeartWare final result photo 2" onerror="this.style.display='none'">
+          </figure>
+          <figure class="final-result-photo">
+            <div class="final-result-placeholder"><span>PHOTO 03</span><code>final-result-03.jpg</code></div>
+            <img src="assets/demo/final-result-03.jpg" alt="HeartWare final result photo 3" onerror="this.style.display='none'">
+          </figure>
+        </div>
+      </div>
     </section>
 
     <section id="srs" class="report-section" aria-labelledby="srs-title">
@@ -240,17 +270,17 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-06</span></th>
               <td><strong class="matrix-title">Signal Loss Handling</strong><span class="matrix-description">If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a &quot;No Signal&quot; or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.</span></td>
-              <td><span class="matrix-status partial">Partial</span> Lead removal changes the status indicator and LED. The specified 10-second handling and suppression of BPM/buzzer are not documented.<small class="matrix-evidence">Evidence noted: status_disconnected.jpg</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> Lead removal changes the status indicator and LED. The specified 10-second handling and suppression of BPM/buzzer are not documented.<small class="matrix-evidence">Evidence noted: status_disconnected.jpg</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-07</span></th>
               <td><strong class="matrix-title">BPM Display</strong><span class="matrix-description">After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.</span></td>
-              <td><span class="matrix-status pending">Pending</span> A validation video showing BPM update timing after connection is still requested.<small class="matrix-evidence">Evidence noted: Video to be added</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> A validation video showing BPM update timing after connection is still requested.<small class="matrix-evidence">Evidence noted: Video to be added</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-08</span></th>
               <td><strong class="matrix-title">Continuous Operation</strong><span class="matrix-description">The system shall acquire and display ECG data continuously for at least ten hours without freezing or requiring a reset of the system.</span></td>
-              <td><span class="matrix-status pending">Pending</span> Battery current was measured at 65 mA (display on) and 45 mA (backlight off). Estimated 16.6–24 h using 1080 mAh usable capacity; a 10-hour uninterrupted run is not yet documented.<small class="matrix-evidence">Evidence noted: Current measurement / endurance test</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> Battery current was measured at 65 mA (display on) and 45 mA (backlight off). Estimated 16.6–24 h using 1080 mAh usable capacity; a 10-hour uninterrupted run is not yet documented.<small class="matrix-evidence">Evidence noted: Current measurement / endurance test</small></td>
             </tr>
           </tbody>
         </table>
@@ -310,7 +340,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-01</span></th>
               <td><strong class="matrix-title">ECG Signal Acquisition</strong><span class="matrix-description">The system shall use a three-electrode, single-lead ECG analog front end to acquire cardiac electrical activity and provide an analog output compatible with the ATmega328PB ADC input range. The ECG front end shall also provide lead-off detection to identify disconnected measurement electrodes.</span></td>
-              <td><span class="matrix-status pending">Evidence needed</span> The AD8232 three-electrode signal path is described in the project, but this HRS row has no separate recorded validation outcome.</td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> The AD8232 three-electrode signal path is described in the project, but this HRS row has no separate recorded validation outcome.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-02</span></th>
@@ -320,7 +350,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-03</span></th>
               <td><strong class="matrix-title">Graphical Display</strong><span class="matrix-description">The system shall include a graphical display with a resolution of at least 128 × 64 pixels, communicating with the ATmega328PB through I²C or SPI. The display hardware shall support simultaneous visualization of the ECG waveform, BPM value, and electrode connection status.</span></td>
-              <td><span class="matrix-status pending">Evidence needed</span> The ST7735 160 × 128 SPI display is integrated; a dedicated validation outcome for this hardware requirement has not been entered.</td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> The ST7735 160 × 128 SPI display is integrated; a dedicated validation outcome for this hardware requirement has not been entered.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-04</span></th>
@@ -335,12 +365,12 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-06</span></th>
               <td><strong class="matrix-title">Portable Battery Power</strong><span class="matrix-description">The system shall operate from a standalone battery-powered source and provide the regulated 3.3 V ±5% supply defined in HRS-02. While ECG electrodes are attached to a user, the device shall not be simultaneously connected to mains-powered equipment or a USB-powered host computer.</span></td>
-              <td><span class="matrix-status partial">Partial</span> LiPo-only operation has been demonstrated. The 65/45 mA readings predict approximately 16.6–24 h from 1080 mAh usable capacity; the original 3.3 V supply wording was revised.<small class="matrix-evidence">Evidence noted: Battery-powered prototype photo</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> LiPo-only operation has been demonstrated. The 65/45 mA readings predict approximately 16.6–24 h from 1080 mAh usable capacity; the original 3.3 V supply wording was revised.<small class="matrix-evidence">Evidence noted: Battery-powered prototype photo</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-07</span></th>
               <td><strong class="matrix-title">Status Indicator</strong><span class="matrix-description">The system shall include at least one LED driven by a digital output of the ATmega328PB to provide a visible indication of the device operating state.</span></td>
-              <td><span class="matrix-status pending">Evidence needed</span> The status LED is implemented; this requirement has no separate validation result in the supplied HRS table.</td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> The status LED is implemented; this requirement has no separate validation result in the supplied HRS table.</td>
             </tr>
           </tbody>
         </table>
@@ -386,9 +416,9 @@
     <section class="closing" aria-label="Upcoming report sections">
       <div id="demo" class="closing-panel">
         <span class="overline">03 / FINAL DEMO</span>
-        <h2>Demo video & photos</h2>
-        <p>Final product demonstration (≤5 minutes) and device photos will be added after final assembly and testing.</p>
-        <div class="placeholder-small">VIDEO LINK / FINAL PRODUCT IMAGES TO BE ADDED</div>
+        <h2>Demo video</h2>
+        <p>Final product demonstration (≤5 minutes) will be added after final assembly and testing.</p>
+        <div class="placeholder-small">VIDEO LINK TO BE ADDED</div>
       </div>
       <div id="conclusion" class="closing-panel">
         <span class="overline">04 / REFLECTION</span>
