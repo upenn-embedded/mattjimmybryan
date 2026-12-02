@@ -13,6 +13,7 @@
       <itemPath>ST7735.h</itemPath>
       <itemPath>uart.h</itemPath>
       <itemPath>mode.h</itemPath>
+      <itemPath>i2c.h</itemPath>
     </logicalFolder>
     <logicalFolder name="ExternalFiles"
                    displayName="Important Files"
@@ -36,6 +37,7 @@
       <itemPath>LCD_GFX.c</itemPath>
       <itemPath>mode.c</itemPath>
       <itemPath>temp.c</itemPath>
+      <itemPath>i2c.c</itemPath>
     </logicalFolder>
   </logicalFolder>
   <projectmakefile>Makefile</projectmakefile>
@@ -59,7 +61,6 @@
       <compileType>
         <linkerTool>
           <linkerLibItems>
-            <linkerLibFileItem>lib_i2c_imu.a</linkerLibFileItem>
           </linkerLibItems>
         </linkerTool>
         <archiverTool>
@@ -1245,7 +1246,7 @@
         <property key="memories.programmemory.ranges" value="0-3fff"/>
         <property key="poweroptions.powerenable" value="false"/>
         <property key="programmerToGoFilePath"
-                  value="/Users/matt/Desktop/ESE 5190/mattjimmybryan/debug/default/default_ptg"/>
+                  value="/Users/bryanchen/mattjimmybryan/debug/default/default_ptg"/>
         <property key="programoptions.eraseb4program" value="true"/>
         <property key="programoptions.preservedataflash" value="false"/>
         <property key="programoptions.preservedataflash.ranges" value="0-3ff"/>
