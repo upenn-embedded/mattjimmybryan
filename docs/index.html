@@ -270,7 +270,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-06</span></th>
               <td><strong class="matrix-title">Signal Loss Handling</strong><span class="matrix-description">If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a &quot;No Signal&quot; or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> Lead removal changes the status indicator and LED. The specified 10-second handling and suppression of BPM/buzzer are not documented.<small class="matrix-evidence">Evidence noted: status_disconnected.jpg</small></td>
+              <td><span class="matrix-status partial">Partially confirmed</span> The AD8232 lead-off signal reaches the ATmega328PB through GPIO. Disconnecting and reconnecting electrodes demonstrated the LCD and LED connection-status changes. The current firmware continues to update BPM and the buzzer independently of lead status.<small class="matrix-evidence">Evidence: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_disconnected.jpg">Disconnected status</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/ecg_matt_status.MOV">ECG Lead-Off Demonstration</a></small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-07</span></th>
