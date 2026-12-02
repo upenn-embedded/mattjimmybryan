@@ -18,33 +18,6 @@ typedef enum {
 
 void i2c_init(uint32_t cpu_freq, uint32_t scl_freq);
 
-i2c_status_t i2c_start(uint8_t address, uint8_t read);
-
-void i2c_stop(void);
-
-i2c_status_t i2c_write(uint8_t data);
-
-uint8_t i2c_read_ack(void);
-
-uint8_t i2c_read_nack(void);
-
-i2c_status_t i2c_write_register(
-    uint8_t address,
-    uint8_t reg,
-    uint8_t data
-);
-
-i2c_status_t i2c_read_register(
-    uint8_t address,
-    uint8_t reg,
-    uint8_t *data
-);
-
-i2c_status_t i2c_write_register(
-    uint8_t address,
-    uint8_t reg,
-    uint8_t data);
-
 i2c_status_t i2c_read_burst(
     uint8_t address,
     uint8_t reg,
