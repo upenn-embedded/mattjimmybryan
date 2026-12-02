@@ -94,11 +94,11 @@ void beatDetection(uint16_t adc_value)
 
 void ECGPlotting(uint16_t sample) {
 
-    if (sample < 300 || sample > 450) {
+    if (sample < 200 || sample > 600) {
     return;
     }
 
-    if (sample >= 306 && sample <= 316) {
+    if (sample <= 316) {
     sample = 311;
 }
 
