@@ -78,7 +78,7 @@ Our project will incorporate at least three advanced technical topics from ESE 5
 | SRS-03 | **Heart Rate Calculation:** The system shall detect the R peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate.                                                                                                              | Provide pulsed signals at 3 different rates and ensure the BPM indicator on the LCD or through UART is within +/- 5 BPM of the actual rate.                                                                                                            |
 | SRS-04 | **Buzzer Alert for Abnormal Heart Rate:** The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The buzzer will generate 200 Hz for under 60 BPM and 400 Hz for over 100 BPM.                                                                                              | Hardcode BPM values outside the intended range in the firmware and verify that the frequencies are approximately 200 Hz and 400 Hz, respectively. Then test within the 60 to 100 BPM range and confirm that no buzzer output is triggered.             |
 | SRS-05 | **UI Control:** Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle the display option between the ECG waveform and heart rate information. | Press the button repeatedly and verify that ECG acquisition starts and stops, the LCD changes modes, and the LED responds correctly. Image of each status: image/README/status_stat.png, image/README/status_qrs.png, image/README/status_dual.png. |
-| SRS-06 | **Signal Loss Handling:** If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a "No Signal" or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.                                                             | LO+ and LO- return high when signal is lost, from the eval board. We used a GPIO to return a global variable, status, which controls the LED and status color. image of functionality:                                                                |
+| SRS-06 | **Signal Loss Handling:** If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a "No Signal" or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.                                                             | LO+ and LO- return high when signal is lost, from the eval board. We used a GPIO to return a global variable, status, which controls the LED and status color. image of functionality:                                                                 |
 | SRS-07 | **BPM Display:** After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.                                                                                                                                                                                                     | Apply simulated ECG signals at several known heart rates and measure the time from a rate change to the corresponding display update using a stopwatch or phone.                                                                                       |
 | SRS-08 | **Continuous Operation:** The system shall acquire and display ECG data continuously for at least 5 minutes without freezing or requiring a reset of the system.                                                                                                                                               | Run the device with a simulated ECG input for 5 minutes and check for interruptions, display freezes, or unexpected resets. If this passes, run the device for an extended period and record the time of any faults.                                   |
 
@@ -324,6 +324,12 @@ If you've never made a GitHub pages website before, you can follow this webpage 
 ### 1. Video
 
 ### 2. Images
+
+Our internal hardware: everything inside the case, front and back. 
+
+![1796172520638](image/README/1796172520638.png)
+
+![1796172532582](image/README/1796172532582.png)
 
 ### 3. Results
 
