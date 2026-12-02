@@ -12,7 +12,7 @@
 
 **GitHub Repository URL:** https://github.com/upenn-embedded/mattjimmybryan
 
-**GitHub Pages Website URL:** https://laughing-sniffle-w946m8r.pages.github.io/
+**GitHub Pages Website URL:** https://upenn-embedded.github.io/mattjimmybryan/
 
 ## Final Project Proposal
 
