@@ -25,10 +25,10 @@ void Buzzer_Init(void)
 
 void UpdateBuzzer(uint16_t bpm)
 {
-    if (bpm <= 60 && bpm > 0) { //200hz
+    if (bpm <= 40 && bpm > 0) { //200hz
         OCR2A = 77;
         OCR2B = 38;
-    } else if (bpm >= 100 && bpm > 0) { // 400hz
+    } else if (bpm >= 140 && bpm > 0) { // 400hz
         OCR2A = 38;
         OCR2B = 19;
     } else {

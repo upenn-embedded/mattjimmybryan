@@ -3,9 +3,19 @@
     <editor-bookmarks xmlns="http://www.netbeans.org/ns/editor-bookmarks/2" lastBookmarkId="0"/>
     <open-files xmlns="http://www.netbeans.org/ns/projectui-open-files/2">
         <group>
-            <file>file:/Users/bryanchen/mattjimmybryan/main.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/buzzer.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/ST7735.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/i2c.h</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/uart.h</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/temp.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/LCD_GFX.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/mode.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/heartware.h</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/ecgfilter.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/lcd.h</file>
             <file>file:/Users/bryanchen/mattjimmybryan/heartware.c</file>
-            <file>file:/Users/bryanchen/mattjimmybryan/buzzer.h</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/ledstatus.c</file>
+            <file>file:/Users/bryanchen/mattjimmybryan/uart.c</file>
             <file>file:/Users/bryanchen/mattjimmybryan/lcd.c</file>
         </group>
     </open-files>
