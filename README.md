@@ -325,11 +325,17 @@ If you've never made a GitHub pages website before, you can follow this webpage 
 
 ### 2. Images
 
-Our internal hardware: everything inside the case, front and back. 
+Our internal hardware: everything inside the case, front and back.
 
 ![1796172520638](image/README/front.png)
 
 ![1796172532582](image/README/back.png)
+
+Our housing CAD file:
+
+![1796175262212](image/README/1796175262212.png)
+
+![1796175310067](image/README/1796175310067.png)
 
 ### 3. Results
 
@@ -360,7 +366,6 @@ Our internal hardware: everything inside the case, front and back.
 
 ### 4. Conclusion
 
-
 Throughout this project, our team learned embedded engineering at the systems level. Through our portable ECG, we learned to handle analog signal processing, buttons, LEDs, buzzers, batteries, and power management and to make design decisions for all components from both hardware and software perspectives.
 
 Meeting our design requirements went surprisingly well. Our team was able to both sample and display signals at much higher frequencies than we set out to achieve, and this allowed us to further fine-tune other areas of the project.
@@ -374,12 +379,12 @@ We changed our approach when it came to handling a person's actual heart rate. W
 This relates closely to our changes in approach. Our team could have leveraged a 2-stage op-amp design in place of the RC filtering in order to scale the ADC signals received by the ATmega328PB and improve the display. Additionally, due to time constraints, our team would have liked to move to a protoboard design with soldered joints rather than a breadboard design.
 
 Potential next steps:
+
 - improved housing
 - more compact design (small buttons, LED, etc.)
 - higher degree of sophistication in ADC filtering
 - larger screen
 - more statistics
 - user messages for disconnected design
-
 
 ## References
