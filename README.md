@@ -78,7 +78,7 @@ Our project will incorporate at least three advanced technical topics from ESE 5
 | SRS-03 | **Heart Rate Calculation:** The system shall detect the R peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate.                                                                                                              | Provide pulsed signals at 3 different rates and ensure the BPM indicator on the LCD or through UART is within +/- 5 BPM of the actual rate.                                                                                                            |
 | SRS-04 | **Buzzer Alert for Abnormal Heart Rate:** The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The buzzer will generate 200 Hz for under 60 BPM and 400 Hz for over 100 BPM.                                                                                              | Hardcode BPM values outside the intended range in the firmware and verify that the frequencies are approximately 200 Hz and 400 Hz, respectively. Then test within the 60 to 100 BPM range and confirm that no buzzer output is triggered.             |
 | SRS-05 | **UI Control:** Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle the display option between the ECG waveform and heart rate information. | Press the button repeatedly and verify that ECG acquisition starts and stops, the LCD changes modes, and the LED responds correctly. Image of each status: image/README/status_stat.png, image/README/status_qrs.png, image/README/status_dual.png. |
-| SRS-06 | **Signal Loss Handling:** If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a "No Signal" or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.                                                             | LO+ and LO- return high when signal is lost, from the eval board. We used a GPIO to return a global variable, status, which controls the LED and status color. image of functionality:                                                                |
+| SRS-06 | **Signal Loss Handling:** If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a "No Signal" or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.                                                             | LO+ and LO- return high when signal is lost, from the eval board. We used a GPIO to return a global variable, status, which controls the LED and status color. image of functionality:                                                                 |
 | SRS-07 | **BPM Display:** After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.                                                                                                                                                                                                     | Apply simulated ECG signals at several known heart rates and measure the time from a rate change to the corresponding display update using a stopwatch or phone.                                                                                       |
 | SRS-08 | **Continuous Operation:** The system shall acquire and display ECG data continuously for at least 5 minutes without freezing or requiring a reset of the system.                                                                                                                                               | Run the device with a simulated ECG input for 5 minutes and check for interruptions, display freezes, or unexpected resets. If this passes, run the device for an extended period and record the time of any faults.                                   |
 
@@ -144,9 +144,9 @@ Responsibilities will be divided among Bryan, Jimmy, and Matt, with individual o
 
 The buzzer was implemented using Timer2 on the ATMega328PB with PD3 used as the PWM output pin. Two separate frequencies of ~200Hz and ~400Hz were generated to correspond with heart-rate conditions in the SRS-04 specification.
 
-![1794532425514](image/README/1794532425514.png)
+![1794532425514](image/README/buzzer_200hz.png)
 
-![1794532433351](image/README/1794532433351.png)
+![1794532433351](image/README/buzzer_400hz.png)
 
 code: [Buzzer Code](https://github.com/upenn-embedded/mattjimmybryan/blob/main/buzzer.c)
 
@@ -224,7 +224,7 @@ Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C
 
 HRS-06 / HRS-02: Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.
 
-![1795130108795](image/README/1795130108795.png)
+![1795130108795](image/README/power_scope.png)
 
 HRS-07: Configured the LED to turn on when the LCD is on and off when the LCD is off.
 
@@ -234,19 +234,19 @@ HRS-07: Configured the LED to turn on when the LCD is on and off when the LCD is
 
 SRS-07 / HRS-03 / HRS-05: Configured temperature and BPM display on LCD. It cycles through three modes: QRS, STAT, and DUAL. QRS shows only the waveform, STAT shows only statistics (temp and BPM), and DUAL shows both.
 
-![1795132967364](image/README/1795132967364.png)
+![1795132967364](image/README/status_dual.png)
 
-![1795132981971](image/README/1795132981971.png)
+![1795132981971](image/README/status_qrs.png)
 
-![1795133000224](image/README/1795133000224.png)
+![1795133000224](image/README/status_stat.png)
 
 SRS-01: Configured ADC output operates at 500 Hz. PC1 for timer1 is the output
 
-![1795133677585](image/README/1795133677585.png)
+![1795133677585](image/README/adc_refresh_rate.png)
 
 SRS-02: Configured ECG eval board refreshes atleast 50 hz freq.
 
-![1795133869444](image/README/1795133869444.png)
+![1795133869444](image/README/lcd_refresh_rate.png)
 
 HRS-06: Entire system works purely on battery power.
 
@@ -324,6 +324,12 @@ If you've never made a GitHub pages website before, you can follow this webpage 
 ### 1. Video
 
 ### 2. Images
+
+Our internal hardware: everything inside the case, front and back. 
+
+![1796172520638](image/README/front.png)
+
+![1796172532582](image/README/back.png)
 
 ### 3. Results
 
