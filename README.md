@@ -144,9 +144,9 @@ Responsibilities will be divided among Bryan, Jimmy, and Matt, with individual o
 
 The buzzer was implemented using Timer2 on the ATMega328PB with PD3 used as the PWM output pin. Two separate frequencies of ~200Hz and ~400Hz were generated to correspond with heart-rate conditions in the SRS-04 specification.
 
-![1794532425514](image/README/1794532425514.png)
+![1794532425514](image/README/buzzer_200hz.png)
 
-![1794532433351](image/README/1794532433351.png)
+![1794532433351](image/README/buzzer_400hz.png)
 
 code: [Buzzer Code](https://github.com/upenn-embedded/mattjimmybryan/blob/main/buzzer.c)
 
@@ -224,7 +224,7 @@ Configured the temperature sensor using I2C. Ports PC4 and PC5 were used for I2C
 
 HRS-06 / HRS-02: Configured power supply. LiPO battery supplies buck/boost converter, which outputs 5V. 5V powers Atmega and LCD display. Atmega bucks voltage down to 3.3 V for the ECG eval board. Channel 1 is the voltage going into the eval board, channel 1 is the output voltage of the buck-boost converter, and channel 2 is the voltage coming out of the battery.
 
-![1795130108795](image/README/1795130108795.png)
+![1795130108795](image/README/power_scope.png)
 
 HRS-07: Configured the LED to turn on when the LCD is on and off when the LCD is off.
 
@@ -234,19 +234,19 @@ HRS-07: Configured the LED to turn on when the LCD is on and off when the LCD is
 
 SRS-07 / HRS-03 / HRS-05: Configured temperature and BPM display on LCD. It cycles through three modes: QRS, STAT, and DUAL. QRS shows only the waveform, STAT shows only statistics (temp and BPM), and DUAL shows both.
 
-![1795132967364](image/README/1795132967364.png)
+![1795132967364](image/README/status_dual.png)
 
-![1795132981971](image/README/1795132981971.png)
+![1795132981971](image/README/status_qrs.png)
 
-![1795133000224](image/README/1795133000224.png)
+![1795133000224](image/README/status_stat.png)
 
 SRS-01: Configured ADC output operates at 500 Hz. PC1 for timer1 is the output
 
-![1795133677585](image/README/1795133677585.png)
+![1795133677585](image/README/adc_refresh_rate.png)
 
 SRS-02: Configured ECG eval board refreshes atleast 50 hz freq.
 
-![1795133869444](image/README/1795133869444.png)
+![1795133869444](image/README/lcd_refresh_rate.png)
 
 HRS-06: Entire system works purely on battery power.
 
@@ -327,9 +327,9 @@ If you've never made a GitHub pages website before, you can follow this webpage 
 
 Our internal hardware: everything inside the case, front and back. 
 
-![1796172520638](image/README/1796172520638.png)
+![1796172520638](image/README/front.png)
 
-![1796172532582](image/README/1796172532582.png)
+![1796172532582](image/README/back.png)
 
 ### 3. Results
 
