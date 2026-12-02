@@ -875,7 +875,7 @@ body {
 </tr>
 <tr>
 <td>SRS-02</td>
-<td><strong>Real-Time Visualization:</strong> The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The display refresh rate shall be at least 50 Hz to appear seamless.</td>
+<td><strong>Real-Time Visualization:</strong> The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The LCD waveform shall receive at least 50 plotted-point updates per second for a continuous-looking trace.</td>
 <td>Apply a simulated ECG waveform and verify that the displayed QRS complex matches the input. Ensure that the LCD runs for a minimum of 3 minutes without freezing or glitching.</td>
 </tr>
 <tr>
@@ -1120,7 +1120,7 @@ demonstration of connection/status indicator functionality (disconnected)</p>
 <p><img src="image/README/1795133000224.png" alt="1795133000224"></p>
 <p>SRS-01: Configured ADC output operates at 500 Hz. PC1 for timer1 is the output</p>
 <p><img src="image/README/1795133677585.png" alt="1795133677585"></p>
-<p>SRS-02: Configured ECG eval board refreshes atleast 50 hz freq.</p>
+<p>SRS-02: The earlier firmware targeted approximately 667 waveform updates per second by plotting every third ADC sample at a nominal 2 kHz. The current firmware plots every 27th captured sample, giving approximately 74 Hz at that nominal sampling rate. The earlier oscilloscope capture measured approximately 76 Hz on a prior firmware version. These figures describe how often the firmware updates the waveform. The LCD panel’s physical refresh rate was not measured. The current waveform update rate has not been remeasured.</p>
 <p><img src="image/README/1795133869444.png" alt="1795133869444"></p>
 <p>HRS-06: Entire system works purely on battery power.</p>
 <p><img src="image/README/1795134192116.png" alt="1795134192116"></p>

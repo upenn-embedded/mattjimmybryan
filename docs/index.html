@@ -249,8 +249,8 @@
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-02</span></th>
-              <td><strong class="matrix-title">Real-Time Visualization</strong><span class="matrix-description">The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The display refresh rate shall be at least 50 Hz to appear seamless.</span></td>
-              <td><span class="matrix-status reported">Reported</span> ECG-to-LCD data updates reported at approximately 667 Hz (once per three ADC samples), above the 50 Hz requirement. This is an update rate, not necessarily the full-screen frame rate.<small class="matrix-evidence">Evidence noted: lcd_refresh_rate.png</small></td>
+              <td><strong class="matrix-title">Real-Time Visualization</strong><span class="matrix-description">The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The LCD waveform shall receive at least 50 plotted-point updates per second for a continuous-looking trace.</span></td>
+              <td><span class="matrix-status reported">Reported</span> The earlier firmware targeted approximately 667 waveform updates per second by plotting every third ADC sample at a nominal 2 kHz. The current firmware plots every 27th captured sample, giving approximately 74 Hz at that nominal sampling rate. The earlier oscilloscope capture measured approximately 76 Hz on a prior firmware version. These figures describe how often the firmware updates the waveform. The LCD panel’s physical refresh rate was not measured. The current waveform update rate has not been remeasured.<small class="matrix-evidence">Earlier evidence: lcd_refresh_rate.png</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-03</span></th>
@@ -301,12 +301,12 @@
         <article class="validation-item">
           <div class="validation-body">
             <div class="item-heading"><span class="req-id">SRS-02</span><h3>Live Waveform Display</h3><span class="status partial">Updated</span></div>
-            <p><b>Test:</b> Measure LCD data update timing. <b>Requirement:</b> ≥50 Hz update rate. <b>Result:</b> The team now reports approximately <strong>667 Hz</strong> data updates (every three ADC samples). The image below is from the earlier ~76 Hz implementation; the latest oscilloscope capture is listed in the requirements table.</p>
+            <p><b>Test:</b> Measure firmware waveform update timing. <b>Requirement:</b> ≥50 plotted-point updates per second. <b>Result:</b> The capture below shows approximately <strong>76 Hz</strong> on an earlier firmware version. The current firmware’s calculated rate is approximately <strong>74 Hz</strong> at the nominal ADC sampling rate.</p>
             <span class="evidence-caption">Evidence: earlier LCD update-rate capture</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795133869444.png" data-alt="Earlier oscilloscope capture of LCD update timing">
             <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD SCOPE CAPTURE</span></div>
-            <img src="assets/validation/1795133869444.png" alt="LCD refresh timing capture">
+            <img src="assets/validation/1795133869444.png" alt="Earlier oscilloscope capture of waveform update timing">
           </figure>
         </article>
         <article class="validation-item">
