@@ -354,13 +354,26 @@ If you've never made a GitHub pages website before, you can follow this webpage 
 
 ### 4. Conclusion
 
-1. What did you learn from it?
-2. What went well?
-3. What accomplishments are you proud of?
-4. What did you learn/gain from this experience?
-5. Did you have to change your approach?
-6. What could have been done differently?
-7. Did you encounter obstacles that you didn’t anticipate?
-8. What could be the next step for this project?
+
+Throughout this project, our team learned embedded engineering at the systems level. Through our portable ECG, we learned to handle analog signal processing, buttons, LEDs, buzzers, batteries, and power management and to make design decisions for all components from both hardware and software perspectives.
+
+Meeting our design requirements went surprisingly well. Our team was able to both sample and display signals at much higher frequencies than we set out to achieve, and this allowed us to further fine-tune other areas of the project.
+
+We are most proud of the LCD’s simplicity and sophistication, as it is an easy design to follow yet can properly handle a multi-mode ECG display without severe glitching. Additionally, we are proud of the ECG graph display. It required additional RC filtering, software tricks for ADC clamping, and LCD drawing skills we learned in previous labs.
+
+We gained valuable experience in creating drivers for the different peripherals in our design. Organizing the code for ECG signals, the LCD, the buzzer, and the modes gave us practice using the software skills we learned in the course and organizing the software at a systems level, with an overarching FSM in our main C file. Outside of the technical benefits, we gained an understanding of the commitment to working on a difficult project in a group. Being able to hand off responsibilities, meet at obscure times, and meet the expectations of one another is a valuable skill in the realm of engineering.
+
+We changed our approach when it came to handling a person's actual heart rate. We saw early success leveraging the ECG simulator to mimic known heart rates on our LCD. However, it took much more manpower to see a similar degree of success when attaching our device to a real person. Through additional post-filtering between our ECG IC and the ATmega and effective clamping of ADC readings in our firmware, we eventually achieved a real-time signal display that our team feels proud of.
+
+This relates closely to our changes in approach. Our team could have leveraged a 2-stage op-amp design in place of the RC filtering in order to scale the ADC signals received by the ATmega328PB and improve the display. Additionally, due to time constraints, our team would have liked to move to a protoboard design with soldered joints rather than a breadboard design.
+
+Potential next steps:
+- improved housing
+- more compact design (small buttons, LED, etc.)
+- higher degree of sophistication in ADC filtering
+- larger screen
+- more statistics
+- user messages for disconnected design
+
 
 ## References
