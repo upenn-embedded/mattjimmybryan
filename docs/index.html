@@ -187,7 +187,7 @@
             <div class="trace-top"><span>ECG <strong>CH 01</strong></span><span class="trace-label">2000 samples / second</span></div>
             <div class="trace-bottom"><span>0.0s</span><span>1.0s</span><span>2.0s</span></div>
           </div>
-          <div class="instrument-bottom"><span><i class="indicator green" aria-hidden="true"></i> SIGNAL PATH INTEGRATED</span><span><i class="indicator amber" aria-hidden="true"></i> BPM ACCURACY UNDER VALIDATION</span></div>
+          <div class="instrument-bottom"><span><i class="indicator green" aria-hidden="true"></i> SIGNAL PATH INTEGRATED</span><span><i class="indicator green" aria-hidden="true"></i> SIMULATOR ACCURACY ±5 BPM (30–140 BPM)</span></div>
           <figcaption class="instrument-caption">Schematic illustration — not experimental data</figcaption>
         </figure>
       </div>
@@ -201,7 +201,7 @@
     <section id="system" class="system panel" aria-labelledby="system-title">
       <div class="section-lead compact-lead">
         <div><span class="overline">SYSTEM AT A GLANCE</span><h2 id="system-title">How it works</h2></div>
-        <p>ECG acquisition and live display are integrated. Simulator BPM accuracy is reported within ±5 BPM; human-signal robustness remains a challenge.</p>
+        <p>ECG acquisition and live display are integrated. Simulator testing reported accuracy within ±5 BPM across 30–140 BPM. Human-signal robustness remains a challenge.</p>
       </div>
       <div class="path" aria-label="Hardware signal flow">
         <span>3 electrodes</span><b aria-hidden="true">→</b><span>AD8232 front end</span><b aria-hidden="true">→</b><span>ATmega328PB</span><b aria-hidden="true">→</b><span>ST7735 TFT</span>
@@ -265,7 +265,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-05</span></th>
               <td><strong class="matrix-title">UI Control</strong><span class="matrix-description">Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle the display option between the ECG waveform and heart rate information.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> Both controls operate; the mode button cycles through QRS / STAT / DUAL. The power button controls the display/backlight while ECG monitoring continues.<small class="matrix-evidence">Evidence noted: status_dual.png · status_qrs.png · status_stat.png</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> The mode button cycles through QRS, STAT, and DUAL. The backlight button toggles the LCD backlight while ECG monitoring continues.<small class="matrix-evidence">Evidence noted: status_dual.png · status_qrs.png · status_stat.png</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-06</span></th>
@@ -313,7 +313,7 @@
         <article class="validation-item">
           <div class="validation-body">
             <div class="item-heading"><span class="req-id">SRS-05</span><h3>Display & Button Controls</h3><span class="status demonstrated">Demonstrated</span></div>
-            <p><b>Test:</b> Toggle the power and view buttons. <b>Result:</b> ON/OFF control and <strong>QRS / STAT / DUAL</strong> modes were demonstrated.</p>
+            <p><b>Test:</b> Press the backlight and mode buttons. <b>Result:</b> The backlight toggles while ECG monitoring continues, and the mode button cycles through <strong>QRS / STAT / DUAL</strong>.</p>
             <span class="evidence-caption">Evidence: TFT in QRS mode</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795132967364.png" data-alt="HeartWare TFT in QRS mode">
@@ -361,12 +361,12 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-05</span></th>
               <td><strong class="matrix-title">User Control Input</strong><span class="matrix-description">The system shall include a momentary pushbutton connected to a digital input of the ATmega328PB to allow the user to switch between the idle and active measurement. Additionally it will include a button to toggle between the QRS wave and statistics(BPM). states.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> Two pushbuttons are integrated for display on/off and QRS / STAT / DUAL view selection. ECG acquisition continues when the display is off.<small class="matrix-evidence">Evidence noted: Mode photos</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> One pushbutton toggles the LCD backlight and the other cycles through QRS, STAT, and DUAL. ECG acquisition continues with the backlight off.<small class="matrix-evidence">Evidence noted: Mode photos</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-06</span></th>
               <td><strong class="matrix-title">Portable Battery Power</strong><span class="matrix-description">The system shall operate from a standalone battery-powered source and provide the regulated 3.3 V ±5% supply defined in HRS-02. While ECG electrodes are attached to a user, the device shall not be simultaneously connected to mains-powered equipment or a USB-powered host computer.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> LiPo-only operation has been demonstrated. The 65/45 mA readings predict approximately 16.6–24 h from 1080 mAh usable capacity; the original 3.3 V supply wording was revised.<small class="matrix-evidence">Evidence noted: Battery-powered prototype photo</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> LiPo-only operation was demonstrated. Measured battery current was 70 mA with the backlight on and 50 mA with it off. See the <a href="#battery-runtime-estimate">battery runtime estimate</a>. The original 3.3 V supply requirement was revised in HRS-02.<small class="matrix-evidence">Evidence noted: Battery-powered prototype photo</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-07</span></th>
@@ -392,7 +392,7 @@
         <article class="validation-item">
           <div class="validation-body">
             <div class="item-heading"><span class="req-id">HRS-05</span><h3>Physical User Controls</h3><span class="status demonstrated">Demonstrated</span></div>
-            <p><b>Test:</b> Repeatedly press both buttons. <b>Result:</b> One controls system ON/OFF; the other cycles between the three TFT views.</p>
+            <p><b>Test:</b> Repeatedly press both buttons. <b>Result:</b> One button toggles the LCD backlight while ECG monitoring continues. The other cycles through QRS, STAT, and DUAL.</p>
             <span class="evidence-caption">Evidence: TFT in statistics mode</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795132981971.png" data-alt="HeartWare TFT showing the statistics screen">
