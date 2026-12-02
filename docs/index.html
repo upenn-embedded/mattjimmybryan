@@ -250,7 +250,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-02</span></th>
               <td><strong class="matrix-title">Real-Time Visualization</strong><span class="matrix-description">The system shall display a continuously updating ECG waveform on the LCD along with HR or BPM. The LCD waveform shall receive at least 50 plotted-point updates per second for a continuous-looking trace.</span></td>
-              <td><span class="matrix-status reported">Reported</span> The current firmware plots every 27th captured sample, giving approximately 74 Hz at the nominal 2 kHz sampling rate. An earlier firmware version measured approximately 76 Hz on an oscilloscope. The 667 Hz figure was a calculated target for an earlier version that plotted every third sample. These figures describe how often the firmware updates the waveform. The LCD panel’s physical refresh rate was not measured. The current waveform update rate has not been remeasured.<small class="matrix-evidence">Earlier evidence: lcd_refresh_rate.png</small></td>
+              <td><span class="matrix-status reported">Reported</span> The current firmware plots every 27th captured sample, giving approximately 74 Hz at the nominal 2 kHz sampling rate. An earlier firmware version measured approximately 76 Hz on an oscilloscope. These figures describe how often the firmware updates the waveform. The LCD panel’s physical refresh rate was not measured. The current waveform update rate has not been remeasured.<small class="matrix-evidence">Earlier evidence: lcd_refresh_rate.png</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-03</span></th>
@@ -260,7 +260,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-04</span></th>
               <td><strong class="matrix-title">Buzzer Alert for Abnormal Heart Rate</strong><span class="matrix-description">The buzzer shall sound at approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above. It shall remain silent at 0 BPM and from 41 through 139 BPM.</span></td>
-              <td><span class="matrix-status reported">Reported</span> The original proposal used alerts below 60 BPM and above 100 BPM. We widened the alert-free range to 41–139 BPM so the buzzer would trigger less often, while keeping both tone frequencies. The scope captures document both tone frequencies.<small class="matrix-evidence">Evidence noted: buzzer_200hz.png · buzzer_400hz.png</small></td>
+              <td><span class="matrix-status reported">Reported</span> We widened the original alert-free range to 41–139 BPM so the buzzer would trigger less often, while keeping both tone frequencies. The scope captures document both tone frequencies.<small class="matrix-evidence">Evidence noted: buzzer_200hz.png · buzzer_400hz.png</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-05</span></th>
@@ -295,8 +295,8 @@
             <span class="evidence-caption">Evidence: Previous 500 Hz timing capture</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795133677585.png" data-alt="Oscilloscope capture validating 500 Hz sampling">
-            <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD SCOPE CAPTURE</span></div>
-            <img src="assets/validation/1795133677585.png" alt="2000 Hz ADC sampling timing on the oscilloscope">
+            <a class="evidence-empty" href="assets/validation/1795133677585.png">Open evidence image</a>
+            <img src="assets/validation/1795133677585.png" alt="Earlier oscilloscope capture of 500 Hz ADC sampling">
           </figure>
         </article>
         <article class="validation-item">
@@ -306,7 +306,7 @@
             <span class="evidence-caption">Evidence: earlier LCD update-rate capture</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795133869444.png" data-alt="Earlier oscilloscope capture of LCD update timing">
-            <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD SCOPE CAPTURE</span></div>
+            <a class="evidence-empty" href="assets/validation/1795133869444.png">Open evidence image</a>
             <img src="assets/validation/1795133869444.png" alt="Earlier oscilloscope capture of waveform update timing">
           </figure>
         </article>
@@ -316,9 +316,9 @@
             <p><b>Test:</b> Press the backlight and mode buttons. <b>Result:</b> The backlight toggles while ECG monitoring continues, and the mode button cycles through <strong>QRS / STAT / DUAL</strong>.</p>
             <span class="evidence-caption">Evidence: TFT in QRS mode</span>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1795132967364.png" data-alt="HeartWare TFT in QRS mode">
-            <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD TFT PHOTO</span></div>
-            <img src="assets/validation/1795132967364.png" alt="HeartWare TFT showing QRS mode">
+          <figure class="evidence" data-photo="assets/validation/1795132981971.png" data-alt="HeartWare TFT in QRS mode">
+            <a class="evidence-empty" href="assets/validation/1795132981971.png">Open evidence image</a>
+            <img src="assets/validation/1795132981971.png" alt="HeartWare TFT showing QRS mode">
           </figure>
         </article>
       </div>
@@ -385,7 +385,7 @@
             <span class="evidence-caption">Evidence: PWM frequency capture</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1794532425514.png" data-alt="Oscilloscope measurement of buzzer tone frequency">
-            <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD SCOPE CAPTURE</span></div>
+            <a class="evidence-empty" href="assets/validation/1794532425514.png">Open evidence image</a>
             <img src="assets/validation/1794532425514.png" alt="Buzzer PWM oscilloscope evidence">
           </figure>
         </article>
@@ -395,9 +395,9 @@
             <p><b>Test:</b> Repeatedly press both buttons. <b>Result:</b> One button toggles the LCD backlight while ECG monitoring continues. The other cycles through QRS, STAT, and DUAL.</p>
             <span class="evidence-caption">Evidence: TFT in statistics mode</span>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1795132981971.png" data-alt="HeartWare TFT showing the statistics screen">
-            <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD TFT PHOTO</span></div>
-            <img src="assets/validation/1795132981971.png" alt="HeartWare TFT showing statistics mode">
+          <figure class="evidence" data-photo="assets/validation/status-stat.jpg" data-alt="HeartWare TFT showing the statistics screen">
+            <a class="evidence-empty" href="assets/validation/status-stat.jpg">Open evidence image</a>
+            <img src="assets/validation/status-stat.jpg" alt="HeartWare TFT showing statistics mode">
           </figure>
         </article>
         <article class="validation-item">
@@ -407,7 +407,7 @@
             <span class="evidence-caption">Evidence: battery-powered prototype</span>
           </div>
           <figure class="evidence" data-photo="assets/validation/1795134192116.png" data-alt="Full HeartWare prototype running from battery power">
-            <div class="evidence-empty"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 14h4l3-7 4 11 3-6h4"/></svg><span>ADD HARDWARE PHOTO</span></div>
+            <a class="evidence-empty" href="assets/validation/1795134192116.png">Open evidence image</a>
             <img src="assets/validation/1795134192116.png" alt="HeartWare operating on battery power">
           </figure>
         </article>
