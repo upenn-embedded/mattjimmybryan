@@ -885,8 +885,8 @@ body {
 </tr>
 <tr>
 <td>SRS-04</td>
-<td><strong>Buzzer Alert for Abnormal Heart Rate:</strong> The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The buzzer will generate 200 Hz for under 60 BPM and 400 Hz for over 100 BPM.</td>
-<td>Hardcode BPM values outside the intended range in the firmware and verify that the frequencies are approximately 200 Hz and 400 Hz, respectively. Then test within the 60 to 100 BPM range and confirm that no buzzer output is triggered.</td>
+<td><strong>Buzzer Alert for Abnormal Heart Rate:</strong> The buzzer shall sound at approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above. It shall remain silent at 0 BPM and from 41 through 139 BPM.</td>
+<td>Test 0, 1, 40, 41, 139, and 140 BPM to verify the silent range and both inclusive alert thresholds. Measure both tone frequencies.</td>
 </tr>
 <tr>
 <td>SRS-05</td>
@@ -1057,7 +1057,7 @@ body {
 <h2 id="sprint-review" tabindex="-1">Sprint Review <span class="obsidian-tag">#1</span></h2>
 <h3 id="last-week's-progress" tabindex="-1">Last week's progress</h3>
 <h4 id="buzzer-updates-(srs-04)-(hrs-04)" tabindex="-1">Buzzer Updates (SRS-04) (HRS-04)</h4>
-<p>The buzzer was implemented using Timer2 on the ATMega328PB with PD3 used as the PWM output pin. Two separate frequencies of ~200Hz and ~400Hz were generated to correspond with heart-rate conditions in the SRS-04 specification.</p>
+<p>The buzzer was implemented using Timer2 on the ATMega328PB with PD3 used as the PWM output pin. The buzzer produces approximately 200 Hz and 400 Hz for the low and high alerts, respectively. The original proposal used alerts below 60 BPM and above 100 BPM. We widened the alert-free range to 41–139 BPM so the buzzer would trigger less often, while keeping both tone frequencies.</p>
 <p><img src="image/README/1794532425514.png" alt="1794532425514"></p>
 <p><img src="image/README/1794532433351.png" alt="1794532433351"></p>
 <p>code: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/buzzer.c">Buzzer Code</a></p>

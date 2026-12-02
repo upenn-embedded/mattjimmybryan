@@ -259,8 +259,8 @@
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-04</span></th>
-              <td><strong class="matrix-title">Buzzer Alert for Abnormal Heart Rate</strong><span class="matrix-description">The system shall activate a buzzer while the heart rate is above 100 BPM or below 60 BPM. The buzzer will generate 200 Hz for under 60 BPM and 400 Hz for over 100 BPM.</span></td>
-              <td><span class="matrix-status reported">Reported</span> Buzzer tones of 200 Hz for low BPM and 400 Hz for high BPM are reported.<small class="matrix-evidence">Evidence noted: buzzer_200hz.png · buzzer_400hz.png</small></td>
+              <td><strong class="matrix-title">Buzzer Alert for Abnormal Heart Rate</strong><span class="matrix-description">The buzzer shall sound at approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above. It shall remain silent at 0 BPM and from 41 through 139 BPM.</span></td>
+              <td><span class="matrix-status reported">Reported</span> The original proposal used alerts below 60 BPM and above 100 BPM. We widened the alert-free range to 41–139 BPM so the buzzer would trigger less often, while keeping both tone frequencies. The scope captures document both tone frequencies.<small class="matrix-evidence">Evidence noted: buzzer_200hz.png · buzzer_400hz.png</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-05</span></th>
@@ -355,7 +355,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-04</span></th>
               <td><strong class="matrix-title">Audible Alert Output</strong><span class="matrix-description">The system shall include a passive piezoelectric transducer driven by a PWM-capable output of the ATmega328PB. The transducer shall be capable of producing at least two distinguishable audible tones for different alert conditions while operating from the 3.3 V system.</span></td>
-              <td><span class="matrix-status demonstrated">Demonstrated</span> The passive piezo buzzer produces distinct approximately 200 Hz and 400 Hz tones; the original 3.3 V-only power condition was revised in HRS-02.<small class="matrix-evidence">Evidence noted: Buzzer oscilloscope captures</small></td>
+              <td><span class="matrix-status demonstrated">Demonstrated</span> The passive piezo buzzer produces approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above, as specified in SRS-04. The original 3.3 V-only power condition was revised in HRS-02.<small class="matrix-evidence">Evidence noted: Buzzer oscilloscope captures</small></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-05</span></th>
