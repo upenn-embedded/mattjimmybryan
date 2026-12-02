@@ -1,8 +1,8 @@
 #include <avr/io.h>
 #include "i2c.h"
 
-#define TWI_ENABLE (1u << TWEN0)
-#define TWI_DONE   (1u << TWINT0)
+#define TWI_ENABLE (1u << TWEN)
+#define TWI_DONE   (1u << TWINT)
 
 static uint8_t transfer(uint8_t command)
 {
@@ -36,7 +36,7 @@ i2c_status_t i2c_read_burst(uint8_t address, uint8_t reg,
 {
     if (!data || !length || address > 0x7F) return I2C_ERROR_START;
 
-    i2c_status_t status = check_status(transfer(1u << TWSTA0), 0x08);
+    i2c_status_t status = check_status(transfer(1u << TWSTA), 0x08);
     if (status != I2C_OK) goto finish;
     TWDR0 = (uint8_t)(address << 1);
     status = check_status(transfer(0), 0x18);
@@ -45,7 +45,7 @@ i2c_status_t i2c_read_burst(uint8_t address, uint8_t reg,
     status = check_status(transfer(0), 0x28);
     if (status != I2C_OK) goto finish;
 
-    status = check_status(transfer(1u << TWSTA0), 0x10);
+    status = check_status(transfer(1u << TWSTA), 0x10);
     if (status != I2C_OK) goto finish;
     TWDR0 = (uint8_t)((address << 1) | I2C_READ);
     status = check_status(transfer(0), 0x40);
@@ -53,7 +53,7 @@ i2c_status_t i2c_read_burst(uint8_t address, uint8_t reg,
 
     for (uint8_t i = 0; i < length; ++i) {
         uint8_t more = i + 1 < length;
-        status = check_status(transfer(more ? (1u << TWEA0) : 0),
+        status = check_status(transfer(more ? (1u << TWEA) : 0),
                               more ? 0x50 : 0x58);
         if (status != I2C_OK) break;
         data[i] = TWDR0;
@@ -61,8 +61,8 @@ i2c_status_t i2c_read_burst(uint8_t address, uint8_t reg,
 
 finish:
     if (status != I2C_ERROR_ARBITRATION) {
-        TWCR0 = TWI_DONE | TWI_ENABLE | (1u << TWSTO0);
-        while (TWCR0 & (1u << TWSTO0)) {}
+        TWCR0 = TWI_DONE | TWI_ENABLE | (1u << TWSTO);
+        while (TWCR0 & (1u << TWSTO)) {}
     }
     return status;
 }
