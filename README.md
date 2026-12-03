@@ -409,3 +409,13 @@ Potential next steps:
 - user messages for disconnected design
 
 ## References
+
+[TMP117 Datasheet](tmp117(1).pdf)
+
+[2026 Heart and Stroke Statistics Fact Sheet](https://www.heart.org/-/media/PHD-Files-2/Science-News/2/2026-Heart-and-Stroke-Stat-Update/At-A-Glance/2026-Stats-Update-Fact-Sheet-At-A-Glance-Statistics_final.pdf?sc_lang=en&utm_source=chatgpt.com)
+
+[ATmega328PB Datasheet](<ATmega328PB Datasheet.pdf>)
+
+[AD8232 Datasheet](https://www.analog.com/en/products/ad8232.html)
+
+LCD Library (Lab 4: Pong): [LCD_GFX.c](LCD_GFX.c), [LCD_GFX.h](LCD_GFX.h)
