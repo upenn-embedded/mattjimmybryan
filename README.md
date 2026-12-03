@@ -318,10 +318,11 @@ MVP Demo Slideshow (includes risk management)
 
 ## Final Report
 
-Don't forget to make the GitHub pages public website!
-If you've never made a GitHub pages website before, you can follow this webpage (though, substitute your final project repository for the GitHub username one in the quickstart guide):  [https://docs.github.com/en/pages/quickstart](https://docs.github.com/en/pages/quickstart)
-
 ### 1. Video
+
+Demo with sim: [drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/view?usp=sharing](https://drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/view?usp=sharing)
+
+Demo on Matt: [drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/view?usp=sharing](https://drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/view?usp=sharing)
 
 ### 2. Images
 
