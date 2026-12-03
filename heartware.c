@@ -60,8 +60,14 @@ int main(void)
             default:
                 break;
         }
-        UpdateBuzzer(beats_per_min); //use the current BPM to update the buzzer frequency (ON/OFF)
+        //UpdateBuzzer(beats_per_min); //use the current BPM to update the buzzer frequency (ON/OFF)
         LCD_Update(); //continuously update the LCD display with the latest information
+        if (LCD_GetStatus() == 0) {
+            UpdateBuzzer(0); //if the LCD is off, turn off the buzzer to save power
+        }
+        else {
+            UpdateBuzzer(beats_per_min); //if the LCD is on, update the buzzer with the current BPM
+        }
         Mode_Update(); //check for mode updates
         LED_StatusUpdate(); //update the LED with status information (connected/disconnected)
     }
