@@ -119,6 +119,53 @@
     .final-result-placeholder span { color: var(--accent); font-size: 11px; font-weight: 800; letter-spacing: .12em; }
     .final-result-placeholder code { font-size: 11px; overflow-wrap: anywhere; }
     @media (max-width: 700px) { .final-result-grid { grid-template-columns: 1fr; gap: 12px; } }
+
+    /* Demo video players */
+    .demo-video-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 16px;
+      margin-top: 20px;
+    }
+
+    .demo-video-card {
+      min-width: 0;
+    }
+
+    .demo-video-card h3 {
+      color: #a4e8d4;
+      font-size: 14px;
+      margin: 0 0 10px;
+    }
+
+    .demo-video-frame {
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      border: 1px solid #36545b;
+      border-radius: 9px;
+      overflow: hidden;
+      background: #08161c;
+    }
+
+    .demo-video-frame iframe {
+      display: block;
+      width: 100%;
+      height: 100%;
+      border: 0;
+    }
+
+    .demo-video-card a {
+      display: inline-block;
+      margin-top: 10px;
+      color: #a4e8d4;
+      font-size: 12px;
+    }
+
+    @media (max-width: 700px) {
+      .demo-video-grid {
+        grid-template-columns: 1fr;
+      }
+    }
   </style>
 </head>
 <body>
@@ -223,6 +270,18 @@
           <figure class="final-result-photo">
             <div class="final-result-placeholder"><span>PHOTO 03</span><code>final-result-03.jpg</code></div>
             <img src="assets/demo/final-result-03.jpg" alt="HeartWare final result photo 3" onerror="this.style.display='none'">
+          </figure>
+          <figure class="final-result-photo">
+            <div class="final-result-placeholder"><span>PHOTO 04</span><code>final-result-04.jpg</code></div>
+            <img src="assets/demo/final-result-04.jpg" alt="HeartWare final result photo 4" onerror="this.style.display='none'">
+          </figure>
+          <figure class="final-result-photo">
+            <div class="final-result-placeholder"><span>PHOTO 05</span><code>final-result-05.jpg</code></div>
+            <img src="assets/demo/final-result-05.jpg" alt="HeartWare final result photo 5" onerror="this.style.display='none'">
+          </figure>
+          <figure class="final-result-photo">
+            <div class="final-result-placeholder"><span>PHOTO 06</span><code>final-result-06.jpg</code></div>
+            <img src="assets/demo/final-result-06.jpg" alt="HeartWare final result photo 6" onerror="this.style.display='none'">
           </figure>
         </div>
       </div>
@@ -417,10 +476,46 @@
     <section class="closing" aria-label="Demo and conclusion">
       <div id="demo" class="closing-panel">
         <span class="overline">03 / FINAL DEMO</span>
-        <h2>Demo video</h2>
-        <p>Final product demonstration (≤5 minutes) will be added after final assembly and testing.</p>
-        <div class="placeholder-small">VIDEO LINK TO BE ADDED</div>
+        <h2>Demo Videos</h2>
+        <p>HeartWare demonstrated with an ECG simulator and a human ECG signal.</p>
+
+        <div class="demo-video-grid">
+          <div class="demo-video-card">
+            <h3>ECG Simulator Demo</h3>
+            <div class="demo-video-frame">
+              <iframe
+                src="https://drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/preview"
+                title="HeartWare ECG Simulator Demo"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+            <a href="https://drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/view"
+              target="_blank" rel="noopener noreferrer">
+              Open in Google Drive ↗
+            </a>
+          </div>
+
+          <div class="demo-video-card">
+            <h3>Human ECG Demo</h3>
+            <div class="demo-video-frame">
+              <iframe
+                src="https://drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/preview"
+                title="HeartWare Human ECG Demo"
+                allow="autoplay; fullscreen"
+                allowfullscreen
+                loading="lazy">
+              </iframe>
+            </div>
+            <a href="https://drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/view"
+              target="_blank" rel="noopener noreferrer">
+              Open in Google Drive ↗
+            </a>
+          </div>
+        </div>
       </div>
+
       <details id="conclusion" class="closing-panel">
         <summary>
           <span class="overline">04 / REFLECTION</span>
