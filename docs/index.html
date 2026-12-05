@@ -205,7 +205,7 @@
           </div>
           <h1 id="hero-title">HeartWare</h1>
           <p class="hero-tagline">A heartbeat, made visible.</p>
-          <p class="intro-copy">A battery-powered single-lead ECG prototype with real-time waveform display, heart-rate estimation, and a simple embedded user interface.</p>
+          <p class="intro-copy">Throughout this project, our team learned embedded engineering at the systems level. Through our portable ECG, we learned to handle analog signal processing, buttons, LEDs, buzzers, batteries, and power management and to make design decisions for all components from both hardware and software perspectives.</p>
           <div class="hero-actions">
             <a class="hero-button hero-button-primary" href="#srs">Explore our results <span aria-hidden="true">↗</span></a>
             <a class="hero-button hero-button-outline" href="#system">How it works <span aria-hidden="true">↓</span></a>
@@ -248,7 +248,7 @@
     <section id="system" class="system panel" aria-labelledby="system-title">
       <div class="section-lead compact-lead">
         <div><span class="overline">SYSTEM AT A GLANCE</span><h2 id="system-title">How it works</h2></div>
-        <p>ECG acquisition and live display are integrated. Simulator testing reported accuracy within ±5 BPM across 30–140 BPM. Human-signal robustness remains a challenge.</p>
+
       </div>
       <div class="path" aria-label="Hardware signal flow">
         <span>3 electrodes</span><b aria-hidden="true">→</b><span>AD8232 front end</span><b aria-hidden="true">→</b><span>ATmega328PB</span><b aria-hidden="true">→</b><span>ST7735 TFT</span>
@@ -256,41 +256,31 @@
       <p class="micro">Other subsystems: LiPo power · I²C temperature sensor · 2 buttons · status LED · PWM buzzer</p>
 
       <div class="final-result-section" aria-labelledby="final-result-title">
-        <span class="overline">FINAL BUILD</span>
-        <h2 id="final-result-title">Final Result</h2>
-        <div class="final-result-grid" aria-label="Final product photographs">
-          <figure class="final-result-photo">
-            <div class="final-result-placeholder"><span>PHOTO 01</span><code>final-result-01.jpg</code></div>
-            <img src="assets/demo/final-result-01.jpg" alt="HeartWare final result photo 1" onerror="this.style.display='none'">
-          </figure>
-          <figure class="final-result-photo">
-            <div class="final-result-placeholder"><span>PHOTO 02</span><code>final-result-02.jpg</code></div>
-            <img src="assets/demo/final-result-02.jpg" alt="HeartWare final result photo 2" onerror="this.style.display='none'">
-          </figure>
-          <figure class="final-result-photo">
-            <div class="final-result-placeholder"><span>PHOTO 03</span><code>final-result-03.jpg</code></div>
-            <img src="assets/demo/final-result-03.jpg" alt="HeartWare final result photo 3" onerror="this.style.display='none'">
-          </figure>
-          <figure class="final-result-photo">
-            <div class="final-result-placeholder"><span>PHOTO 04</span><code>final-result-04.jpg</code></div>
-            <img src="assets/demo/final-result-04.jpg" alt="HeartWare final result photo 4" onerror="this.style.display='none'">
-          </figure>
-          <figure class="final-result-photo">
-            <div class="final-result-placeholder"><span>PHOTO 05</span><code>final-result-05.jpg</code></div>
-            <img src="assets/demo/final-result-05.jpg" alt="HeartWare final result photo 5" onerror="this.style.display='none'">
-          </figure>
-          <figure class="final-result-photo">
-            <div class="final-result-placeholder"><span>PHOTO 06</span><code>final-result-06.jpg</code></div>
-            <img src="assets/demo/final-result-06.jpg" alt="HeartWare final result photo 6" onerror="this.style.display='none'">
-          </figure>
-        </div>
+<span class="overline">Final Report</span>
+<h2 id="final-result-title">2. Images</h2>
+<p>Our internal hardware: everything inside the case, front and back.</p>
+<div class="final-result-grid"><figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/front.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/front.png" alt="1796172520638" loading="lazy"></a></figure>
+<figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/back.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/back.png" alt="1796172532582" loading="lazy"></a></figure></div>
+<p>Our housing CAD file:</p>
+<div class="final-result-grid"><figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/1796175262212.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/1796175262212.png" alt="1796175262212" loading="lazy"></a></figure>
+<figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/1796175310067.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/1796175310067.png" alt="1796175310067" loading="lazy"></a></figure></div>
+<p>The case is 12cm by 11 cm by 5.5cm.</p>
+<p>Our device connected to Matt in STAT mode.</p>
+<div class="final-result-grid"><figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/1796338817264.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/1796338817264.png" alt="1796338817264" loading="lazy"></a></figure></div>
+<p>Side view, with headphone jack and temperature sensor.</p>
+<div class="final-result-grid"><figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/1796338858150.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/1796338858150.png" alt="1796338858150" loading="lazy"></a></figure></div>
+<p>Bottom view</p>
+<div class="final-result-grid"><figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/1796338913045.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/1796338913045.png" alt="1796338913045" loading="lazy"></a></figure></div>
+<p>Top view</p>
+<div class="final-result-grid"><figure class="final-result-photo"><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/1796338948078.png"><img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/1796338948078.png" alt="1796338948078" loading="lazy"></a></figure></div>
       </div>
     </section>
 
+    <h2 id="results-title">3. Results</h2>
     <section id="srs" class="report-section" aria-labelledby="srs-title">
       <div class="section-lead">
-        <div><span class="overline">01 / SOFTWARE</span><h2 id="srs-title">SRS Validation</h2></div>
-        <p>Complete SRS requirements and the team’s latest validation notes, followed by selected evidence.</p>
+        <div><span class="overline">01 / SOFTWARE</span><h2 id="srs-title">3.1 Software Requirements Specification (SRS) Results</h2></div>
+
       </div>
       <div class="requirements-heading">
         <div><span class="overline">REQUIREMENTS MATRIX</span><h3>Software requirements &amp; outcomes</h3></div>
@@ -304,7 +294,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-01</span></th>
               <td><strong class="matrix-title">ECG Sampling:</strong> <span class="matrix-description">The ATmega328PB shall sample the analog signal using its internal ADC at a minimum frequency of 125 Hz and a target of 500 Hz.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> ADC samples at &gt; 500Hz. We pushed it to 2k Hz in order to improve data quality. Oscilloscope image found in readMe: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/adc_refresh_rate.png">ADC Refresh Rate</a>.</td>
+              <td>Confirmed. ADC samples at &gt; 500Hz. We pushed it to 2k Hz in order to improve data quality. Oscilloscope image found in readMe: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/adc_refresh_rate.png">ADC Refresh Rate</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-02</span></th>
@@ -314,7 +304,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-03</span></th>
               <td><strong class="matrix-title">Heart Rate Calculation:</strong> <span class="matrix-description">The system shall detect the R peaks within the ECG signal and calculate the heart rate in beats per minute. Accuracy should be within 5 BPM of the actual heart rate.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> Further tested to find that BPM calculation is accurate (within 5 BPM) for ranges from 30 BPM - 140 BPM. Image of 80 bpm from the simulator:<br><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/bpm_accuracy_80.jpg">BPM</a>.</td>
+              <td>Confirmed. Further tested to find that BPM calculation is accurate (within 5 BPM) for ranges from 30 BPM - 140 BPM. Image of 80 bpm from the simulator:<br><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/bpm_accuracy_80.jpg">BPM</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-04</span></th>
@@ -324,22 +314,22 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-05</span></th>
               <td><strong class="matrix-title">UI Control:</strong> <span class="matrix-description">Upon pressing the power button, the LCD shall turn on and begin displaying the QRS complex and BPM value, and the LED shall illuminate. Repressing the button should turn off the device. A second button shall toggle the display option between the ECG waveform and heart rate information.</span></td>
-              <td><span class="matrix-status modified">Modified.</span> The original requirement called for the button to turn the device off. The final design uses that button to toggle only the LCD backlight, allowing ECG acquisition to continue while the screen is dark. The mode button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_qrs.png">QRS</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_stat.png">STAT</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">DUAL</a>.</td>
+              <td>Modified. The original requirement called for the button to turn the device off. The final design uses that button to toggle only the LCD backlight, allowing ECG acquisition to continue while the screen is dark. The mode button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_qrs.png">QRS</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_stat.png">STAT</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">DUAL</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-06</span></th>
-              <td><strong class="matrix-title">Signal Loss Handling:</strong> <span class="matrix-description">If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a "No Signal" or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> The AD8232 lead-off signal reaches the ATmega328PB through GPIO. Disconnecting and reconnecting electrodes demonstrated the LCD and LED connection-status changes. The current firmware continues to update BPM and the buzzer independently of lead status. Evidence: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_disconnected.jpg">Disconnected Status</a> and <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">Status</a>.</td>
+              <td><strong class="matrix-title">Signal Loss Handling:</strong> <span class="matrix-description">If the ECG input is disconnected or no valid signal is detected for 10 seconds, the system shall display a &quot;No Signal&quot; or equivalent message and suppress the BPM reading and buzzer alert until a valid signal returns.</span></td>
+              <td>Confirmed. The AD8232 lead-off signal reaches the ATmega328PB through GPIO. Disconnecting and reconnecting electrodes demonstrated the LCD and LED connection-status changes. The current firmware continues to update BPM and the buzzer independently of lead status. Evidence: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_disconnected.jpg">Disconnected Status</a> and <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">Status</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-07</span></th>
               <td><strong class="matrix-title">BPM Display:</strong> <span class="matrix-description">After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.</span></td>
-              <td>A nonzero BPM in STAT or DUAL mode requires two detected R peaks. At a steady 80 BPM, the calculated update time is approximately 0.75 seconds after the first detected peak (60 ÷ 80), assuming the next beat is detected. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/bpm_startup.MOV">Startup video</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/Videos/bpm_startup.MOV">[for download]</a>.</td>
+              <td>A nonzero BPM in STAT or DUAL mode requires two detected R peaks. At a steady 80 BPM, the calculated update time is approximately 0.75 seconds after the first detected peak (60 ÷ 80), assuming the next beat is detected. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/bpm_startup.MOV">Startup video</a> [for download].</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-08</span></th>
               <td><strong class="matrix-title">Continuous Operation:</strong> <span class="matrix-description">The system shall acquire and display ECG data continuously for at least 5 minutes without freezing or requiring a reset of the system.</span></td>
-              <td id="battery-runtime-estimate"><span class="matrix-status reported">Battery runtime estimate.</span> Based on a nominal battery capacity of 1,200 mAh and measured current draw of 70 mA with the backlight on and 50 mA with it off, estimated runtime is approximately 17 hours with the backlight on and 24 hours with it off. These are current-based estimates. A full-discharge runtime was not measured. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_backlight_on.JPG">Backlight on measurement</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_backlight_off.JPG">Backlight off measurement</a></td>
+              <td id="battery-runtime-estimate">Battery runtime estimate. Based on a nominal battery capacity of 1,200 mAh and measured current draw of 70 mA with the backlight on and 50 mA with it off, estimated runtime is approximately 17 hours with the backlight on and 24 hours with it off. These are current-based estimates. A full-discharge runtime was not measured. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_backlight_on.JPG">Backlight on measurement</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_backlight_off.JPG">Backlight off measurement</a></td>
             </tr>
           </tbody>
         </table>
@@ -348,35 +338,32 @@
       <div class="validation-list">
         <article class="validation-item">
           <div class="validation-body">
-            <div class="item-heading"><span class="req-id">SRS-01</span><h3>ECG Sampling</h3><span class="status verified">Verified</span></div>
-            <p><b>Test:</b> Measure ADC timing with an oscilloscope output. <b>Requirement:</b> 500 Hz ADC sampling rate. <b>Result:</b> Timer1-driven ADC sampling was verified at <strong>2000 Hz</strong>.</p>
-            <span class="evidence-caption">Evidence: Previous 500 Hz timing capture</span>
+            <div class="item-heading"><span class="req-id">SRS-01</span><h3>ECG Sampling</h3></div>
+            <p>Confirmed. ADC samples at &gt; 500Hz. We pushed it to 2k Hz in order to improve data quality. Oscilloscope image found in readMe: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/adc_refresh_rate.png">ADC Refresh Rate</a>.</p>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1795133677585.png" data-alt="Oscilloscope capture validating 500 Hz sampling">
-            <a class="evidence-empty" href="assets/validation/1795133677585.png">Open evidence image</a>
-            <img src="assets/validation/1795133677585.png" alt="Earlier oscilloscope capture of 500 Hz ADC sampling">
+          <figure class="evidence" data-photo="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/adc_refresh_rate.png">
+            <a class="evidence-empty" href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/adc_refresh_rate.png">Open evidence image</a>
+            <img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/adc_refresh_rate.png" alt="ECG Sampling" loading="lazy">
           </figure>
         </article>
         <article class="validation-item">
           <div class="validation-body">
-            <div class="item-heading"><span class="req-id">SRS-02</span><h3>Live Waveform Display</h3><span class="status partial">Updated</span></div>
-            <p><b>Test:</b> Measure firmware waveform update timing. <b>Requirement:</b> ≥50 plotted-point updates per second. <b>Result:</b> The capture below shows approximately <strong>76 Hz</strong> on an earlier firmware version. The current firmware’s calculated rate is approximately <strong>74 Hz</strong> at the nominal ADC sampling rate.</p>
-            <span class="evidence-caption">Evidence: earlier LCD update-rate capture</span>
+            <div class="item-heading"><span class="req-id">SRS-02</span><h3>Real-Time Visualization</h3></div>
+            <p>The earlier firmware targeted approximately 667 waveform updates per second by plotting every third ADC sample at a nominal 2 kHz. The current firmware plots every 27th captured sample, giving approximately 74 Hz at that nominal sampling rate. The earlier oscilloscope capture measured approximately 76 Hz on a prior firmware version. These figures describe how often the firmware updates the waveform. The LCD panel’s physical refresh rate was not measured. The current waveform update rate has not been remeasured. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/lcd_refresh_rate.png">Earlier scope capture</a>.</p>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1795133869444.png" data-alt="Earlier oscilloscope capture of LCD update timing">
-            <a class="evidence-empty" href="assets/validation/1795133869444.png">Open evidence image</a>
-            <img src="assets/validation/1795133869444.png" alt="Earlier oscilloscope capture of waveform update timing">
+          <figure class="evidence" data-photo="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/lcd_refresh_rate.png">
+            <a class="evidence-empty" href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/lcd_refresh_rate.png">Open evidence image</a>
+            <img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/lcd_refresh_rate.png" alt="Real-Time Visualization" loading="lazy">
           </figure>
         </article>
         <article class="validation-item">
           <div class="validation-body">
-            <div class="item-heading"><span class="req-id">SRS-05</span><h3>Display & Button Controls</h3><span class="status demonstrated">Demonstrated</span></div>
-            <p><b>Test:</b> Press the backlight and mode buttons. <b>Result:</b> The backlight toggles while ECG monitoring continues, and the mode button cycles through <strong>QRS / STAT / DUAL</strong>.</p>
-            <span class="evidence-caption">Evidence: TFT in QRS mode</span>
+            <div class="item-heading"><span class="req-id">SRS-05</span><h3>UI Control</h3></div>
+            <p>Modified. The original requirement called for the button to turn the device off. The final design uses that button to toggle only the LCD backlight, allowing ECG acquisition to continue while the screen is dark. The mode button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_qrs.png">QRS</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_stat.png">STAT</a> · <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">DUAL</a>.</p>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1795132981971.png" data-alt="HeartWare TFT in QRS mode">
-            <a class="evidence-empty" href="assets/validation/1795132981971.png">Open evidence image</a>
-            <img src="assets/validation/1795132981971.png" alt="HeartWare TFT showing QRS mode">
+          <figure class="evidence" data-photo="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/status_qrs.png">
+            <a class="evidence-empty" href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_qrs.png">Open evidence image</a>
+            <img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/status_qrs.png" alt="UI Control" loading="lazy">
           </figure>
         </article>
       </div>
@@ -384,8 +371,8 @@
 
     <section id="hrs" class="report-section" aria-labelledby="hrs-title">
       <div class="section-lead">
-        <div><span class="overline">02 / HARDWARE</span><h2 id="hrs-title">HRS Validation</h2></div>
-        <p>Complete HRS requirements, design changes and validation notes, followed by selected evidence.</p>
+        <div><span class="overline">02 / HARDWARE</span><h2 id="hrs-title">3.2 Hardware Requirements Specification (HRS) Results</h2></div>
+
       </div>
       <div class="requirements-heading">
         <div><span class="overline">REQUIREMENTS MATRIX</span><h3>Hardware requirements &amp; outcomes</h3></div>
@@ -399,37 +386,37 @@
             <tr>
               <th scope="row"><span class="matrix-id">HRS-01</span></th>
               <td><strong class="matrix-title">ECG Signal Acquisition:</strong> <span class="matrix-description">The system shall use a three-electrode, single-lead ECG analog front end to acquire cardiac electrical activity and provide an analog output compatible with the ATmega328PB ADC input range. The ECG front end shall also provide lead-off detection to identify disconnected measurement electrodes.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> ECG acquires signal from both person / simulator, and status symbol is red whenever either both arm leads or the torso lead is disconnected. Video found in<br><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/ecg_matt_status.MOV">ECG Matt Video</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/Videos/ecg_matt_status.MOV">[for download]</a>.</td>
+              <td>Confirmed. ECG acquires signal from both person / simulator, and status symbol is red whenever either both arm leads or the torso lead is disconnected. Video found in<br><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/ecg_matt_status.MOV">ECG Matt Video</a> [for download].</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-02</span></th>
               <td><strong class="matrix-title">System Power:</strong> <span class="matrix-description">The system shall operate from a regulated 3.3 V ±5% supply. All major components, including the ATmega328PB, ECG analog front end, display, and user-interface circuitry, shall be electrically compatible with the 3.3 V power and logic domain.</span></td>
-              <td><span class="matrix-status modified">Modified.</span> The original design specified a single regulated 3.3 V supply. In the final design, the LiPo feeds a buck-boost converter that supplies 5 V to the ATmega328PB MCU board and LCD. The MCU board provides a separate 3.3 V supply to the AD8232 ECG front end. The existing oscilloscope capture shows the battery voltage (blue), the 5 V rail (yellow), and the 3.3 V rail (green). <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_scope.png">Voltage measurements</a>.</td>
+              <td>Modified. The original design specified a single regulated 3.3 V supply. In the final design, the LiPo feeds a buck-boost converter that supplies 5 V to the ATmega328PB MCU board and LCD. The MCU board provides a separate 3.3 V supply to the AD8232 ECG front end. The existing oscilloscope capture shows the battery voltage (blue), the 5 V rail (yellow), and the 3.3 V rail (green). <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_scope.png">Voltage measurements</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-03</span></th>
               <td><strong class="matrix-title">Graphical Display:</strong> <span class="matrix-description">The system shall include a graphical display with a resolution of at least 128 × 64 pixels, communicating with the ATmega328PB through I²C or SPI. The display hardware shall support simultaneous visualization of the ECG waveform, BPM value, and electrode connection status.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> Our UI includes three modes, which in DUAL includes the waveform, bpm value, temperature reading, connection status, and a battery estimate. Image found in <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">Status</a>.</td>
+              <td>Confirmed. Our UI includes three modes, which in DUAL includes the waveform, bpm value, temperature reading, connection status, and a battery estimate. Image found in <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">Status</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-04</span></th>
               <td><strong class="matrix-title">Audible Alert Output:</strong> <span class="matrix-description">The system shall include a passive piezoelectric transducer driven by a PWM-capable output of the ATmega328PB. The transducer shall be capable of producing at least two distinguishable audible tones for different alert conditions while operating from the 3.3 V system.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> The buzzer produces approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above, as specified in SRS-04. Video in <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/buzzer_video.MOV">Buzzer</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/Videos/buzzer_video.MOV">[for download]</a>.</td>
+              <td>Confirmed. The buzzer produces approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above, as specified in SRS-04. Video in <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/buzzer_video.MOV">Buzzer</a> [for download].</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-05</span></th>
               <td><strong class="matrix-title">User Control Input:</strong> <span class="matrix-description">The system shall include a momentary pushbutton connected to a digital input of the ATmega328PB to allow the user to switch between the idle and active measurement. Additionally it will include a button to toggle between the QRS wave and statistics(BPM). states.</span></td>
-              <td><span class="matrix-status modified">Modified.</span> The original pushbutton was intended to switch between idle and active measurement. The implemented backlight button changes LCD illumination only. ECG acquisition continues in either backlight state. A separate button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/button_check.MOV">Button<br> demonstration</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/Videos/button_check.MOV">[for download]</a>.</td>
+              <td>Modified. The original pushbutton was intended to switch between idle and active measurement. The implemented backlight button changes LCD illumination only. ECG acquisition continues in either backlight state. A separate button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/button_check.MOV">Button<br> demonstration</a> [for download].</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-06</span></th>
               <td><strong class="matrix-title">Portable Battery Power:</strong> <span class="matrix-description">The system shall operate from a standalone battery-powered source and provide the regulated 3.3 V ±5% supply defined in HRS-02. While ECG electrodes are attached to a user, the device shall not be simultaneously connected to mains-powered equipment or a USB-powered host computer.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> System works through our LiPO battery. Image of power system: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_scope.png">image/README/power_scope.png</a>. Image of Matt being hooked up to the ECG for 10minutes: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/matt_timing.JPG">BPM Fast</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/image/README/matt_timing.JPG">[for download]</a>.</td>
+              <td>Confirmed. System works through our LiPO battery. Image of power system: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_scope.png">image/README/power_scope.png</a>. Image of Matt being hooked up to the ECG for 10minutes: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/matt_timing.JPG">BPM Fast</a> [for download].</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">HRS-07</span></th>
               <td><strong class="matrix-title">Status Indicator:</strong> <span class="matrix-description">The system shall include at least one LED driven by a digital output of the ATmega328PB to provide a visible indication of the device operating state.</span></td>
-              <td><span class="matrix-status demonstrated">Confirmed.</span> LED status works in conjunction with status connect/disconnect, as shown in <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">Status</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/image/README/status_dual.png">[for download]</a>.</td>
+              <td>Confirmed. LED status works in conjunction with status connect/disconnect, as shown in <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_dual.png">Status</a> [for download].</td>
             </tr>
           </tbody>
         </table>
@@ -438,35 +425,32 @@
       <div class="validation-list">
         <article class="validation-item">
           <div class="validation-body">
-            <div class="item-heading"><span class="req-id">HRS-04</span><h3>Audible Alert Output</h3><span class="status verified">Verified</span></div>
-            <p><b>Test:</b> Measure Timer2 PWM output with an oscilloscope. <b>Result:</b> The scope confirmed both tone frequencies. The firmware uses <strong>approximately 200 Hz at 1–40 BPM</strong> and <strong>approximately 400 Hz at 140 BPM and above</strong>. The buzzer is silent otherwise.</p>
-            <span class="evidence-caption">Evidence: PWM frequency capture</span>
+            <div class="item-heading"><span class="req-id">HRS-04</span><h3>Audible Alert Output</h3></div>
+            <p>Confirmed. The buzzer produces approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above, as specified in SRS-04. Video in <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/buzzer_video.MOV">Buzzer</a> [for download].</p>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1794532425514.png" data-alt="Oscilloscope measurement of buzzer tone frequency">
-            <a class="evidence-empty" href="assets/validation/1794532425514.png">Open evidence image</a>
-            <img src="assets/validation/1794532425514.png" alt="Buzzer PWM oscilloscope evidence">
+          <figure class="evidence" data-photo="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/buzzer_200hz.png">
+            <a class="evidence-empty" href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/buzzer_200hz.png">Open evidence image</a>
+            <img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/buzzer_200hz.png" alt="Audible Alert Output" loading="lazy">
           </figure>
         </article>
         <article class="validation-item">
           <div class="validation-body">
-            <div class="item-heading"><span class="req-id">HRS-05</span><h3>Physical User Controls</h3><span class="status demonstrated">Demonstrated</span></div>
-            <p><b>Test:</b> Repeatedly press both buttons. <b>Result:</b> One button toggles the LCD backlight while ECG monitoring continues. The other cycles through QRS, STAT, and DUAL.</p>
-            <span class="evidence-caption">Evidence: TFT in statistics mode</span>
+            <div class="item-heading"><span class="req-id">HRS-05</span><h3>User Control Input</h3></div>
+            <p>Modified. The original pushbutton was intended to switch between idle and active measurement. The implemented backlight button changes LCD illumination only. ECG acquisition continues in either backlight state. A separate button cycles through QRS, STAT, and DUAL. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/button_check.MOV">Button<br> demonstration</a> [for download].</p>
           </div>
-          <figure class="evidence" data-photo="assets/validation/status-stat.jpg" data-alt="HeartWare TFT showing the statistics screen">
-            <a class="evidence-empty" href="assets/validation/status-stat.jpg">Open evidence image</a>
-            <img src="assets/validation/status-stat.jpg" alt="HeartWare TFT showing statistics mode">
+          <figure class="evidence" data-photo="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/status_stat.png">
+            <a class="evidence-empty" href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/status_stat.png">Open evidence image</a>
+            <img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/status_stat.png" alt="User Control Input" loading="lazy">
           </figure>
         </article>
         <article class="validation-item">
           <div class="validation-body">
-            <div class="item-heading"><span class="req-id">HRS-06</span><h3>Standalone Battery Power</h3><span class="status demonstrated">Demonstrated</span></div>
-            <p><b>Test:</b> Disconnect bench power and operate from LiPo; measure battery-side current with a multimeter. <b>Result:</b> Battery-only operation was demonstrated. Battery-side current was measured at <strong>70 mA with the backlight on</strong> and <strong>50 mA with it off</strong>. See the <a href="#battery-runtime-estimate">battery runtime estimate</a> for the calculation.</p>
-            <span class="evidence-caption">Evidence: battery-powered prototype</span>
+            <div class="item-heading"><span class="req-id">HRS-06</span><h3>Portable Battery Power</h3></div>
+            <p>Confirmed. System works through our LiPO battery. Image of power system: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/power_scope.png">image/README/power_scope.png</a>. Image of Matt being hooked up to the ECG for 10minutes: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/matt_timing.JPG">BPM Fast</a> [for download].</p>
           </div>
-          <figure class="evidence" data-photo="assets/validation/1795134192116.png" data-alt="Full HeartWare prototype running from battery power">
-            <a class="evidence-empty" href="assets/validation/1795134192116.png">Open evidence image</a>
-            <img src="assets/validation/1795134192116.png" alt="HeartWare operating on battery power">
+          <figure class="evidence" data-photo="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/matt_timing.JPG">
+            <a class="evidence-empty" href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/matt_timing.JPG">Open evidence image</a>
+            <img src="https://raw.githubusercontent.com/upenn-embedded/mattjimmybryan/main/image/README/matt_timing.JPG" alt="Portable Battery Power" loading="lazy">
           </figure>
         </article>
       </div>
@@ -474,68 +458,53 @@
 
     <section class="closing" aria-label="Demo and conclusion">
       <div id="demo" class="closing-panel">
-        <span class="overline">03 / FINAL DEMO</span>
-        <h2>Demo Videos</h2>
-        <p>HeartWare demonstrated with an ECG simulator and a human ECG signal.</p>
+        <h2>1. Video</h2>
         <div class="demo-video-grid">
           <div class="demo-video-card">
-            <h3>ECG Simulator Demo</h3>
+            <p>Demo with sim: <a href="https://drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/view?usp=sharing">drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/view?usp=sharing</a></p>
             <div class="demo-video-frame">
-              <iframe
-                src="https://drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/preview"
-                title="HeartWare ECG Simulator Demo"
-                allow="autoplay; fullscreen"
-                allowfullscreen
-                loading="lazy">
-              </iframe>
+              <iframe src="https://drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/preview" title="Demo with sim" allowfullscreen loading="lazy"></iframe>
             </div>
-            <a href="https://drive.google.com/file/d/1J-te_rPl6sFp1eATRA8hN_Gnas1FuXAu/view"
-              target="_blank" rel="noopener noreferrer">
-              Open in Google Drive ↗
-            </a>
           </div>
-
           <div class="demo-video-card">
-            <h3>Human ECG Demo</h3>
+            <p>Demo on Matt: <a href="https://drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/view?usp=sharing">drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/view?usp=sharing</a></p>
             <div class="demo-video-frame">
-              <iframe
-                src="https://drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/preview"
-                title="HeartWare Human ECG Demo"
-                allow="autoplay; fullscreen"
-                allowfullscreen
-                loading="lazy">
-              </iframe>
+              <iframe src="https://drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/preview" title="Demo on Matt" allowfullscreen loading="lazy"></iframe>
             </div>
-            <a href="https://drive.google.com/file/d/1VHqEyQpgT5AofGDo-OzN_JSiyjP3D4FJ/view"
-              target="_blank" rel="noopener noreferrer">
-              Open in Google Drive ↗
-            </a>
           </div>
         </div>
       </div>
 
+
       <details id="conclusion" class="closing-panel">
         <summary>
           <span class="overline">04 / REFLECTION</span>
-          <h2>Conclusion</h2>
+          <h2>4. Conclusion</h2>
           <span class="conclusion-toggle" aria-hidden="true">+</span>
         </summary>
-        <p>Throughout this project, our team learned embedded engineering at the systems level. Through our portable ECG, we learned to handle analog signal processing, buttons, LEDs, buzzers, batteries, and power management and to make design decisions for all components from both hardware and software perspectives.</p>
-        <p>Meeting our design requirements went surprisingly well. Our team was able to both sample and display signals at much higher frequencies than we set out to achieve, and this allowed us to further fine-tune other areas of the project.</p>
-        <p>We are most proud of the LCD’s simplicity and sophistication, as it is an easy design to follow yet can properly handle a multi-mode ECG display without severe glitching. Additionally, we are proud of the ECG graph display. It required additional RC filtering, software tricks for ADC clamping, and LCD drawing skills we learned in previous labs.</p>
-        <p>We gained valuable experience in creating drivers for the different peripherals in our design. Organizing the code for ECG signals, the LCD, the buzzer, and the modes gave us practice using the software skills we learned in the course and organizing the software at a systems level, with an overarching FSM in our main C file. Outside of the technical benefits, we gained an understanding of the commitment to working on a difficult project in a group. Being able to hand off responsibilities, meet at obscure times, and meet the expectations of one another is a valuable skill in the realm of engineering.</p>
-        <p>We changed our approach when it came to handling a person's actual heart rate. We saw early success leveraging the ECG simulator to mimic known heart rates on our LCD. However, it took much more manpower to see a similar degree of success when attaching our device to a real person. Through additional post-filtering between our ECG IC and the ATmega and effective clamping of ADC readings in our firmware, we eventually achieved a real-time signal display that our team feels proud of.</p>
-        <p>This relates closely to our changes in approach. Our team could have leveraged a 2-stage op-amp design in place of the RC filtering in order to scale the ADC signals received by the ATmega328PB and improve the display. Additionally, due to time constraints, our team would have liked to move to a protoboard design with soldered joints rather than a breadboard design.</p>
-        <h3>Potential next steps</h3>
-        <ul>
-          <li>improved housing</li>
-          <li>more compact design (small buttons, LED, etc.)</li>
-          <li>higher degree of sophistication in ADC filtering</li>
-          <li>larger screen</li>
-          <li>more statistics</li>
-          <li>user messages for disconnected design</li>
-        </ul>
+<p>Throughout this project, our team learned embedded engineering at the systems level. Through our portable ECG, we learned to handle analog signal processing, buttons, LEDs, buzzers, batteries, and power management and to make design decisions for all components from both hardware and software perspectives.</p>
+<p>Meeting our design requirements went surprisingly well. Our team was able to both sample and display signals at much higher frequencies than we set out to achieve, and this allowed us to further fine-tune other areas of the project.</p>
+<p>We are most proud of the LCD’s simplicity and sophistication, as it is an easy design to follow yet can properly handle a multi-mode ECG display without severe glitching. Additionally, we are proud of the ECG graph display. It required additional RC filtering, software tricks for ADC clamping, and LCD drawing skills we learned in previous labs.</p>
+<p>We gained valuable experience in creating drivers for the different peripherals in our design. Organizing the code for ECG signals, the LCD, the buzzer, and the modes gave us practice using the software skills we learned in the course and organizing the software at a systems level, with an overarching FSM in our main C file. Outside of the technical benefits, we gained an understanding of the commitment to working on a difficult project in a group. Being able to hand off responsibilities, meet at obscure times, and meet the expectations of one another is a valuable skill in the realm of engineering.</p>
+<p>We changed our approach when it came to handling a person&#x27;s actual heart rate. We saw early success leveraging the ECG simulator to mimic known heart rates on our LCD. However, it took much more manpower to see a similar degree of success when attaching our device to a real person. Through additional post-filtering between our ECG IC and the ATmega and effective clamping of ADC readings in our firmware, we eventually achieved a real-time signal display that our team feels proud of.</p>
+<p>This relates closely to our changes in approach. Our team could have leveraged a 2-stage op-amp design in place of the RC filtering in order to scale the ADC signals received by the ATmega328PB and improve the display. Additionally, due to time constraints, our team would have liked to move to a protoboard design with soldered joints rather than a breadboard design.</p>
+<p>Potential next steps:</p>
+<ul>
+<li>improved housing</li>
+<li>more compact design (small buttons, LED, etc.)</li>
+<li>higher degree of sophistication in ADC filtering</li>
+<li>larger screen</li>
+<li>more statistics</li>
+<li>user messages for disconnected design</li>
+</ul>
       </details>
+    </section>
+    <section id="references" class="report-section"><h2>References</h2>
+<p><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/tmp117%281%29.pdf">TMP117 Datasheet</a></p>
+<p><a href="https://www.heart.org/-/media/PHD-Files-2/Science-News/2/2026-Heart-and-Stroke-Stat-Update/At-A-Glance/2026-Stats-Update-Fact-Sheet-At-A-Glance-Statistics_final.pdf?sc_lang=en&amp;utm_source=chatgpt.com">2026 Heart and Stroke Statistics Fact Sheet</a></p>
+<p><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/ATmega328PB%20Datasheet.pdf">ATmega328PB Datasheet</a></p>
+<p><a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/AD8232%281%29.pdf">AD8232 Datasheet</a></p>
+<p>LCD Library (Lab 4: Pong): <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/LCD_GFX.c">LCD_GFX.c</a>, <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/LCD_GFX.h">LCD_GFX.h</a>, <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/ASCII_LUT.h">ASCII_LUT.h</a></p>
     </section>
   </main>
 
