@@ -319,7 +319,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-04</span></th>
               <td><strong class="matrix-title">Buzzer Alert for Abnormal Heart Rate:</strong> <span class="matrix-description">The buzzer shall sound at approximately 200 Hz for 1–40 BPM and approximately 400 Hz for 140 BPM and above. It shall remain silent at 0 BPM and from 41 through 139 BPM.</span></td>
-              <td>Firmware implements the revised thresholds, including alerts at exactly 40 and 140 BPM. The scope images document the two tone frequencies. Scope images: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/buzzer_200hz.png">200hz</a> and <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/buzzer_400hz.png">400hz</a></td>
+              <td><span class="matrix-status demonstrated">Confirmed</span> Firmware implements the revised thresholds, including alerts at exactly 40 and 140 BPM. The scope images document the two tone frequencies. Scope images: <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/buzzer_200hz.png">200hz</a> and <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/image/README/buzzer_400hz.png">400hz</a></td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-05</span></th>
@@ -334,7 +334,7 @@
             <tr>
               <th scope="row"><span class="matrix-id">SRS-07</span></th>
               <td><strong class="matrix-title">BPM Display:</strong> <span class="matrix-description">After detecting a heartbeat, the system shall update the displayed BPM within 15 seconds.</span></td>
-              <td>A nonzero BPM in STAT or DUAL mode requires two detected R peaks. At a steady 80 BPM, the calculated update time is approximately 0.75 seconds after the first detected peak (60 ÷ 80), assuming the next beat is detected. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/bpm_startup.MOV">Startup video</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/Videos/bpm_startup.MOV">[for download]</a>.</td>
+              <td><span class="matrix-status reported">Calculated</span> A nonzero BPM in STAT or DUAL mode requires two detected R peaks. At a steady 80 BPM, the calculated update time is approximately 0.75 seconds after the first detected peak (60 ÷ 80), assuming the next beat is detected. <a href="https://github.com/upenn-embedded/mattjimmybryan/blob/main/Videos/bpm_startup.MOV">Startup video</a> <a href="https://github.com/upenn-embedded/mattjimmybryan/raw/refs/heads/main/Videos/bpm_startup.MOV">[for download]</a>.</td>
             </tr>
             <tr>
               <th scope="row"><span class="matrix-id">SRS-08</span></th>
